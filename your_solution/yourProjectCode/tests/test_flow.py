@@ -10,6 +10,7 @@ from trip_team.agents.rules_checker import NO_FIX
 from trip_team.agents.travel_agent import route_veto
 from trip_team.flow import Job, Team, TeamError, Version, final_gate, fixes_work_together
 from trip_team.official import validate, validate_trace
+from trip_team.readable import render_plan
 from trip_team.trace import Trace
 from trip_team.world import load_scenario
 
@@ -35,7 +36,7 @@ def visits(*rows: tuple, tradeoffs: list = ()) -> dict:
 def week(food: str = VEGETARIAN, evening: str = "A-ETH-07") -> dict:
     """Return a legal s3 itinerary: a shared meal and evening on each full day."""
     days = ["2027-03-22", "2027-03-23", "2027-03-24"]
-    return visits(*[(day, food, "13:00", ALL) for day in days], ("2027-03-22", "A-ETH-01", "09:00", ALL), ("2027-03-23", evening, "20:30", ALL))
+    return visits(*[(day, food, "13:00", ALL) for day in days], ("2027-03-22", "A-ETH-01", "09:00", ALL), ("2027-03-23", evening, "21:00" if evening == "A-ETH-10" else "20:30", ALL))
 
 
 def review(ids: list = ALL, wishes: tuple = ("noa", "itai"), **problems: dict) -> dict:
@@ -51,8 +52,8 @@ def veto(number: int) -> dict:
     return step("decide", verdict="veto", violations=[(f"v{n}", NO_FIX, None) for n in range(1, number + 1)])
 
 
-def order(to: str) -> dict:
-    return {"send_to": to, "instruction": "לתקן"}
+def order(*to: str) -> dict:
+    return {"orders": [{"send_to": one, "instruction": f"לתקן את {one}"} for one in to]}
 
 
 ROOMS = [room("H-ETH-1", "noa"), room("H-ETH-1", "dana", "yael"), room("H-ETH-1", "itai", "ran")]
@@ -60,6 +61,7 @@ S3 = load_scenario("s3")
 BORED = {"problem": "אין לה מה לעשות בערב", "fixable": True, "suggested_fix": "להוסיף ערב"}
 FALSE = {"problem": "כתוב שהמלון רועש, והוא שקט", "fixable": True, "suggested_fix": "לתקן", "explanations_correct": False,
          "wrong_explanation": "logistics_reason"}
+DISPUTE = {"question_for_human": "לאשר את התוכנית כך או לתקן קודם?"}
 TRY = step(change={"remove": "A-XXX"})  # A veto without a fix is accepted only after a failed try.
 
 
@@ -87,6 +89,7 @@ def test_a_clean_run(model):
                                ("rules_checker", "approve", 1), ("travelers_rep", "approve", 1)]
     assert "veto" not in {event["action"] for event in events}
     assert events[-1]["action"] == "approve" and events[-1]["to"] == "human"
+    assert "question_for_human" not in plan
 
 
 def test_a_veto_is_fixed_in_the_next_round(model):
@@ -115,29 +118,80 @@ def test_new_rooms_keep_the_itinerary(model):
 def test_a_worse_fix_is_dropped(model):
     model(bookings(ROOMS), week(), *CLEAN, review(noa=BORED),
           order("itinerary"), week(MEAT), CHECK_ALL, TRY, veto(3),
-          order("itinerary"), week(evening="A-ETH-07"), *CLEAN, review(noa=BORED))
+          order("itinerary"), week(evening="A-ETH-07"), *CLEAN, review(noa=BORED), DISPUTE)
     plan, events = run(S3)
     assert any("חוזרים לגרסה מסבב 1" in event["summary"] for event in events)
     assert MEAT not in json.dumps(plan)
 
 
-def test_a_fairness_problem_that_stays_becomes_a_tradeoff(model):
+def test_a_mixed_veto_is_fixed_by_both_agents_in_one_round(model):
+    prompts = model(bookings(ROOMS), week(), *CLEAN, review(noa=BORED, dana=FALSE), order("logistics", "itinerary"),
+                    bookings(ROOMS, reason="שקט"), week(evening="A-ETH-10"), *CLEAN, review())
+    plan, events = run(S3)
+    assert answers(events)[4:] == [("logistics", "revise", 2), ("itinerary", "revise", 2),
+                                   ("rules_checker", "approve", 2), ("travelers_rep", "approve", 2)]
+    assert json.loads(prompts[7])["veto_instruction"] == "לתקן את itinerary"
+    assert "A-ETH-10" in json.dumps(plan) and events[-1]["action"] == "approve"
+
+
+def test_a_new_flight_and_an_order_run_the_itinerary_once(model):
+    prompts = model(bookings(ROOMS), week(), *CLEAN, review(noa=BORED, dana=FALSE), order("logistics", "itinerary"),
+                    bookings(ROOMS, way_back="R1"), week(), *CLEAN, review())
+    _, events = run(S3)
+    assert answers(events).count(("itinerary", "revise", 2)) == 1
+    instruction = json.loads(prompts[7])["veto_instruction"]
+    assert "ההזמנות השתנו" in instruction and "לתקן את itinerary" in instruction
+
+
+def test_an_old_false_explanation_that_is_noticed_late_does_not_drop_a_fix(model):
+    model(bookings(ROOMS), week(), *CLEAN, review(noa=BORED),
+          order("itinerary"), week(evening="A-ETH-10"), *CLEAN, review(noa=FALSE),
+          order("logistics"), bookings(ROOMS, reason="שקט"), *CLEAN, review())
+    plan, events = run(S3)
+    assert "A-ETH-10" in json.dumps(plan) and plan["tradeoffs"] == []
+    assert not any("חוזרים לגרסה" in event["summary"] for event in events)
+
+
+def test_a_new_false_explanation_still_drops_a_fix(model):
+    model(bookings(ROOMS), week(), *CLEAN, review(noa=BORED),
+          order("logistics"), bookings(ROOMS, reason="רועש"), *CLEAN, review(noa=FALSE),
+          order("itinerary"), week(evening="A-ETH-10"), *CLEAN, review())
+    _, events = run(S3)
+    assert any("חוזרים לגרסה מסבב 1" in event["summary"] for event in events)
+
+
+def test_the_code_asks_if_the_travel_agent_cannot(model):
+    down = llm.LLMError("503 overloaded")
+    model(bookings(ROOMS), week(), *CLEAN, review(noa=BORED), down, down)
+    plan, events = run(S3)
+    assert BORED["problem"] in plan["question_for_human"] and plan["question_for_human"].count("?") == 1
+    assert events[-1]["action"] == "escalate" and events[-1]["to"] == "human"
+
+
+def test_a_problem_that_the_representative_accepts_in_round_three_is_a_tradeoff(model):
     rounds = [answer for _ in range(2) for answer in (order("itinerary"), week(), *CLEAN, review(noa=BORED))]
     model(bookings(ROOMS), week(), *CLEAN, review(noa=BORED), *rounds)
     plan, events = run(S3)
     assert plan["status"] == "feasible"
     assert [(row["traveler_id"], row["issue"]) for row in plan["tradeoffs"]] == [("noa", BORED["problem"])]
     assert [event["round"] for event in events][-1] == 3
-    assert "escalate" not in {event["action"] for event in events}
+    assert plan["tradeoffs"][0]["reason"] == "נציג המטיילים אישר את התוכנית למרות זה"
+    assert events[-1]["action"] == "approve" and "question_for_human" not in plan
 
 
-def test_a_false_explanation_is_a_veto_in_round_three_too(model):
+def test_a_veto_in_round_three_goes_to_the_human(model):
     rounds = [answer for _ in range(2)
               for answer in (order("logistics"), bookings(ROOMS), *CLEAN, review(noa=FALSE))]
-    model(bookings(ROOMS), week(), *CLEAN, review(noa=FALSE), *rounds)
+    model(bookings(ROOMS), week(), *CLEAN, review(noa=FALSE), *rounds, DISPUTE)
     plan, events = run(S3)
     assert ("travelers_rep", "veto", 3) in answers(events)
+    assert plan["status"] == "feasible"
     assert plan["tradeoffs"][-1]["issue"] == FALSE["problem"]
+    assert plan["tradeoffs"][-1]["reason"] == "אחרי 3 סבבים אין הסכמה בצוות"
+    assert plan["question_for_human"] == events[-1]["summary"] == DISPUTE["question_for_human"]
+    assert (events[-1]["action"], events[-1]["to"]) == ("escalate", "human")
+    readable = render_plan(plan, S3)
+    assert readable.index(DISPUTE["question_for_human"]) < readable.index("**תחבורה**")
 
 
 @pytest.mark.parametrize("before", [
@@ -147,7 +201,7 @@ def test_a_false_explanation_is_a_veto_in_round_three_too(model):
     [order("itinerary"), week(evening="A-ETH-10"), *CLEAN],      # The representative fails.
 ])
 def test_a_technical_failure_after_a_legal_version_keeps_it(model, before):
-    model(bookings(ROOMS), week(), *CLEAN, review(noa=BORED), *before, llm.LLMError("503 overloaded"))
+    model(bookings(ROOMS), week(), *CLEAN, review(noa=BORED), *before, llm.LLMError("503 overloaded"), DISPUTE)
     plan, events = run(S3)
     assert plan["status"] == "feasible"
     assert "A-ETH-07" in json.dumps(plan) and "A-ETH-10" not in json.dumps(plan)
@@ -155,7 +209,7 @@ def test_a_technical_failure_after_a_legal_version_keeps_it(model, before):
     assert (left["traveler_id"], left["issue"]) == ("noa", BORED["problem"]) and "תקלה טכנית" in left["reason"]
     [failed] = [event for event in events if "technical_failures" in event]
     assert failed["round"] == 2 and "503 overloaded" in failed["technical_failures"][0]
-    assert events[-1]["action"] == "approve" and "מסבב 1" in events[-1]["summary"]
+    assert events[-1]["action"] == "escalate" and plan["question_for_human"] == DISPUTE["question_for_human"]
 
 
 def test_a_technical_failure_without_a_legal_version_is_an_error(model):
@@ -373,6 +427,6 @@ def test_a_failure_that_a_retry_solved_is_in_the_trace(monkeypatch):
     monkeypatch.setenv("LLM_PRIMARY_MODEL", "fake-model")
     monkeypatch.setattr(llm.time, "sleep", lambda _: None)
     trace = Trace()
-    trace.call("travel_agent", lambda: route_veto("rules_checker", [], {}), lambda out: ("revise", out["instruction"]))
+    trace.call("travel_agent", lambda: route_veto("rules_checker", [], {}), lambda out: ("revise", "תיקון"))
     [event] = trace.events
     assert event["action"] == "revise" and "503 overloaded" in event["technical_failures"][0]

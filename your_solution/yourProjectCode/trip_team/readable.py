@@ -186,4 +186,7 @@ def render_plan(plan: Any, scenario: dict) -> str:
             lines += writer.itinerary(plan)
         return "\n".join(lines + writer.infeasible(plan))
     status = "יש תוכנית" if plan.get("status") == "feasible" else text(plan.get("status"))
-    return "\n".join(lines + [f"- תשובת הסוכן: {status}", *writer.itinerary(plan)])
+    lines.append(f"- תשובת הסוכן: {status}")
+    if plan.get("question_for_human"):
+        lines += ["", "## שאלה להחלטה", text(plan["question_for_human"]), "", "## התוכנית"]
+    return "\n".join(lines + writer.itinerary(plan))

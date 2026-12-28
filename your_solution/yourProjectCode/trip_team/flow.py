@@ -92,10 +92,11 @@ class Team:
                 plan = self.escalate(problems, after_failure=True)
             else:
                 plan = finish(best)
-                left = len(plan["tradeoffs"]) - len(best.plan["tradeoffs"])
-                notes = f". {left} בעיות שלא נפתרו נרשמו כפשרות" if left else ""
-                self.trace.add(MANAGER, "human", "approve",
-                               f"התוכנית מוכנה, מסבב {best.round}. עלות: {plan['budget']['total']}{notes}")
+                if best.accepted:
+                    self.trace.add(MANAGER, "human", "approve",
+                                   f"התוכנית מוכנה, מסבב {best.round}. עלות: {plan['budget']['total']}")
+                else:
+                    plan["question_for_human"] = self.ask_about_dispute(best)
         errors = final_gate(plan, self.scenario) + validate_trace(self.trace.events, self.scenario, plan["status"])[0]
         if errors:
             raise TeamError("The final checks refused the result:\n" + "\n".join(errors))
@@ -124,6 +125,7 @@ class Team:
                 self.trace.add(MANAGER, MANAGER, "revise",
                                f"התיקון נעצר בגלל תקלה טכנית. ממשיכים עם הגרסה המותרת מסבב {best.round}")
                 break
+            share_late_findings(best, version)
             if version.score <= best.score:
                 best, failed_fix = version, None
             else:
@@ -140,21 +142,24 @@ class Team:
         if best.violations:
             context["fixes_work_together"] = fixes_work_together(best, job)
         order = self.trace.call(MANAGER, lambda: travel_agent.route_veto(vetoed_by, best.problems, context),
-                                lambda out: ("revise", f"אל {out['send_to']}: {out['instruction']}"), to="team")
-        bookings, activities = best.bookings, best.activities
-        instruction = f"{job.note}. {order['instruction']}" if job.note else order["instruction"]
-        if order["send_to"] == "itinerary":
-            activities = self.ask_itinerary(job, bookings, activities, instruction)
-        else:
-            bookings = self.ask_logistics(job, bookings, instruction)
+                                lambda out: ("revise", "; ".join(f"אל {row['send_to']}: {row['instruction']}"
+                                                                 for row in out["orders"])), to="team")
+        orders = {row["send_to"]: f"{job.note}. {row['instruction']}" if job.note else row["instruction"]
+                  for row in order["orders"]}
+        bookings, activities, moved = best.bookings, best.activities, []
+        if "logistics" in orders:
+            bookings = self.ask_logistics(job, bookings, orders["logistics"])
             moved = [key for key in ("destination", "outbound_id", "return_id") if bookings[key] != best.bookings[key]]
-            if moved:
-                note = "ההזמנות השתנו. התאם את הפעילויות ליעד ולשעות החדשים"
-                previous = None if "destination" in moved else activities
-                if previous:
-                    note += f". תקן גם את מה שנוגע לפעילויות בהוראה הזאת: {instruction}"
-                self.send("itinerary", "revise", note)
-                activities = self.ask_itinerary(job, bookings, previous, note)
+        if moved:
+            note = "ההזמנות השתנו. התאם את הפעילויות ליעד ולשעות החדשים"
+            previous = None if "destination" in moved else activities
+            if previous:  # An order about the activities of the old destination does not fit the new one.
+                note += (". תקן גם את מה שנוגע לפעילויות בהוראה הזאת: "
+                         f"{orders.get('itinerary', orders['logistics'])}")
+            self.send("itinerary", "revise", note)
+            activities = self.ask_itinerary(job, bookings, previous, note)
+        elif "itinerary" in orders:
+            activities = self.ask_itinerary(job, bookings, activities, orders["itinerary"])
         return self.check(job, bookings, activities)
 
     # One message to an agent, and its answer
@@ -198,7 +203,23 @@ class Team:
             forgotten = [row["id"] for row in travelers_rep.traveler_facts(plan, job.scenario) if row["forgotten"]]
         return Version(number, bookings, activities, plan, rules["violations"], review, forgotten)
 
-    # No legal plan
+    # The human decides
+
+    def ask_about_dispute(self, best: Version) -> str:
+        """Return one question about what is left open in a legal plan.
+
+        If the travel agent does not answer, the code writes the question, so a legal plan is not lost.
+        """
+        reason = unsolved_reason(best)
+        try:
+            answer = self.trace.call(MANAGER, lambda: travel_agent.ask_about_dispute(reason, best.problems, best.plan),
+                                     lambda out: ("escalate", out["question_for_human"]), to="human")
+            return answer["question_for_human"]
+        except LLMError:
+            open_problems = "; ".join(row["problem"].rstrip("?. ") for row in best.problems)
+            question = f"{reason}. נשאר פתוח: {open_problems}. לאשר את התוכנית כך?"
+            self.trace.add(MANAGER, "human", "escalate", question)
+            return question
 
     def escalate(self, problems: list[str], after_failure: bool) -> dict:
         """Build full alternatives, and let the travel agent write the question for the human."""
@@ -284,14 +305,41 @@ def finish(version: Version) -> dict:
     """Return the plan, with every problem that was not solved written as a tradeoff."""
     explained = {row["traveler_id"] for row in version.plan["tradeoffs"]}
     rows = version.review["travelers"] if version.review else []
-    unsolved = ("תקלה טכנית עצרה את התיקון" if version.stopped
-                else f"לא נמצא תיקון טוב יותר בתוך {ROUNDS} סבבים")
     added = [{"traveler_id": row["traveler_id"], "issue": row["problem"],
               "decision": "הטעות היא בנימוק של הלוגיסטיקה ביומן הריצה, והתוכנית עצמה לא השתנתה"
               if row["wrong_explanation"] == "logistics_reason" else "נשאר כך בתוכנית",
-              "reason": unsolved if row["fixable"] else "אי אפשר לתקן את זה עם האפשרויות הקיימות"}
+              "reason": unsolved_reason(version) if row["fixable"] else "אי אפשר לתקן את זה עם האפשרויות הקיימות"}
              for row in rows if row["problem"] and (row["fixable"] or row["traveler_id"] not in explained)]
     return {**version.plan, "tradeoffs": version.plan["tradeoffs"] + added}
+
+
+def unsolved_reason(version: Version) -> str:
+    """Return why a problem that can be fixed is still in the plan."""
+    if version.stopped:
+        return "תקלה טכנית עצרה את התיקון"
+    return (f"אחרי {ROUNDS} סבבים אין הסכמה בצוות" if not version.accepted
+            else "נציג המטיילים אישר את התוכנית למרות זה")
+
+
+def share_late_findings(old: Version, new: Version) -> None:
+    """Add to the old version every false explanation that it already had, and that was noticed only in the new one.
+
+    Without this, a good fix looks worse only because the representative read more carefully.
+    """
+    if old.review is None or new.review is None:
+        return
+
+    def written(version: Version, one: str, source: str) -> object:
+        if source == "logistics_reason":
+            return version.bookings
+        return ([row for row in version.plan["tradeoffs"] if row["traveler_id"] == one],
+                [row for row in version.activities["activities"] if one in row["traveler_ids"]])
+
+    known = {(row["traveler_id"], row["wrong_explanation"]) for row in old.review["travelers"]}
+    late = [row for row in new.review["travelers"] if row["wrong_explanation"]
+            for one, source in [(row["traveler_id"], row["wrong_explanation"])]
+            if (one, source) not in known and written(old, one, source) == written(new, one, source)]
+    old.review["travelers"] = old.review["travelers"] + late
 
 
 def broken_rules(plan: dict, scenario: dict, relaxes: list[str]) -> list[str]:

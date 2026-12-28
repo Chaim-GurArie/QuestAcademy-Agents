@@ -1,10 +1,12 @@
-"""Tests of the travel agent's two decisions. The model is fake."""
+"""Tests of the travel agent's decisions. The model is fake."""
 import pytest
 
-from trip_team.agents.travel_agent import Order, Question, ask_human, route_veto
+from trip_team.agents.travel_agent import DisputeQuestion, Orders, Question, ask_about_dispute, ask_human, route_veto
 from trip_team.llm import is_closed
 
 ORDER = {"send_to": "itinerary", "instruction": "להחליף את A-ETH-05 במסעדה צמחונית"}
+TO_LOGISTICS = {"send_to": "logistics", "instruction": "לתקן את הנימוק"}
+FALSE_REASON = {"wrong_explanation": "logistics_reason"}
 ALTERNATIVES = [{"number": 1, "total": 21305}, {"number": 2, "total": 9000}, {"number": 3, "total": 8000}]
 QUESTION = {"alternatives": [1, 2], "question_for_human": "לונדון ב-21,305 או אילת ב-9,000?"}
 
@@ -14,28 +16,46 @@ def ask():
 
 
 def test_a_veto_is_routed(model):
-    prompts = model(ORDER)
+    prompts = model({"orders": [ORDER]})
     result = route_veto("rules_checker", [{"message": "לא צמחוני"}], {"round": 2})
-    assert result.output == ORDER and result.corrections == []
+    assert result.output == {"orders": [ORDER]} and result.corrections == []
     assert "לא צמחוני" in prompts[0] and "who_can_fix" in prompts[0]
 
 
 @pytest.mark.parametrize("instruction, reason", [(" ", "חסרה הוראה"), ("לעבור ל-H-ETH-9", "H-ETH-9")])
 def test_a_wrong_order_goes_back(model, instruction, reason):
-    model({**ORDER, "instruction": instruction}, ORDER)
+    model({"orders": [{**ORDER, "instruction": instruction}]}, {"orders": [ORDER]})
     assert reason in route_veto("rules_checker", [], {}).corrections[0]
 
 
 def test_only_the_writer_of_an_explanation_can_fix_it(model):
-    model(ORDER, {**ORDER, "send_to": "logistics"})
-    result = route_veto("travelers_rep", [{"wrong_explanation": "logistics_reason"}], {})
-    assert result.output["send_to"] == "logistics" and "logistics" in result.corrections[0]
+    model({"orders": [ORDER]}, {"orders": [TO_LOGISTICS, ORDER]}, {"orders": [TO_LOGISTICS]})
+    result = route_veto("travelers_rep", [FALSE_REASON], {})
+    assert result.output == {"orders": [TO_LOGISTICS]}
+    assert "רק logistics" in result.corrections[0] and "אין מה לשלוח" in result.corrections[1]
+
+
+@pytest.mark.parametrize("wrong", [[], [ORDER, ORDER], [ORDER]])
+def test_a_mixed_veto_goes_to_both_agents(model, wrong):
+    model({"orders": wrong}, {"orders": [TO_LOGISTICS, ORDER]})
+    result = route_veto("travelers_rep", [FALSE_REASON, {"wrong_explanation": None}], {})
+    assert result.output == {"orders": [TO_LOGISTICS, ORDER]} and len(result.corrections) == 1
 
 
 def test_the_writer_is_checked_in_every_answer(model):
-    model(ORDER, ORDER, {**ORDER, "send_to": "logistics"})
-    result = route_veto("travelers_rep", [{"wrong_explanation": "logistics_reason"}], {})
-    assert result.output["send_to"] == "logistics" and len(result.corrections) == 2
+    model({"orders": [ORDER]}, {"orders": [ORDER]}, {"orders": [TO_LOGISTICS]})
+    result = route_veto("travelers_rep", [FALSE_REASON], {})
+    assert result.output == {"orders": [TO_LOGISTICS]} and len(result.corrections) == 2
+
+
+@pytest.mark.parametrize("wrong", ["לאשר כך", "לאשר? לתקן?", "לאשר עלות של 9,999?", "לאשר את A-ETH-99?"])
+def test_the_question_about_a_dispute(model, wrong):
+    good = {"question_for_human": "לאשר ב-18,595 או לתקן קודם?"}
+    prompts = model({"question_for_human": wrong}, good)
+    plan = {"destination": "ETH", "days": [], "budget": {"total": 18595}, "tradeoffs": []}
+    result = ask_about_dispute("אין הסכמה", [{"problem": "חזרה שלישית"}], plan)
+    assert result.output == good and len(result.corrections) == 1
+    assert "חזרה שלישית" in prompts[0] and "choices" in prompts[0]
 
 
 def test_the_question_for_the_human(model):
@@ -60,4 +80,4 @@ def test_a_wrong_question_goes_back(model, change, reason):
 
 
 def test_the_forms_are_closed():
-    assert is_closed(Order.model_json_schema()) and is_closed(Question.model_json_schema())
+    assert all(is_closed(form.model_json_schema()) for form in (Orders, Question, DisputeQuestion))
