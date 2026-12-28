@@ -13,5 +13,5 @@ flowchart TD
     TA --> G{"בדיקה סופית בקוד"}
     G -->|"יש תוכנית חוקית"| P["trip_plan: feasible"]
     G -->|"חוקית, אבל אין הסכמה אחרי 3 סבבים"| D["trip_plan: feasible<br/>ושאלה לנועה"]
-    G -->|"אין תוכנית חוקית"| N["trip_plan: infeasible<br/>2 חלופות ושאלה לנועה"]
+    G -->|"אין תוכנית חוקית"| N["trip_plan: infeasible<br/>2 או 3 חלופות ושאלה לנועה"]
 ```

@@ -8,7 +8,7 @@
     {
       "id": "noa",
       "name": "נועה",
-      "max_steps": null,
+      "max_steps_per_place": null,
       "dietary": null,
       "personal_budget_ils": null,
       "wishes": [
@@ -19,7 +19,7 @@
     {
       "id": "dana",
       "name": "דנה",
-      "max_steps": 10,
+      "max_steps_per_place": 10,
       "dietary": null,
       "personal_budget_ils": null,
       "wishes": []
@@ -27,7 +27,7 @@
     {
       "id": "itai",
       "name": "איתי",
-      "max_steps": null,
+      "max_steps_per_place": null,
       "dietary": "vegetarian",
       "personal_budget_ils": null,
       "wishes": [
@@ -37,7 +37,7 @@
     {
       "id": "ran",
       "name": "רן",
-      "max_steps": null,
+      "max_steps_per_place": null,
       "dietary": null,
       "personal_budget_ils": 3200,
       "wishes": []
@@ -45,7 +45,7 @@
     {
       "id": "yael",
       "name": "יעל",
-      "max_steps": null,
+      "max_steps_per_place": null,
       "dietary": null,
       "personal_budget_ils": null,
       "wishes": []
@@ -254,26 +254,6 @@
           "reach_hotel_at": "08:55"
         },
         {
-          "id": "T-ETH-F2",
-          "direction": "outbound",
-          "city": "ETH",
-          "to": "ETH",
-          "mode": "flight",
-          "depart": "17:30",
-          "arrive": "18:25",
-          "price_pp": 280,
-          "days": [
-            "sun",
-            "mon",
-            "tue",
-            "wed",
-            "thu"
-          ],
-          "name": "טיסה פנימית תל אביב לאילת (ערב)",
-          "from": "TLV",
-          "reach_hotel_at": "18:55"
-        },
-        {
           "id": "T-ETH-B1",
           "direction": "outbound",
           "city": "ETH",
@@ -296,27 +276,6 @@
         }
       ],
       "return": [
-        {
-          "id": "T-ETH-R1",
-          "direction": "return",
-          "city": "ETH",
-          "to": "TLV",
-          "mode": "flight",
-          "depart": "12:30",
-          "arrive": "13:25",
-          "price_pp": 280,
-          "days": [
-            "sun",
-            "mon",
-            "tue",
-            "wed",
-            "thu",
-            "fri"
-          ],
-          "name": "טיסה פנימית אילת לתל אביב (צהריים)",
-          "from": "ETH",
-          "leave_hotel_at": "09:00"
-        },
         {
           "id": "T-ETH-R2",
           "direction": "return",

@@ -2,54 +2,56 @@
   "verdict": "veto",
   "vetoed_for": [
     "noa",
+    "dana",
     "itai",
-    "ran"
+    "ran",
+    "yael"
   ],
   "travelers": [
     {
       "traveler_id": "noa",
       "wish_met": "yes",
-      "explanations_correct": false,
-      "wrong_explanation": "logistics_reason",
-      "problem": "הפעילויות A-ETH-01 ו-A-ETH-04 מופיעות אצל נועה בפעם השלישית, וההסבר הכללי כותב 'שני יחיד' בעוד שיש חדר יחיד אחד ושני חדרים זוגיים.",
+      "explanations_correct": true,
+      "wrong_explanation": null,
+      "problem": "A-ETH-01 ו-A-ETH-04 הופיעו 3 פעמים כל אחד, וביום 11.3 אין ארוחה למרות שאפשר.",
       "fixable": true,
-      "suggested_fix": "לתקן את ההסבר לשני חדרים זוגיים וחדר יחיד אחד, ולהחליף את ההופעה השלישית של A-ETH-04 ב-14.3 בפעילות אחרת שנועה עוד לא עשתה."
+      "suggested_fix": "ביום 11.3 להחליף את A-ETH-01 ב-A-ETH-06 (14:00-15:30, גם ארוחה), וביום 14.3 להחליף את A-ETH-04 ב-A-ETH-08 (16:00-18:00)."
     },
     {
       "traveler_id": "dana",
       "wish_met": "not_relevant",
       "explanations_correct": true,
       "wrong_explanation": null,
-      "problem": "אין ארוחה ב-13.3, ואין מסעדה פתוחה בשבת בנתונים.",
-      "fixable": false,
-      "suggested_fix": null
+      "problem": "ביום 11.3 אין ארוחה, למרות שאפשר בתוכנית.",
+      "fixable": true,
+      "suggested_fix": "להוסיף ביום 11.3 ב-19:15-20:45 את A-ETH-05, שלא מופיעה אצל דנה."
     },
     {
       "traveler_id": "itai",
       "wish_met": "yes",
       "explanations_correct": true,
       "wrong_explanation": null,
-      "problem": "A-ETH-07 מופיע אצל איתי בפעם השלישית (12.3, 13.3, 14.3).",
+      "problem": "A-ETH-07 מופיע 3 פעמים (12.3, 13.3, 14.3), וביום 11.3 אין ארוחה צמחונית.",
       "fixable": true,
-      "suggested_fix": "ב-14.3 לאיתי בלבד להוריד את A-ETH-07 ולהוסיף את A-ETH-10 בשעה 21:00, שאיתי עשה רק פעם אחת."
+      "suggested_fix": "ביום 14.3 להחליף את A-ETH-07 ב-A-ETH-10 (21:00-23:30), וביום 11.3 להוסיף ארוחה צמחונית ב-A-ETH-06 (19:15-20:45)."
     },
     {
       "traveler_id": "ran",
       "wish_met": "not_relevant",
       "explanations_correct": true,
       "wrong_explanation": null,
-      "problem": "A-ETH-01 מופיע אצל רן ארבע פעמים (11.3, 12.3, 13.3, 14.3).",
+      "problem": "A-ETH-01 מופיע 4 פעמים (11.3-14.3), וביום 11.3 אין לו ארוחה בתוכנית.",
       "fixable": true,
-      "suggested_fix": "למחוק את A-ETH-01 לרן מ-12.3 ומ-14.3, כך שייוותרו שתי הופעות בלבד; לרן יש שם פעילות אחרת בכל אחד מהימים האלה."
+      "suggested_fix": "ביום 12.3 להחליף את A-ETH-01 ב-A-ETH-08 (10:00-12:00), וביום 14.3 ב-A-ETH-03 (09:00-11:00), ולהוסיף ארוחה ביום 11.3 בערב."
     },
     {
       "traveler_id": "yael",
       "wish_met": "not_relevant",
       "explanations_correct": true,
       "wrong_explanation": null,
-      "problem": "אין ארוחה ב-13.3, ואין מסעדה פתוחה בשבת בנתונים.",
-      "fixable": false,
-      "suggested_fix": null
+      "problem": "ביום 11.3 אין ארוחה, למרות שאפשר בתוכנית.",
+      "fixable": true,
+      "suggested_fix": "להוסיף ביום 11.3 ב-19:15-20:45 את A-ETH-09, שלא מופיעה אצל יעל."
     }
   ]
 }
