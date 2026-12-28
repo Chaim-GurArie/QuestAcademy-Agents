@@ -54,8 +54,10 @@ def build_input(scenario: dict, facts: list[dict], previous: Optional[dict] = No
         "transport": {city: running_transport(scenario, city) for city in legal},
         "hotels": [hotel for hotel in World().hotels.values() if hotel["city"] in legal],
     }
-    if instruction:
+    if previous:
         given.update(previous_answer=previous, veto_instruction=instruction)
+    elif instruction:
+        given["instruction"] = instruction
     return given
 
 
@@ -63,9 +65,11 @@ def choose_bookings(scenario: dict, relaxes: Iterable[str] = (), previous: Optio
                     instruction: Optional[str] = None) -> Result:
     """Run the agent. The output is its choice; build_plan turns it into plan parts.
 
-    relaxes lists the rules that an alternative gives up. previous and instruction are its last
-    answer and what to fix in it. Raises NoLegalDestination without asking the model if there is
-    nothing to choose from, and LLMError if there is no valid answer.
+    relaxes lists the rules that an alternative gives up.
+    previous and instruction are its last answer and what to fix in it.
+    Without a previous answer, instruction is a request for a new one.
+    Raises NoLegalDestination without asking the model if there is nothing to choose from, and
+    LLMError if there is no valid answer.
     """
     facts = destination_facts(scenario, relaxes)
     legal = [row["destination"] for row in facts if row["legal"]]

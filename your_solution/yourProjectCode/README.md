@@ -11,9 +11,10 @@ pip install -r requirements.txt
 cp .env.example .env          # פותחים וממלאים מודל, כתובת ומפתח
 python -m trip_team.llm       # בדיקת חיבור למודל
 python run_single.py          # הסוכן היחיד: ריצה אחת על s2 ואחריה ריצה אחת על s3
+python run_team.py            # כל הצוות על ארבעת התרחישים. התוצאות נשמרות ב-your_solution/outputs
 ```
 
-אפשר גם לבחור תרחיש ומספר ריצות: `python run_single.py s2 --times 3`.
+אפשר גם לבחור תרחיש ומספר ריצות: `python run_single.py s2 --times 3`, או תרחיש אחד לצוות: `python run_team.py s2`.
 
 אם הספק מסרב לאכוף את מבנה ה-JSON, הקוד שולח את הבקשה שוב פעם אחת, כשהמבנה כתוב בפרומפט, והסירוב נרשם בלוג.
 

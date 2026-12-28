@@ -1,0 +1,48 @@
+{
+  "task": "התוכנית נפסלה",
+  "vetoed_by": "travelers_rep",
+  "problems": [
+    {
+      "traveler_id": "noa",
+      "wish_met": "yes",
+      "explanations_correct": false,
+      "wrong_explanation": "logistics_reason",
+      "problem": "בהסבר הלוגיסטי כתוב 'שני זוגיים ושני יחיד', אבל יש רק חדר יחיד אחד (לרן). בנוסף שנורקלינג ושייט השקיעה חוזרים לנועה 3 פעמים כל אחד, בזמן שנשארו פעילויות שלא בוצעו.",
+      "fixable": true,
+      "suggested_fix": "לתקן בהסבר ל'שני זוגיים וחדר יחיד אחד', ולהחליף שנורקלינג או שייט חוזר אחד בטיול ג'יפים (A-ETH-02)."
+    },
+    {
+      "traveler_id": "itai",
+      "wish_met": "yes",
+      "explanations_correct": true,
+      "wrong_explanation": null,
+      "problem": "A-ETH-07 חוזר 3 פעמים, ו-A-ETH-01 וגם A-ETH-04 חוזרים פעמיים, בזמן ש-A-ETH-02 ו-A-ETH-08 לא בוצעו.",
+      "fixable": true,
+      "suggested_fix": "להחליף אחת מהחזרות של A-ETH-01 או A-ETH-04 ב-A-ETH-08 או ב-A-ETH-02."
+    },
+    {
+      "traveler_id": "ran",
+      "wish_met": "not_relevant",
+      "explanations_correct": true,
+      "wrong_explanation": null,
+      "problem": "A-ETH-01 (שנורקלינג) חוזר 4 פעמים, בזמן שנשארו 5 פעילויות שלא בוצעו.",
+      "fixable": true,
+      "suggested_fix": "להשאיר שנורקלינג אחד ולהחליף שלושה מהם בשייט השקיעה A-ETH-04, כך שההוצאה תישאר 3175 מתחת לתקרה האישית של 3200."
+    },
+    {
+      "traveler_id": "yael",
+      "wish_met": "not_relevant",
+      "explanations_correct": true,
+      "wrong_explanation": null,
+      "problem": "A-ETH-01, A-ETH-04 ו-A-ETH-07 חוזרים פעמיים כל אחד, בזמן ש-A-ETH-08 לא בוצע.",
+      "fixable": true,
+      "suggested_fix": "להחליף אחת מהחזרות (למשל A-ETH-04) בספא A-ETH-08."
+    }
+  ],
+  "who_can_fix": {
+    "logistics": "יעד, נסיעות, מלונות, חדרים והנימוק לבחירה שלהם",
+    "itinerary": "פעילויות, ארוחות, שעות, משתתפים וההסברים ב-tradeoffs"
+  },
+  "round": 2,
+  "last_fix_made_it_worse": null
+}

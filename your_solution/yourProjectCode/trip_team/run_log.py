@@ -1,9 +1,10 @@
-"""Append-only run log: up to four JSON Lines files per scenario.
+"""Append-only run log: up to five JSON Lines files per scenario.
 
 runs.jsonl               one row per run, failed runs included (PK: run_id)
 answers.jsonl            the returned plan (FK: run_id)
 json_fixes.jsonl         only for answers that were not valid JSON: the original text and the fix (FK: run_id)
 validation_errors.jsonl  one row per official validator error (PK: error_id, FK: run_id)
+events.jsonl             only for the team: one row per trace event (FK: run_id)
 """
 import json
 import os
@@ -33,7 +34,8 @@ def add_row(file: Path, row: dict) -> None:
 
 def save_run(folder: Path, provider: str, model: str, plan: Optional[dict] = None,
              json_fix: Optional[dict] = None, validator_errors: Optional[list[str]] = None,
-             technical_error: Optional[str] = None, usage: Optional[Usage] = None) -> dict:
+             technical_error: Optional[str] = None, usage: Optional[Usage] = None,
+             events: Optional[list[dict]] = None) -> dict:
     """Log one run and return its runs.jsonl row.
 
     validator_errors is None if there was no plan to check, and an empty list if the plan passed.
@@ -55,6 +57,8 @@ def save_run(folder: Path, provider: str, model: str, plan: Optional[dict] = Non
         add_row(folder / "answers.jsonl", {"run_id": run_id, "plan": plan})
     if json_fix:
         add_row(folder / "json_fixes.jsonl", {"run_id": run_id, **json_fix})
+    for event in events or []:
+        add_row(folder / "events.jsonl", {"run_id": run_id, **event})
     for number, error in enumerate(validator_errors or [], 1):
         # The validator writes every error as "type: message".
         kind, _, message = error.partition(": ")

@@ -80,8 +80,10 @@ def build_input(bookings: dict, scenario: dict, previous: Optional[dict] = None,
         "travelers": travelers,
         "activities": [item for item in World().activities.values() if item["city"] == bookings["destination"]],
     }
-    if instruction:
+    if previous:
         given.update(previous_answer=previous, veto_instruction=instruction)
+    elif instruction:
+        given["instruction"] = instruction
     return given
 
 
@@ -90,6 +92,7 @@ def choose_activities(bookings: dict, scenario: dict, previous: Optional[dict] =
     """Run the agent on a plan that has bookings only. The output is its choice; build_plan merges it.
 
     previous and instruction are its last answer and what to fix in it.
+    Without a previous answer, instruction is a request for a new one.
     Raises LLMError if there is no valid answer.
     """
     def handle(answer: Itinerary) -> tuple[dict, None]:
