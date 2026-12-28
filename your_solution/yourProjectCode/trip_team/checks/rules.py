@@ -1,7 +1,7 @@
 """The rules checker's four tools. Each returns a list of violations, empty if the plan is fine."""
 import re
 from datetime import date, timedelta
-from typing import Iterable
+from typing import Iterable, Optional
 
 from ..official import compute_cost
 from ..readable import as_dicts
@@ -79,14 +79,29 @@ def passport_needed_until(rule: dict, end: date) -> date:
     raise ValueError(f"Unknown passport rule in rules.json: {rule['type']}")
 
 
+def hotel_time(transport: dict, rules: dict) -> int:
+    """Return the minute at which the group reaches the hotel, or must leave it on the way back."""
+    if transport["direction"] not in DIRECTIONS or transport["mode"] not in BUFFERS:
+        raise ValueError(f"Unknown direction or mode in transport.json: {transport['id']}")
+    transfer = rules["destinations"][transport["city"]]["transfer_min"]
+    if transport["direction"] == "outbound":
+        return to_minutes(transport["arrive"]) + transfer
+    return to_minutes(transport["depart"]) - rules["timing"][BUFFERS[transport["mode"]]] - transfer
+
+
+def open_hours(activity: dict, weekday: str) -> Optional[tuple[str, str]]:
+    """Return when the activity opens and closes on a weekday, or None if it is closed."""
+    if weekday not in activity["days"]:
+        return None
+    return tuple(activity["hours_override"].get(weekday) or (activity["open"], activity["close"]))
+
+
 def check_schedule(plan: dict, scenario: dict, relaxes: Iterable[str] = ()) -> list[dict]:
     """Check days, opening hours, arrival and departure times, and overlaps. No rule here can be relaxed."""
     reader = PlanReader(plan, scenario)
     found = []
     ready, leave = {}, {}  # traveler id -> minute of the first or last day
     for item, day, people in reader.tickets():
-        if item["direction"] not in DIRECTIONS or item["mode"] not in BUFFERS:
-            raise ValueError(f"Unknown direction or mode in transport.json: {item['id']}")
         outbound = item["direction"] == "outbound"
         trip_day = reader.start if outbound else reader.end
         if reader.weekday(day) not in item["days"]:
@@ -95,22 +110,18 @@ def check_schedule(plan: dict, scenario: dict, relaxes: Iterable[str] = ()) -> l
         if day != trip_day:
             found.append(violation("transport_date", f"{item['name']} צריך להיות ב-{trip_day} ולא ב-{day}",
                                    str(day), str(trip_day), item=item["id"]))
-        transfer = reader.destination["transfer_min"]
-        buffer = reader.world.rules["timing"][BUFFERS[item["mode"]]]
         for person in people:
-            if outbound:
-                ready[person["id"]] = to_minutes(item["arrive"]) + transfer
-            else:
-                leave[person["id"]] = to_minutes(item["depart"]) - buffer - transfer
+            (ready if outbound else leave)[person["id"]] = hotel_time(item, reader.world.rules)
 
     busy = {}  # (traveler id, date) -> earlier activities
     for item, day, start, end, people in reader.visits():
         hours = f"{to_clock(start)}-{to_clock(end)}"
-        if reader.weekday(day) not in item["days"]:
+        opening = open_hours(item, reader.weekday(day))
+        if not opening:
             found.append(violation("closed_day", f"{item['name']} סגור ביום {reader.day_name(day)}",
                                    reader.weekday(day), item["days"], item=item["id"]))
         else:
-            found += check_hours(item, reader.weekday(day), start, end)
+            found += check_hours(item, *opening, start, end)
         for person in people:
             one, name = person["id"], person["name"]
             if day == reader.start and start < ready.get(one, 0):
@@ -128,10 +139,9 @@ def check_schedule(plan: dict, scenario: dict, relaxes: Iterable[str] = ()) -> l
     return found
 
 
-def check_hours(item: dict, weekday: str, start: int, end: int) -> list[dict]:
+def check_hours(item: dict, opens: str, closes: str, start: int, end: int) -> list[dict]:
     """Check one activity against its opening hours, its duration and its fixed departure time."""
     found = []
-    opens, closes = item["hours_override"].get(weekday) or (item["open"], item["close"])
     if start < to_minutes(opens) or end > to_minutes(closes):
         found.append(violation("opening_hours", f"{item['name']} פתוח באותו יום בשעות {opens}-{closes}",
                                f"{to_clock(start)}-{to_clock(end)}", f"{opens}-{closes}", item=item["id"]))

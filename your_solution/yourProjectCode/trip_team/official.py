@@ -1,12 +1,14 @@
 """The official validator, validate.py, as functions."""
 import copy
 import importlib.util
+from functools import lru_cache
 from types import ModuleType
 from typing import Optional
 
 from .world import PACK, load_scenario
 
 
+@lru_cache  # The facts sheet asks for many costs, and the file never changes during a run.
 def load_validator() -> ModuleType:
     """Import validate.py from the read-only task folder."""
     spec = importlib.util.spec_from_file_location("validate", PACK / "selfValidationTool" / "validate.py")

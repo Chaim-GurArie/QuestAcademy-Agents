@@ -2,8 +2,12 @@
 import copy
 import json
 
+import pytest
+
 import run_single
-from trip_team.checks import check_access, check_budget, check_documents, check_schedule
+from trip_team import structured
+from trip_team.checks import check_access, check_budget, check_documents, check_schedule, check_structure
+from trip_team.llm import Reply, Usage
 from trip_team.official import check_plan, compute_cost, load_validator
 from trip_team.world import PACK
 
@@ -50,6 +54,21 @@ def facts(violations: list) -> list:
     return [(v["code"], v["traveler_id"], v["item_id"], v["actual"], v["limit"]) for v in violations]
 
 
+@pytest.fixture
+def model(monkeypatch):
+    """Return a function that sets the model's answers. It returns the list of prompts the model got."""
+    def answers(*steps):
+        steps, prompts = list(steps), []
+
+        def ask(system, user, schema):
+            prompts.append(user)
+            return Reply(json.dumps(steps.pop(0)), "fake-model", "fake", usage=Usage(10, 1))
+
+        monkeypatch.setattr(structured, "ask", ask)
+        return prompts
+    return answers
+
+
 # Made-up scenarios: nothing may depend on the four scenarios of the task
 
 def person(one: str, **fields) -> dict:
@@ -73,3 +92,7 @@ def made_up(travelers: list, **fields) -> tuple:
                 {"activity_id": "A-ATH-07", "start": "13:00", "end": "14:00", "traveler_ids": ids}]}],
             "documents": []}
     return scenario, plan
+
+
+def all_facts(plan: dict, scenario: dict) -> list:
+    return [fact for check in [check_structure, *TOOLS] for fact in facts(check(plan, scenario))]

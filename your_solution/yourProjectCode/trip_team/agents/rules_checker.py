@@ -5,20 +5,16 @@ tools, holds every number and refuses a decision that does not match the tools' 
 """
 import json
 from collections import Counter
-from dataclasses import dataclass
 from typing import Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import Field
 
 from ..checks import apply_change, check_access, check_budget, check_documents, check_schedule, check_structure
-from ..llm import LLMError, Usage
-from ..prompts import load_prompt
-from ..structured import ask_json
-from ..world import REPO, World
+from ..world import World
+from .base import AGENTS, Form, Result, WrongStep, run_agent
 
-PROMPT = REPO / "your_solution" / "stage3-agents" / "rules-checker" / "agent.md"
+PROMPT = AGENTS / "rules-checker" / "agent.md"
 LIMIT = 8  # tool calls in one round
-CORRECTIONS = 3  # wrong steps that are sent back before giving up
 NO_FIX = "לא נמצא תיקון"
 
 TOOLS = {"check_budget": check_budget, "check_documents": check_documents,
@@ -29,11 +25,6 @@ PLAN_FIELDS = ["destination", "traveler_ids", "transport", "lodging", "days", "d
 
 
 # The form the model fills in at each step
-
-class Form(BaseModel):
-    """A closed object: every field is required and no other is allowed, as strict JSON modes need."""
-    model_config = ConfigDict(extra="forbid")
-
 
 class Change(Form):
     """One change to the plan. Fields that are not needed are null."""
@@ -61,21 +52,6 @@ class Step(Form):
     violations: list[Decision] = Field(description="רק עם decide: שורה לכל הפרה שהכלים מצאו. ריק אם אין")
 
 
-@dataclass
-class Result:
-    """The agent's answer, and what the trace needs."""
-    output: dict
-    tool_calls: list[dict]
-    corrections: list[str]
-    model: str
-    provider: str
-    usage: Usage
-
-
-class WrongStep(ValueError):
-    """The model's step breaks the agent's limits. The message goes back to the model."""
-
-
 def build_input(plan: dict, scenario: dict, relaxes: list[str]) -> dict:
     """Return only what this agent may see. Wishes and explanations are not its concern."""
     world = World()
@@ -96,31 +72,9 @@ def check_rules(plan: dict, scenario: dict, relaxes: Optional[list[str]] = None)
     if check_structure(plan, scenario):
         raise ValueError("The plan must pass check_structure before the rules checker")
     round_ = Round(plan, scenario, relaxes)
-    system = load_prompt(PROMPT)
-    text = json.dumps(build_input(plan, scenario, relaxes), ensure_ascii=False)
-    corrections, usage = [], []
-    while True:
-        try:
-            step, reply = ask_json(system, text, Step)
-        except LLMError as error:
-            error.usage = Usage.total([*usage, error.usage])
-            raise
-        usage.append(reply.usage)
-        try:
-            if step.action == "decide":
-                output = round_.decide(step)
-                return Result(output, round_.calls, corrections, reply.model, reply.provider, Usage.total(usage))
-            answer = round_.run(step)
-        except WrongStep as problem:
-            corrections.append(str(problem))
-            if len(corrections) > CORRECTIONS:
-                raise LLMError("The rules checker gave no valid decision:\n" + "\n".join(corrections),
-                               Usage.total(usage)) from None
-            answer = {"error": str(problem)}
-        answer["calls_left"] = LIMIT - len(round_.calls)
-        # The model keeps no memory between calls, so each request carries the steps so far.
-        text += (f"\n\n=== הצעד שלך ===\n{step.model_dump_json()}"
-                 f"\n\n=== התוצאה ===\n{json.dumps(answer, ensure_ascii=False)}")
+    result = run_agent(PROMPT, build_input(plan, scenario, relaxes), Step, round_.handle)
+    result.tool_calls = round_.calls
+    return result
 
 
 def same_rule(violation: dict) -> str:
@@ -142,6 +96,12 @@ class Round:
         self.waiting = list(TOOLS)  # checks that did not run yet
         self.violations = {}  # v1, v2... -> violation
         self.fixes = {}  # fix1, fix2... -> the change, what it clears and what it creates
+
+    def handle(self, step: Step) -> tuple[Optional[dict], Optional[dict]]:
+        """Take one step of the model: decide, or run tools and return their results."""
+        if step.action == "decide":
+            return self.decide(step), None
+        return None, {**self.run(step), "calls_left": LIMIT - len(self.calls)}
 
     def run(self, step: Step) -> dict:
         """Run the tools of one step and return their results for the model."""

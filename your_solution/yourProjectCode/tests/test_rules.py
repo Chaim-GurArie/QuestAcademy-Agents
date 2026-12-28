@@ -1,7 +1,8 @@
 """Tests of the rules checker's four tools. No model is called."""
 import pytest
 
-from conftest import ALL, OPEN_WITHOUT_SATURDAY, TOOLS, edit, facts, good_plan, made_up, official_errors, person, saved_plans
+from conftest import (ALL, OPEN_WITHOUT_SATURDAY, TOOLS, all_facts, edit, facts, good_plan, made_up, official_errors,
+                      person, saved_plans)
 from trip_team.checks import check_access, check_budget, check_documents, check_schedule, check_structure
 from trip_team.official import compute_cost
 from trip_team.world import load_scenario
@@ -100,10 +101,6 @@ def test_unknown_cost_and_unknown_rules_do_not_pass():
     assert [v["code"] for v in check_budget({}, scenario, ["budget"])] == ["cost_unknown"]
     with pytest.raises(ValueError, match="dietary"):
         check_access(good_plan(), edit(scenario, "travelers.0.dietary", "vegan"))
-
-
-def all_facts(plan: dict, scenario: dict) -> list:
-    return [fact for check in [check_structure, *TOOLS] for fact in facts(check(plan, scenario))]
 
 
 def test_other_travelers_and_group_size():

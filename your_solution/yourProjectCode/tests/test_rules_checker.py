@@ -4,9 +4,9 @@ import json
 import pytest
 
 from conftest import ALL, edit, good_plan
-from trip_team import structured
-from trip_team.agents.rules_checker import CORRECTIONS, LIMIT, NO_FIX, TOOLS, Step, build_input, check_rules
-from trip_team.llm import LLMError, Reply, Usage, is_closed
+from trip_team.agents.base import CORRECTIONS
+from trip_team.agents.rules_checker import LIMIT, NO_FIX, TOOLS, Step, build_input, check_rules
+from trip_team.llm import LLMError, Usage, is_closed
 from trip_team.world import PACK, load_scenario, read_json
 
 SCENARIO = load_scenario("s2")
@@ -27,21 +27,6 @@ CHECK_ALL = step(tools=TOOLS)
 APPROVE = step("decide", verdict="approve")
 FAILED_TRY = step(change={"remove": "A-XXX"})
 NO_FIX_FOUND = step("decide", verdict="veto", violations=[("v1", NO_FIX, None)])
-
-
-@pytest.fixture
-def model(monkeypatch):
-    """Return a function that sets the model's answers. It returns the list of prompts the model got."""
-    def answers(*steps):
-        steps, prompts = list(steps), []
-
-        def ask(system, user, schema):
-            prompts.append(user)
-            return Reply(json.dumps(steps.pop(0)), "fake-model", "fake", usage=Usage(10, 1))
-
-        monkeypatch.setattr(structured, "ask", ask)
-        return prompts
-    return answers
 
 
 def test_a_good_plan_is_approved(model):
