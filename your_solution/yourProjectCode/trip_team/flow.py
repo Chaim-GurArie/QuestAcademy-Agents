@@ -3,21 +3,22 @@
 The agents never talk to each other. Every message goes through the travel agent and into the trace.
 """
 from dataclasses import dataclass, field
-from typing import Optional
+from typing import Optional, Sequence
 
 from .agents import itinerary, logistics, travel_agent, travelers_rep
 from .agents.base import ROUNDS
 from .agents.logistics import NoLegalDestination
 from .agents.rules_checker import TOOLS, check_rules
-from .checks import apply_change, check_structure
+from .checks import apply_change, check_budget, check_structure
 from .llm import LLMError
 from .official import compute_cost, validate, validate_trace
 from .readable import CONSTRAINTS
-from .relaxations import ENOUGH, find_options, smaller_scenario
+from .relaxations import CAPS, ENOUGH, find_options, official, smaller_scenario
 from .trace import MANAGER, Trace
 from .world import World
 
 MOST_ALTERNATIVES = 3
+GIVEN_UP = {**CONSTRAINTS, "budget": "התקציב הקבוצתי", CAPS: "התקרה האישית"}
 
 
 class TeamError(RuntimeError):
@@ -75,6 +76,7 @@ class Team:
     def __init__(self, scenario: dict, trace: Trace) -> None:
         self.scenario = scenario
         self.trace = trace
+        self.given_up = []  # the rules that each published alternative gives up
 
     def run(self) -> dict:
         """Return the final trip_plan. Raises LLMError after a technical failure, and TeamError without a result."""
@@ -97,7 +99,7 @@ class Team:
                                    f"התוכנית מוכנה, מסבב {best.round}. עלות: {plan['budget']['total']}")
                 else:
                     plan["question_for_human"] = self.ask_about_dispute(best)
-        errors = final_gate(plan, self.scenario) + validate_trace(self.trace.events, self.scenario, plan["status"])[0]
+        errors = final_gate(plan, self.scenario, self.given_up) + validate_trace(self.trace.events, self.scenario, plan["status"])[0]
         if errors:
             raise TeamError("The final checks refused the result:\n" + "\n".join(errors))
         return plan
@@ -235,22 +237,31 @@ class Team:
                     failures.append(f"תקלה טכנית בחלופה: {error}")
                     continue
                 if not best.violations:
-                    built.append({**option, "plan": {**finish(best), "relaxes": option["relaxes"]}})
-            if len(built) >= ENOUGH:
+                    plan = finish(best)
+                    built.append({**option, "plan": {**plan, "relaxes": official(option["relaxes"]),
+                                                     "tradeoffs": plan["tradeoffs"] + self.over_caps(plan)}})
+            if len(built) == MOST_ALTERNATIVES:
                 break
         if len(built) < ENOUGH:
             raise TeamError(f"Only {len(built)} legal alternatives were found, and {ENOUGH} are needed. "
                             "The trip is not possible as asked:\n" + "\n".join(problems + failures))
+        self.given_up = [option["relaxes"] for option in built]
         rows = [describe_option(number, option, self.scenario) for number, option in enumerate(built, 1)]
         answer = self.trace.call(MANAGER, lambda: travel_agent.ask_human(problems, rows, self.scenario["trip"]),
                                  lambda out: ("escalate", out["question_for_human"]), to="human")
         return {"scenario_id": self.scenario["scenario_id"], "status": "infeasible", "violated_constraints": problems,
                 "question_for_human": answer["question_for_human"],
-                "alternatives": [built[number - 1]["plan"] for number in answer["alternatives"]]}
+                "alternatives": [option["plan"] for option in built]}
+
+    def over_caps(self, plan: dict) -> list[dict]:
+        """Return a tradeoff for each traveler who pays more than their cap, in an alternative that gives it up."""
+        return [{"traveler_id": row["traveler_id"], "issue": row["message"], "decision": "חורגים מהתקרה האישית",
+                 "reason": "לא נמצאה אפשרות שעומדת בתקרה"}
+                for row in check_budget(plan, self.scenario, ["budget"]) if row["code"] == CAPS]
 
     def plan_alternative(self, option: dict) -> Version:
         """Plan a trip that gives up the rules of one option."""
-        rules = ", ".join(CONSTRAINTS[rule] for rule in option["relaxes"])
+        rules = ", ".join(GIVEN_UP[rule] for rule in option["relaxes"])
         note = f"זו חלופה שמוותרת על האילוץ: {rules}. שמור על כל שאר המגבלות, ואל תתרחק מהתקציב יותר מהנדרש"
         smaller = smaller_scenario(self.scenario, option["destination"], option["left_out"])
         return self.plan_trip(Job(smaller, option["relaxes"], note))
@@ -279,7 +290,7 @@ def describe_option(number: int, option: dict, scenario: dict) -> dict:
             for person in scenario["travelers"] if person["personal_budget_ils"] is not None
             and cost["per_traveler"].get(person["id"], 0) > person["personal_budget_ils"]}
     return {"number": number, "destination": World().rules["destinations"][option["destination"]]["name"],
-            "gives_up": [CONSTRAINTS[rule] for rule in option["relaxes"]],
+            "gives_up": [GIVEN_UP[rule] for rule in option["relaxes"]],
             "stays_home": [names[one] for one in option["left_out"]],
             "total": cost["total"], "group_budget": scenario["group_budget_ils"],
             "over_group_budget_by": max(0, cost["total"] - scenario["group_budget_ils"]),
@@ -350,11 +361,14 @@ def broken_rules(plan: dict, scenario: dict, relaxes: list[str]) -> list[str]:
     return [row["message"] for row in found]
 
 
-def final_gate(plan: dict, scenario: dict) -> list[str]:
-    """Return everything that is wrong with the final trip_plan, by our checks and by the official validator."""
+def final_gate(plan: dict, scenario: dict, given_up: Sequence[list[str]] = ()) -> list[str]:
+    """Return everything that is wrong with the final trip_plan, by our checks and by the official validator.
+
+    given_up has the rules that each alternative gives up. Without it, personal caps are never given up.
+    """
     errors = validate(plan, scenario)
-    for trip in [plan] if plan["status"] == "feasible" else plan["alternatives"]:
-        errors += broken_rules(trip, scenario, trip.get("relaxes", []))
+    for number, trip in enumerate([plan] if plan["status"] == "feasible" else plan["alternatives"]):
+        errors += broken_rules(trip, scenario, given_up[number] if given_up else trip.get("relaxes", []))
         cost = compute_cost(trip, scenario)
         if not cost or trip["budget"]["total"] != cost["total"]:
             errors.append("budget.total is not the official cost")

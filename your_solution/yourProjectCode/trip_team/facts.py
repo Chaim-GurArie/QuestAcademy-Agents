@@ -33,7 +33,8 @@ def build_bookings(scenario: dict, destination: str, outbound_id: str, return_id
 def running_transport(scenario: dict, destination: str) -> dict[str, list[dict]]:
     """Return the outbound and return options that run on the trip's first and last day.
 
-    Each one says when the group reaches the hotel, or must leave it on the way back.
+    Each one says when the group reaches the hotel, or must leave it on the way back. An option is
+    left out if another one is at least as cheap and as long at the destination, and better in one of them.
     """
     world = World()
     names = {"outbound": "reach_hotel_at", "return": "leave_hotel_at"}
@@ -43,9 +44,26 @@ def running_transport(scenario: dict, destination: str) -> dict[str, list[dict]]
         ticket = {"transport_id": item["id"], "date": days[item["direction"]], "traveler_ids": []}
         plan = {"destination": destination, "transport": [ticket]}
         if item["city"] == destination and not check_schedule(plan, scenario):
-            time = to_clock(hotel_time(item, world.rules))
-            options[item["direction"]].append({**item, names[item["direction"]]: time})
-    return options
+            options[item["direction"]].append(item)
+
+    def worth(item: dict) -> tuple[int, int]:
+        """Return (price, minutes lost at the destination). Lower is better in both."""
+        minutes = hotel_time(item, world.rules)
+        return item["price_pp"], minutes if item["direction"] == "outbound" else -minutes
+
+    def beaten(item: dict) -> bool:
+        """Return whether another option is better in one way and not worse in the other."""
+        price, lost = worth(item)
+        return any(other != (price, lost) and other[0] <= price and other[1] <= lost
+                   for other in map(worth, options[item["direction"]]))
+
+    return {direction: [{**item, names[direction]: to_clock(hotel_time(item, world.rules))}
+                        for item in items if not beaten(item)] for direction, items in options.items()}
+
+
+def shown(person: dict, fields: list[str]) -> dict:
+    """Return the traveler's fields for an agent. The steps limit is per place, and its name says so."""
+    return {"max_steps_per_place" if key == "max_steps" else key: person[key] for key in fields}
 
 
 def splits(people: list[str], most: int) -> Iterator[list[tuple]]:

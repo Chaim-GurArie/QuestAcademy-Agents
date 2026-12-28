@@ -12,7 +12,7 @@ from pydantic import Field
 from ..checks import check_access
 from ..checks.plan_reader import PlanReader, to_clock, to_minutes
 from ..checks.rules import FIXED_DEPARTURE, check_hours, open_hours
-from ..facts import destination_facts, running_transport
+from ..facts import destination_facts, running_transport, shown
 from ..official import compute_cost
 from ..world import World
 from .base import AGENTS, ROUNDS, Form, Result, WrongStep, run_agent
@@ -47,6 +47,7 @@ def traveler_facts(plan: dict, scenario: dict) -> list[dict]:
     """Count what each traveler gets.
 
     Something is possible on a day if it is open, suits the traveler and fits the money that is left.
+    first_or_last_day_without_meal has only days on which a meal was possible.
     forgotten means a full day with no plan although something was possible, or fewer than half of
     the activities of the busiest traveler.
     """
@@ -82,10 +83,13 @@ def traveler_facts(plan: dict, scenario: dict) -> list[dict]:
         empty = [day for day in full_days if day not in busy]
         short = [row for row in days if not row["full_day"] and date.fromisoformat(row["date"]) not in busy
                  and any(fits(item, row, reader) for item in affordable(person, date.fromisoformat(row["date"])))]
+        hungry = [row for row in days if not row["full_day"] and date.fromisoformat(row["date"]) not in meals
+                  and any(item["category"] == "food" and fits(item, row, reader)
+                          for item in affordable(person, date.fromisoformat(row["date"])))]
         options = {item["id"] for day in full_days for item in possible(person, day) if item["category"] != "food"}
         cap = person["personal_budget_ils"]
         rows.append({
-            **{key: person[key] for key in TRAVELER_FIELDS},
+            **shown(person, TRAVELER_FIELDS),
             "activity_count": len(mine),
             "empty_full_days": [{"date": str(day), "something_possible": bool(affordable(person, day))}
                                 for day in empty],
@@ -93,6 +97,8 @@ def traveler_facts(plan: dict, scenario: dict) -> list[dict]:
             "full_days_without_meal": [
                 {"date": str(day), "meal_possible": any(item["category"] == "food" for item in affordable(person, day))}
                 for day in full_days if day not in meals],
+            "first_or_last_day_without_meal": [
+                {**{key: row[key] for key in ("date", "from", "until")}, "meal_possible": True} for row in hungry],
             "done_three_times_or_more_except_meals": {
                 key: count for key, count in fun.items() if count >= MANY_TIMES},
             "activities_not_done_yet": sorted(options - set(fun)),

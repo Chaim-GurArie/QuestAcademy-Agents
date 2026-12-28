@@ -10,11 +10,19 @@ from .run_log import clean
 MANAGER = "travel_agent"
 
 
+def brief(call: dict) -> dict:
+    """Return a tool call in a few words: what the tool found, or the change it tried and if it worked."""
+    if call["tool"] == "try_change":
+        change = {key: value for key, value in call["change"].items() if value is not None}
+        return {"tool": "try_change", "change": change, "passed": call["result"]["passed"]}
+    return {"tool": call["tool"], "passed": not call["result"], "violations": [row["message"] for row in call["result"]]}
+
+
 class Trace:
     """Collects events as they happen.
 
     Each event has the official fields step, agent, action, summary and round. We add to, time and,
-    for a model call, seconds and tokens. corrections and technical_failures appear only if there were any.
+    for a model call, seconds and tokens. tool_calls, corrections and technical_failures appear only if there were any.
     """
 
     def __init__(self) -> None:
@@ -44,7 +52,7 @@ class Trace:
             raise
         self.usage.append(result.usage)
         self.add(agent, to, *describe(result.output), **self.numbers(start, result.usage),
-                 corrections=self.lines(result.corrections), technical_failures=self.lines(result.failures))
+                 tool_calls=[brief(call) for call in result.tool_calls], corrections=self.lines(result.corrections), technical_failures=self.lines(result.failures))
         return result.output
 
     @staticmethod

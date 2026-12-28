@@ -23,7 +23,7 @@ def room(hotel: str, *guests: str) -> dict:
 
 
 def bookings(rooms: list, city: str = "ETH", way_back: str = "R2", reason: str = "שקט וקרוב") -> dict:
-    return {"destination": city, "backup_destination": None, "outbound_id": f"T-{city}-F1",
+    return {"destination": city, "outbound_id": f"T-{city}-F1",
             "return_id": f"T-{city}-{way_back}", "rooms": rooms, "reason": reason}
 
 
@@ -233,30 +233,31 @@ def alternative(rooms: list, city: str, *days: tuple) -> list:
     return [bookings(rooms, city), visits(*days), *CLEAN]
 
 
-LONDON = alternative([room("H-LON-1", "noa"), room("H-LON-1", "dana", "yael"), room("H-LON-1", "itai", "ran")], "LON",
+LONDON = alternative([room("H-LON-1", "noa"), room("H-LON-1", "dana", "yael"), room("H-LON-3", "itai", "ran")], "LON",
                      ("2027-03-08", "A-LON-05", "13:00", ALL))
 EILAT = alternative(ROOMS, "ETH", ("2027-03-08", VEGETARIAN, "13:00", ALL))
-QUESTION = {"alternatives": [1, 2], "question_for_human": "לחרוג מהתקציב או להישאר בארץ?"}
+WITHOUT_YAEL = [one for one in ALL if one != "yael"]
+ATHENS = alternative([room("H-ATH-2", one) for one in WITHOUT_YAEL], "ATH",
+                     ("2027-03-08", "A-ATH-06", "13:00", WITHOUT_YAEL))
+QUESTION = {"question_for_human": "לחרוג מהתקציב בלונדון, להישאר באילת או לנסוע לאתונה בלי יעל?"}
 
 
 def test_an_infeasible_scenario_ends_with_a_question(model):
-    model(*LONDON, *EILAT, QUESTION)
+    model(*LONDON, *EILAT, *ATHENS, QUESTION)
     plan, events = run(load_scenario("s4"))
     assert plan["status"] == "infeasible" and len(plan["violated_constraints"]) >= 3
     assert plan["violated_constraints"][0].count("אילת") == 1
     assert [(one["destination"], one["relaxes"]) for one in plan["alternatives"]] == [
-        ("LON", ["budget"]), ("ETH", ["abroad_only"])]
+        ("LON", ["budget"]), ("ETH", ["abroad_only"]), ("ATH", ["everyone_travels"])]
+    assert "yael" not in plan["alternatives"][2]["traveler_ids"]
     assert events[-1]["action"] == "escalate" and events[-1]["summary"] == QUESTION["question_for_human"]
     assert "travelers_rep" not in {event["agent"] for event in events}
 
 
 def test_an_alternative_that_fails_does_not_lose_the_others(model):
     scenario = {**load_scenario("s4"), "destinations_allowed": ["ATH", "LON", "ETH"]}
-    athens = alternative([room("H-ATH-2", one) for one in ALL if one != "yael"], "ATH",
-                         ("2027-03-08", "A-ATH-06", "13:00", [one for one in ALL if one != "yael"]))
-    question = {**QUESTION, "question_for_human": "להישאר בארץ או לנסוע בלי יעל?"}
     down = llm.LLMError("503 overloaded")
-    model(down, *EILAT, *athens, *[down] * 5, question)  # London without one traveler has five options.
+    model(down, *EILAT, *ATHENS, down, QUESTION)  # The last failure is London without one traveler.
     plan, events = run(scenario)
     assert [(one["destination"], one["relaxes"]) for one in plan["alternatives"]] == [
         ("ETH", ["abroad_only"]), ("ATH", ["everyone_travels"])]
@@ -266,7 +267,7 @@ def test_an_alternative_that_fails_does_not_lose_the_others(model):
 def test_a_fix_of_an_alternative_knows_what_it_gives_up(model):
     failed = [LONDON[0], visits(("2027-03-08", "A-LON-99", "13:00", ALL))]
     failed[1]["activities"][0].update(activity_id="A-LON-05", start="03:00")
-    prompts = model(*failed, CHECK_ALL, TRY, veto(1), order("itinerary"), *LONDON[1:], *EILAT, QUESTION)
+    prompts = model(*failed, CHECK_ALL, TRY, veto(1), order("itinerary"), *LONDON[1:], *EILAT, *ATHENS, QUESTION)
     run(load_scenario("s4"))
     assert "שמוותרת על האילוץ" in prompts[5] and "שמוותרת על האילוץ" in json.loads(prompts[6])["veto_instruction"]
 
@@ -275,7 +276,8 @@ def test_three_failed_rounds_end_with_alternatives(model):
     failed = [week(MEAT), CHECK_ALL, TRY, veto(3)]
     eilat = alternative(ROOMS, "ETH", ("2027-03-22", VEGETARIAN, "13:00", ALL))
     london = [LONDON[0], visits(("2027-03-22", "A-LON-05", "13:00", ALL)), *CLEAN]
-    model(bookings(ROOMS), *failed, order("itinerary"), *failed, order("itinerary"), *failed, *eilat, *london, QUESTION)
+    athens = [ATHENS[0], visits(("2027-03-22", "A-ATH-06", "13:00", WITHOUT_YAEL)), *CLEAN]
+    model(bookings(ROOMS), *failed, order("itinerary"), *failed, order("itinerary"), *failed, *eilat, *london, *athens, QUESTION)
     plan, events = run(S3)
     assert plan["status"] == "infeasible"
     assert "לא נמצאה" in plan["violated_constraints"][0]
@@ -323,6 +325,29 @@ def test_a_departure_on_a_day_without_transport():
 
 
 # The gate, the fixes and the command
+
+def test_an_alternative_over_a_personal_cap_is_refused_unless_it_gives_the_cap_up(model):
+    model(*LONDON, *EILAT, *ATHENS, QUESTION)
+    scenario = load_scenario("s4")
+    plan, _ = run(scenario)
+    capped = edit(scenario, "travelers.3.personal_budget_ils", 4000)  # London costs Ran more than this.
+    assert validate(plan, capped) == []
+    assert any("התקרה האישית" in error for error in final_gate(plan, capped))
+    given_up = [["budget", "personal_budget"], ["abroad_only"], ["everyone_travels"]]
+    assert final_gate(plan, capped, given_up) == []
+    team = Team(capped, Trace())
+    [tradeoff] = team.over_caps(plan["alternatives"][0])
+    assert tradeoff["traveler_id"] == "ran" and "4000" in tradeoff["issue"]
+
+
+def test_the_tool_calls_of_the_rules_checker_are_in_the_trace(model):
+    model(bookings(ROOMS), week(MEAT), CHECK_ALL, TRY, veto(3), order("itinerary"), week(), *CLEAN, review())
+    _, events = run(S3)
+    first, second = [event["tool_calls"] for event in events if event["agent"] == "rules_checker"]
+    assert [call["passed"] for call in first] == [True, True, True, False, False] and len(first[3]["violations"]) == 3
+    assert first[4] == {"tool": "try_change", "change": {"remove": "A-XXX"}, "passed": False}
+    assert [call["passed"] for call in second] == [True] * 4
+
 
 def test_the_final_gate_refuses_a_wrong_total(model):
     model(bookings(ROOMS), week(), *CLEAN, review())

@@ -9,8 +9,9 @@ from trip_team.world import REPO
 ORDER = {"send_to": "itinerary", "instruction": "להחליף את A-ETH-05 במסעדה צמחונית"}
 TO_LOGISTICS = {"send_to": "logistics", "instruction": "לתקן את הנימוק"}
 FALSE_REASON = {"wrong_explanation": "logistics_reason"}
-ALTERNATIVES = [{"number": 1, "total": 21305}, {"number": 2, "total": 9000}, {"number": 3, "total": 8000}]
-QUESTION = {"alternatives": [1, 2], "question_for_human": "לונדון ב-21,305 או אילת ב-9,000?"}
+ALTERNATIVES = [{"number": 1, "destination": "לונדון", "stays_home": [], "over_personal_cap_by": {"רן": 510}, "total": 21305},
+                {"number": 2, "destination": "אתונה", "stays_home": ["יעל"], "over_personal_cap_by": {}, "total": 9000}]
+QUESTION = {"question_for_human": "לונדון ב-21,305, עם חריגה של רן, או אתונה בלי יעל ב-9,000?"}
 
 
 def ask():
@@ -66,14 +67,11 @@ def test_the_question_for_the_human(model):
 
 
 @pytest.mark.parametrize("change, reason", [
-    ({"alternatives": [1]}, "לפחות 2"),
-    ({"alternatives": [1, 1]}, "לפחות 2"),
-    ({"alternatives": [1, 4]}, "לפחות 2"),
-    ({"question_for_human": "לונדון או אילת"}, "שאלה אחת"),
-    ({"question_for_human": "לונדון? אילת?"}, "שאלה אחת"),
-    ({"question_for_human": "לונדון ב-20,000?"}, "20000"),
-    ({"alternatives": [1, 3], "question_for_human": "חלופה 1 או חלופה 3?"}, "בלי מספרים"),
-    ({"alternatives": [2, 1], "question_for_human": "חלופה 1 או חלופה 2?"}, "בלי מספרים"),
+    ({"question_for_human": "לונדון עם רן או אתונה בלי יעל"}, "שאלה אחת"),
+    ({"question_for_human": "לונדון עם רן? אתונה בלי יעל?"}, "שאלה אחת"),
+    ({"question_for_human": "לונדון עם רן ב-20,000 או אתונה בלי יעל?"}, "20000"),
+    ({"question_for_human": "לונדון או אתונה?"}, "יעל, רן"),
+    ({"question_for_human": "רן חורג, או בלי יעל?"}, "אתונה, לונדון"),
 ])
 def test_a_wrong_question_goes_back(model, change, reason):
     model({**QUESTION, **change}, QUESTION)

@@ -2,7 +2,6 @@
 import json
 from types import SimpleNamespace
 
-import httpx
 import openai
 import pytest
 
@@ -12,8 +11,10 @@ SCHEMA = {"type": "object", "required": ["status"]}
 
 
 def bad_request() -> openai.BadRequestError:
-    response = httpx.Response(400, request=httpx.Request("POST", "https://example.test"))
-    return openai.BadRequestError("schema not supported", response=response, body=None)
+    """Return the error without a real response, whose HTTP library depends on the openai version."""
+    error = openai.BadRequestError.__new__(openai.BadRequestError, "schema not supported")
+    error.status_code = 400
+    return error
 
 
 def answer(text: str) -> SimpleNamespace:

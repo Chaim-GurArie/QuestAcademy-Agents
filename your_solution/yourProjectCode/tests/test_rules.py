@@ -67,7 +67,8 @@ def test_a_broken_plan_is_caught(check, path, value, expected, official):
 SCENARIO_BREAKS = [
     # The good plan costs 16,655, and Ran's part is 3,115.
     (check_budget, "group_budget_ils", 16654, ("group_budget", None, None, 16655, 16654), "budget"),
-    (check_budget, "travelers.3.personal_budget_ils", 3000, ("personal_budget", "ran", None, 3115, 3000), "budget"),
+    (check_budget, "travelers.3.personal_budget_ils", 3000, ("personal_budget", "ran", None, 3115, 3000),
+     "personal_budget"),
     (check_documents, "abroad_only", True, ("abroad_only", None, None, "ETH", "abroad"), "abroad_only"),
     (check_documents, "destinations_allowed", ["ATH"], ("destination", None, None, "ETH", ["ATH"]), None),
 ]
@@ -94,6 +95,12 @@ def test_relaxes_skips_only_its_own_rule():
 
     athens = edit(good_plan(), "destination", "ATH")
     assert check_documents(athens, load_scenario("s2"), ["passport"]) == []
+
+
+def test_giving_up_the_group_budget_keeps_the_personal_caps():
+    scenario = edit(edit(load_scenario("s2"), "group_budget_ils", 100), "travelers.3.personal_budget_ils", 3000)
+    assert [v["code"] for v in check_budget(good_plan(), scenario, ["budget"])] == ["personal_budget"]
+    assert check_budget(good_plan(), scenario, ["budget", "personal_budget"]) == []
 
 
 def test_unknown_cost_and_unknown_rules_do_not_pass():

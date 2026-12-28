@@ -8,7 +8,6 @@ from typing import Literal
 
 from pydantic import Field
 
-from ..relaxations import ENOUGH
 from ..world import World
 from .base import AGENTS, Form, Result, WrongStep, run_agent
 
@@ -31,9 +30,8 @@ class Orders(Form):
 
 
 class Question(Form):
-    """What the human has to decide."""
-    alternatives: list[int] = Field(description="מספרי החלופות שנבחרו, לפחות שתיים")
-    question_for_human: str = Field(description="שאלה אחת, שמסבירה על מה מוותרים בכל חלופה")
+    """What the human has to decide between the alternatives."""
+    question_for_human: str = Field(description="שאלה אחת, שמסבירה על מה מוותרים בכל חלופה ומי נשאר בבית")
 
 
 class DisputeQuestion(Form):
@@ -78,17 +76,16 @@ def ask_about_dispute(reason: str, problems: list[dict], plan: dict) -> Result:
 
 
 def ask_human(problems: list[str], alternatives: list[dict], trip: dict) -> Result:
-    """Choose alternatives and write one question. Each alternative has a number, and was already checked."""
+    """Write one question about all the alternatives. Each one has a number, and was already checked."""
     given = {"task": "אין תוכנית מותרת", "problems": problems, "trip": trip, "alternatives": alternatives}
 
     def handle(question: Question) -> tuple[dict, None]:
-        chosen, text = question.alternatives, question.question_for_human
-        if len(set(chosen)) != len(chosen) or len(chosen) < ENOUGH or not set(chosen) <= {
-                row["number"] for row in alternatives}:
-            raise WrongStep(f"צריך לפחות {ENOUGH} מספרים שונים מתוך alternatives")
-        # The published document numbers the chosen alternatives again, from 1.
-        if chosen != list(range(1, len(chosen) + 1)) and re.search(r"(?<![\d,])\d(?![\d,]*\d)", text):
-            raise WrongStep("המספרים של החלופות ישתנו אחרי הבחירה. כתוב את השאלה בלי מספרים של חלופות, לפי היעד")
+        text = question.question_for_human
+        missing = {name for row in alternatives
+                   for name in (row["destination"], *row["stays_home"], *row["over_personal_cap_by"]) if name not in text}
+        if missing:
+            raise WrongStep(f"השאלה צריכה להזכיר כל חלופה: היעד, מי נשאר בבית ומי חורג מהתקרה האישית. "
+                            f"חסר: {', '.join(sorted(missing))}")
         check_question(text, given)
         return question.model_dump(), None
 

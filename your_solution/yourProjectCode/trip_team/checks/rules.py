@@ -12,19 +12,20 @@ FIXED_DEPARTURE = re.compile(r"יציאה אחת ביום\D*(\d{1,2}:\d{2})")
 
 
 def check_budget(plan: dict, scenario: dict, relaxes: Iterable[str] = ()) -> list[dict]:
-    """Check the group budget and the personal caps, with the official cost."""
+    """Check the group budget and the personal caps, with the official cost.
+
+    They are two rules: relaxing budget keeps the personal caps, and personal_budget is relaxed apart.
+    """
     cost = compute_cost(plan, scenario)
     if cost is None:
         return [violation("cost_unknown", "אי אפשר לחשב את עלות התוכנית", None, scenario["group_budget_ils"])]
-    if "budget" in relaxes:
-        return []
     found = []
     total, limit = cost["total"], scenario["group_budget_ils"]
-    if total > limit:
+    if total > limit and "budget" not in relaxes:
         found.append(violation("group_budget", f"העלות {total} חורגת מהתקציב הקבוצתי {limit}", total, limit))
     for person in scenario["travelers"]:
         own, cap = cost["per_traveler"].get(person["id"], 0), person["personal_budget_ils"]
-        if cap is not None and own > cap:
+        if cap is not None and own > cap and "personal_budget" not in relaxes:
             found.append(violation("personal_budget", f"העלות של {person['name']} היא {own}, והתקרה האישית היא {cap}",
                                    own, cap, person["id"]))
     return found

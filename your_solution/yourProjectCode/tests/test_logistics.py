@@ -8,7 +8,7 @@ from trip_team.facts import cheapest_bookings, destination_facts, running_transp
 from trip_team.llm import LLMError, is_closed
 from trip_team.world import load_scenario
 
-GOOD = {"destination": "ETH", "backup_destination": None, "outbound_id": "T-ETH-F1", "return_id": "T-ETH-R2",
+GOOD = {"destination": "ETH", "outbound_id": "T-ETH-F1", "return_id": "T-ETH-R2",
         "rooms": [{"hotel_id": "H-ETH-1", "room_type": "single", "traveler_ids": ["noa"]},
                   {"hotel_id": "H-ETH-2", "room_type": "double", "traveler_ids": ["dana", "yael"]},
                   {"hotel_id": "H-ETH-2", "room_type": "double", "traveler_ids": ["itai", "ran"]}],
@@ -59,9 +59,23 @@ def test_transport_says_when_the_group_is_at_the_hotel():
     options = running_transport(load_scenario("s2"), "ETH")
     # Arrival plus a 30 minute transfer. The way back also needs 180 minutes for a flight, or 30 for a bus.
     assert {item["id"]: item["reach_hotel_at"] for item in options["outbound"]} == {
-        "T-ETH-F1": "08:55", "T-ETH-F2": "18:55", "T-ETH-B1": "13:30"}
+        "T-ETH-F1": "08:55", "T-ETH-B1": "13:30"}
     assert {item["id"]: item["leave_hotel_at"] for item in options["return"]} == {
-        "T-ETH-R1": "09:00", "T-ETH-R2": "16:00", "T-ETH-B2": "08:00"}
+        "T-ETH-R2": "16:00", "T-ETH-B2": "08:00"}
+
+
+def test_an_option_that_another_one_beats_is_not_offered():
+    offered = {city: {item["id"] for items in running_transport(load_scenario("s2"), city).values() for item in items}
+               for city in ("ETH", "ATH", "LON")}
+    # A later arrival at the same price, or an earlier way back that is not cheaper, is dropped.
+    assert offered == {"ETH": {"T-ETH-F1", "T-ETH-B1", "T-ETH-R2", "T-ETH-B2"},
+                       "ATH": {"T-ATH-F1", "T-ATH-R1", "T-ATH-R2"}, "LON": {"T-LON-F1", "T-LON-F2", "T-LON-R2"}}
+
+
+def test_the_steps_limit_says_that_it_is_per_place(model):
+    prompts = model(GOOD)
+    choose_bookings(load_scenario("s2"))
+    assert '"max_steps_per_place": 10' in prompts[0] and '"max_steps"' not in prompts[0]
 
 
 # The agent
@@ -80,7 +94,6 @@ def test_the_choice_becomes_a_plan_that_can_be_booked(model):
 
 @pytest.mark.parametrize("path, value, reason", [
     ("destination", "ATH", "לא מותר לפי דף העובדות"),
-    ("backup_destination", "ATH", "backup_destination"),
     ("outbound_id", "T-XXX", "לא קיים בנתונים"),
     ("outbound_id", "T-LON-F1", "לא נמצא ביעד"),
     ("outbound_id", "T-ETH-R1", "כרטיסי הלוך"),

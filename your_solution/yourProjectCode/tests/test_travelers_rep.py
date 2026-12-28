@@ -83,6 +83,17 @@ def test_an_empty_last_day_is_a_fact_only_if_something_fits():
     assert only["until"] is None
 
 
+def test_a_first_or_last_day_without_a_meal_is_a_fact_only_if_a_meal_fits():
+    plan = {**good_plan(), "days": []}
+    plan["transport"][0]["transport_id"], plan["transport"][1]["transport_id"] = "T-ETH-F1", "T-ETH-R2"
+    noa, *_ = traveler_facts(plan, SCENARIO)
+    assert [day["date"] for day in noa["first_or_last_day_without_meal"]] == ["2027-03-11", "2027-03-15"]
+    plan["days"] = [{"date": "2027-03-11", "items": [
+        {"activity_id": "A-ETH-06", "start": "13:00", "end": "14:30", "traveler_ids": ["noa"]}]}]
+    noa, dana, *_ = traveler_facts(plan, SCENARIO)
+    assert [len(one["first_or_last_day_without_meal"]) for one in (noa, dana)] == [1, 2]
+
+
 def test_something_without_the_money_for_it_is_not_possible():
     visits = [(day, MEAL, ["p1", "p2"]) for day in (5, 6)] + [(7, MEAL, ["p1"])]
     scenario, plan = trip(visits, person("p1"), person("p2", max_steps=9))  # The free activity has 14 steps.

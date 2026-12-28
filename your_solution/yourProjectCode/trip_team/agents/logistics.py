@@ -8,7 +8,7 @@ from typing import Iterable, Optional
 from pydantic import Field
 
 from ..checks import check_schedule, check_structure
-from ..facts import build_bookings, destination_facts, running_transport
+from ..facts import build_bookings, destination_facts, running_transport, shown
 from ..official import compute_cost
 from ..world import World
 from .base import AGENTS, Form, Result, WrongStep, run_agent
@@ -27,7 +27,6 @@ class Room(Form):
 class Choice(Form):
     """The agent's answer."""
     destination: str = Field(description="מזהה היעד")
-    backup_destination: Optional[str] = Field(description="יעד מותר אחר, למקרה שהראשון לא יצליח. null אם אין")
     outbound_id: str = Field(description="מזהה הנסיעה הלוך, לכולם")
     return_id: str = Field(description="מזהה הנסיעה חזור, לכולם")
     rooms: list[Room] = Field(description="כל החדרים. לכל מטייל מיטה אחת בדיוק")
@@ -49,7 +48,7 @@ def build_input(scenario: dict, facts: list[dict], previous: Optional[dict] = No
     given = {
         "trip": {key: scenario["trip"][key] for key in ("start_date", "end_date")},
         "group_budget_ils": scenario["group_budget_ils"],
-        "travelers": [{key: person[key] for key in TRAVELER_FIELDS} for person in scenario["travelers"]],
+        "travelers": [shown(person, TRAVELER_FIELDS) for person in scenario["travelers"]],
         "destination_facts": facts,
         "transport": {city: running_transport(scenario, city) for city in legal},
         "hotels": [hotel for hotel in World().hotels.values() if hotel["city"] in legal],
@@ -94,8 +93,6 @@ def check_choice(choice: Choice, scenario: dict, legal: list[str]) -> None:
     """Raise WrongStep if the choice cannot be booked. Budgets and steps are left to the rules checker."""
     if choice.destination not in legal:
         raise WrongStep(f"היעד {choice.destination} לא מותר לפי דף העובדות. היעדים המותרים: {', '.join(legal)}")
-    if choice.backup_destination is not None and choice.backup_destination not in set(legal) - {choice.destination}:
-        raise WrongStep("backup_destination צריך להיות יעד מותר אחר, או null")
     plan = build_bookings(scenario, choice.destination, choice.outbound_id, choice.return_id,
                           [room.model_dump() for room in choice.rooms])
     problems = check_structure(plan, scenario) + check_schedule(plan, scenario)

@@ -1,9 +1,9 @@
 """Tests of the search for rules to give up."""
 import pytest
 
-from conftest import made_up, person
+from conftest import edit, made_up, person
 from trip_team.facts import destination_facts
-from trip_team.relaxations import ENOUGH, find_options, smaller_scenario
+from trip_team.relaxations import ENOUGH, find_options, official, smaller_scenario
 from trip_team.world import load_scenario
 
 
@@ -23,6 +23,22 @@ def found(scenario: dict, **options) -> list:
 
 def test_options_of_s4():
     assert found(load_scenario("s4")) == [("LON", ["budget"], []), ("ETH", ["abroad_only"], [])]
+
+
+def test_the_third_option_of_s4_is_a_new_destination():
+    steps = find_options(load_scenario("s4"))
+    next(steps)
+    athens, london = next(steps)
+    assert (athens["destination"], athens["left_out"], athens["minimum_cost"]) == ("ATH", ["yael"], 9140)
+    assert london["destination"] == "LON" and len(london["left_out"]) == 1
+
+
+def test_a_personal_cap_is_given_up_only_if_nothing_else_works():
+    scenario, _ = made_up([person("p1"), person("p2", personal_budget_ils=1000)], group_budget_ils=100)
+    [first] = next(find_options(scenario))
+    assert first["relaxes"] == ["budget", "personal_budget"] and official(first["relaxes"]) == ["budget"]
+    enough = edit(scenario, "travelers.1.personal_budget_ils", 9000)
+    assert next(find_options(enough))[0]["relaxes"] == ["budget"]
 
 
 def test_someone_stays_home_only_if_there_is_no_other_way():
