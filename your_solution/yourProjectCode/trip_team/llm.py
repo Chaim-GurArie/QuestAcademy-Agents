@@ -141,6 +141,18 @@ def declare_required(schema: Any) -> Any:
     return schema
 
 
+def is_closed(schema: Any) -> bool:
+    """Return whether every object in a JSON Schema requires all its properties and allows no others."""
+    if isinstance(schema, list):
+        return all(map(is_closed, schema))
+    if not isinstance(schema, dict):
+        return True
+    if schema.get("type") == "object" or isinstance(schema.get("properties"), dict):
+        if schema.get("additionalProperties") is not False or set(schema.get("required", [])) != set(schema.get("properties", {})):
+            return False
+    return all(map(is_closed, schema.values()))
+
+
 def ask_api(target: Target, system: str, user: str, schema: Optional[dict] = None) -> tuple[str, Usage]:
     """Ask through any API in the OpenAI format, such as OpenAI, Google or Anthropic.
 
@@ -160,7 +172,11 @@ def ask_api(target: Target, system: str, user: str, schema: Optional[dict] = Non
     if schema:
         # Gemini rejects a schema that requires a property without declaring it.
         schema = declare_required(schema)
-        options["response_format"] = {"type": "json_schema", "json_schema": {"name": "answer", "schema": schema}}
+        answer_format = {"name": "answer", "schema": schema}
+        # Strict mode guarantees the structure, but providers accept it only for a closed schema.
+        if is_closed(schema):
+            answer_format["strict"] = True
+        options["response_format"] = {"type": "json_schema", "json_schema": answer_format}
     try:
         response = client.chat.completions.create(
             model=target.model,

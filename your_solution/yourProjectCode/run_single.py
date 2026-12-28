@@ -8,11 +8,11 @@ Examples:
 """
 import argparse
 import json
-import re
 from typing import Any, Optional
 
 from trip_team.llm import LLMError, Target, ask
 from trip_team.official import check_plan
+from trip_team.prompts import load_prompt
 from trip_team.readable import render_plan
 from trip_team.run_log import save_run
 from trip_team.structured import extract_json
@@ -23,16 +23,6 @@ RUNS = REPO / "your_solution" / "yourProjectCode" / "runs" / "single_agent"
 
 DATA = ["data/rules.json", "data/transport.json", "data/hotels.json", "data/activities.json"]
 DEFAULT_SCENARIOS = ["s2", "s3"]  # the scenarios of stage 1
-
-
-def load_prompt() -> str:
-    """Return the system prompt from the text block in prompt.md."""
-    # Read from the submitted file, so the prompt we hand in is the one that ran.
-    text = (STAGE / "prompt.md").read_text(encoding="utf-8")
-    block = re.search(r"```text\n(.+?)\n```", text, re.DOTALL)
-    if not block:
-        raise SystemExit("No ```text block with the prompt in prompt.md")
-    return block[1]
 
 
 def build_input(scenario_id: str) -> str:
@@ -102,7 +92,7 @@ def main() -> None:
     parser.add_argument("--times", type=int, default=1, help="how many runs of each scenario (default: 1)")
     args = parser.parse_args()
 
-    system = load_prompt()
+    system = load_prompt(STAGE / "prompt.md")
     schema = read_json(PACK / "output-format" / "trip_plan.schema.json")
     for scenario_id in [args.scenario] if args.scenario else DEFAULT_SCENARIOS:
         user = build_input(scenario_id)

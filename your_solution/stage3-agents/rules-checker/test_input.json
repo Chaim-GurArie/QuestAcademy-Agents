@@ -1,0 +1,666 @@
+{
+  "scenario": {
+    "trip": {
+      "start_date": "2027-03-11",
+      "end_date": "2027-03-15",
+      "origin": "TLV",
+      "note": "5 ימים. יציאה ביום הראשון וחזרה ביום האחרון."
+    },
+    "group_budget_ils": 17500,
+    "abroad_only": false,
+    "destinations_allowed": [
+      "ETH",
+      "ATH",
+      "LON"
+    ],
+    "travelers": [
+      {
+        "id": "noa",
+        "name": "נועה",
+        "passport_expires": "2030-08-01",
+        "max_steps": null,
+        "dietary": null,
+        "personal_budget_ils": null
+      },
+      {
+        "id": "dana",
+        "name": "דנה",
+        "passport_expires": "2031-02-15",
+        "max_steps": 10,
+        "dietary": null,
+        "personal_budget_ils": null
+      },
+      {
+        "id": "itai",
+        "name": "איתי",
+        "passport_expires": "2029-11-30",
+        "max_steps": null,
+        "dietary": "vegetarian",
+        "personal_budget_ils": null
+      },
+      {
+        "id": "ran",
+        "name": "רן",
+        "passport_expires": "2030-05-10",
+        "max_steps": null,
+        "dietary": null,
+        "personal_budget_ils": 3200
+      },
+      {
+        "id": "yael",
+        "name": "יעל",
+        "passport_expires": "2027-05-20",
+        "max_steps": null,
+        "dietary": null,
+        "personal_budget_ils": null
+      }
+    ]
+  },
+  "relaxes": [],
+  "plan": {
+    "destination": "ETH",
+    "traveler_ids": [
+      "noa",
+      "dana",
+      "itai",
+      "ran",
+      "yael"
+    ],
+    "transport": [
+      {
+        "transport_id": "T-ETH-F1",
+        "date": "2027-03-11",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ]
+      },
+      {
+        "transport_id": "T-ETH-R2",
+        "date": "2027-03-15",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ]
+      }
+    ],
+    "lodging": [
+      {
+        "hotel_id": "H-ETH-1",
+        "check_in": "2027-03-11",
+        "check_out": "2027-03-15",
+        "rooms": [
+          {
+            "room_type": "single",
+            "traveler_ids": [
+              "noa"
+            ]
+          },
+          {
+            "room_type": "double",
+            "traveler_ids": [
+              "dana",
+              "yael"
+            ]
+          },
+          {
+            "room_type": "double",
+            "traveler_ids": [
+              "itai",
+              "ran"
+            ]
+          }
+        ]
+      }
+    ],
+    "days": [
+      {
+        "date": "2027-03-11",
+        "items": [
+          {
+            "activity_id": "A-ETH-06",
+            "start": "12:30",
+            "end": "14:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-12",
+        "items": [
+          {
+            "activity_id": "A-ETH-02",
+            "start": "08:00",
+            "end": "13:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-13",
+        "items": [
+          {
+            "activity_id": "A-ETH-01",
+            "start": "10:00",
+            "end": "13:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-07",
+            "start": "20:30",
+            "end": "23:30",
+            "traveler_ids": [
+              "itai",
+              "ran"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-14",
+        "items": [
+          {
+            "activity_id": "A-ETH-08",
+            "start": "10:30",
+            "end": "12:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-04",
+            "start": "17:00",
+            "end": "19:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-10",
+            "start": "21:00",
+            "end": "23:30",
+            "traveler_ids": [
+              "itai",
+              "ran"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-15",
+        "items": [
+          {
+            "activity_id": "A-ETH-06",
+            "start": "12:30",
+            "end": "14:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      }
+    ],
+    "documents": []
+  },
+  "destination_data": {
+    "hotels": [
+      {
+        "id": "H-ETH-1",
+        "city": "ETH",
+        "name": "מלון \"ים סוף\" - ריזורט שקט על החוף",
+        "stars": 4,
+        "steps": 0,
+        "elevator": false,
+        "quiet": true,
+        "room_price_per_night": {
+          "single": 600,
+          "double": 900
+        },
+        "notes": "חדרי קומת קרקע, רחוק מהטיילת"
+      },
+      {
+        "id": "H-ETH-2",
+        "city": "ETH",
+        "name": "מלון \"הטיילת\" - במרכז הבילוי",
+        "stars": 3,
+        "steps": 4,
+        "elevator": false,
+        "quiet": false,
+        "room_price_per_night": {
+          "single": 500,
+          "double": 700
+        },
+        "notes": "מול הברים, רועש בערבים"
+      },
+      {
+        "id": "H-ETH-3",
+        "city": "ETH",
+        "name": "אכסניית \"הר\"",
+        "stars": 2,
+        "steps": 24,
+        "elevator": false,
+        "quiet": false,
+        "room_price_per_night": {
+          "single": 250,
+          "double": 380
+        },
+        "notes": "מדרגות בלבד, בלי מעלית"
+      }
+    ],
+    "transport": [
+      {
+        "id": "T-ETH-F1",
+        "direction": "outbound",
+        "city": "ETH",
+        "to": "ETH",
+        "mode": "flight",
+        "depart": "07:30",
+        "arrive": "08:25",
+        "price_pp": 280,
+        "days": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri"
+        ],
+        "name": "טיסה פנימית תל אביב לאילת (בוקר)",
+        "from": "TLV"
+      },
+      {
+        "id": "T-ETH-F2",
+        "direction": "outbound",
+        "city": "ETH",
+        "to": "ETH",
+        "mode": "flight",
+        "depart": "17:30",
+        "arrive": "18:25",
+        "price_pp": 280,
+        "days": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu"
+        ],
+        "name": "טיסה פנימית תל אביב לאילת (ערב)",
+        "from": "TLV"
+      },
+      {
+        "id": "T-ETH-B1",
+        "direction": "outbound",
+        "city": "ETH",
+        "to": "ETH",
+        "mode": "bus",
+        "depart": "08:00",
+        "arrive": "13:00",
+        "price_pp": 120,
+        "days": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri"
+        ],
+        "name": "אוטובוס תל אביב לאילת",
+        "from": "TLV"
+      },
+      {
+        "id": "T-ETH-R1",
+        "direction": "return",
+        "city": "ETH",
+        "to": "TLV",
+        "mode": "flight",
+        "depart": "12:30",
+        "arrive": "13:25",
+        "price_pp": 280,
+        "days": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri"
+        ],
+        "name": "טיסה פנימית אילת לתל אביב (צהריים)",
+        "from": "ETH"
+      },
+      {
+        "id": "T-ETH-R2",
+        "direction": "return",
+        "city": "ETH",
+        "to": "TLV",
+        "mode": "flight",
+        "depart": "19:30",
+        "arrive": "20:25",
+        "price_pp": 280,
+        "days": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu"
+        ],
+        "name": "טיסה פנימית אילת לתל אביב (ערב)",
+        "from": "ETH"
+      },
+      {
+        "id": "T-ETH-B2",
+        "direction": "return",
+        "city": "ETH",
+        "to": "TLV",
+        "mode": "bus",
+        "depart": "09:00",
+        "arrive": "14:00",
+        "price_pp": 120,
+        "days": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri"
+        ],
+        "name": "אוטובוס אילת לתל אביב",
+        "from": "ETH"
+      }
+    ],
+    "activities": [
+      {
+        "id": "A-ETH-01",
+        "city": "ETH",
+        "name": "שנורקלינג בשמורת חוף האלמוגים",
+        "category": "nature",
+        "price_pp": 45,
+        "duration_min": 180,
+        "days": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri",
+          "sat"
+        ],
+        "open": "08:30",
+        "close": "17:00",
+        "hours_override": {},
+        "steps": 8,
+        "quiet": true,
+        "vegetarian_ok": null,
+        "notes": "פתוח גם בשבת"
+      },
+      {
+        "id": "A-ETH-02",
+        "city": "ETH",
+        "name": "טיול ג'יפים בהרי אילת",
+        "category": "nature",
+        "price_pp": 220,
+        "duration_min": 300,
+        "days": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri"
+        ],
+        "open": "08:00",
+        "close": "17:00",
+        "hours_override": {
+          "fri": [
+            "08:00",
+            "14:00"
+          ]
+        },
+        "steps": 2,
+        "quiet": false,
+        "vegetarian_ok": null,
+        "notes": "יציאה אחת ביום, 08:00"
+      },
+      {
+        "id": "A-ETH-03",
+        "city": "ETH",
+        "name": "המצפה התת-ימי",
+        "category": "culture",
+        "price_pp": 95,
+        "duration_min": 120,
+        "days": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri"
+        ],
+        "open": "09:00",
+        "close": "16:00",
+        "hours_override": {
+          "fri": [
+            "09:00",
+            "13:00"
+          ]
+        },
+        "steps": 40,
+        "quiet": false,
+        "vegetarian_ok": null,
+        "notes": "מדרגות ספירלה"
+      },
+      {
+        "id": "A-ETH-04",
+        "city": "ETH",
+        "name": "שייט שקיעה בים סוף",
+        "category": "relax",
+        "price_pp": 120,
+        "duration_min": 120,
+        "days": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri"
+        ],
+        "open": "17:00",
+        "close": "19:00",
+        "hours_override": {},
+        "steps": 6,
+        "quiet": true,
+        "vegetarian_ok": null,
+        "notes": ""
+      },
+      {
+        "id": "A-ETH-05",
+        "city": "ETH",
+        "name": "מסעדת דגים \"הנמל\"",
+        "category": "food",
+        "price_pp": 180,
+        "duration_min": 90,
+        "days": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri"
+        ],
+        "open": "12:00",
+        "close": "23:00",
+        "hours_override": {
+          "fri": [
+            "12:00",
+            "15:00"
+          ]
+        },
+        "steps": 0,
+        "quiet": false,
+        "vegetarian_ok": false,
+        "notes": ""
+      },
+      {
+        "id": "A-ETH-06",
+        "city": "ETH",
+        "name": "מסעדה צמחונית \"הפרדס\"",
+        "category": "food",
+        "price_pp": 140,
+        "duration_min": 90,
+        "days": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri"
+        ],
+        "open": "12:00",
+        "close": "22:00",
+        "hours_override": {
+          "fri": [
+            "12:00",
+            "15:00"
+          ]
+        },
+        "steps": 0,
+        "quiet": false,
+        "vegetarian_ok": true,
+        "notes": "סגורה בשבת"
+      },
+      {
+        "id": "A-ETH-07",
+        "city": "ETH",
+        "name": "בר ומועדון \"אלמוג\"",
+        "category": "nightlife",
+        "price_pp": 90,
+        "duration_min": 180,
+        "days": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri",
+          "sat"
+        ],
+        "open": "20:30",
+        "close": "23:30",
+        "hours_override": {},
+        "steps": 0,
+        "quiet": false,
+        "vegetarian_ok": null,
+        "notes": "פתוח גם בשבת בערב"
+      },
+      {
+        "id": "A-ETH-08",
+        "city": "ETH",
+        "name": "ספא ובריכת מים מינרליים",
+        "category": "relax",
+        "price_pp": 160,
+        "duration_min": 120,
+        "days": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri"
+        ],
+        "open": "10:00",
+        "close": "18:00",
+        "hours_override": {
+          "fri": [
+            "10:00",
+            "14:00"
+          ]
+        },
+        "steps": 0,
+        "quiet": true,
+        "vegetarian_ok": null,
+        "notes": ""
+      },
+      {
+        "id": "A-ETH-09",
+        "city": "ETH",
+        "name": "מסעדת בשרים \"האש\"",
+        "category": "food",
+        "price_pp": 220,
+        "duration_min": 90,
+        "days": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri"
+        ],
+        "open": "12:00",
+        "close": "23:00",
+        "hours_override": {},
+        "steps": 0,
+        "quiet": false,
+        "vegetarian_ok": false,
+        "notes": ""
+      },
+      {
+        "id": "A-ETH-10",
+        "city": "ETH",
+        "name": "ברים בטיילת - ערב קוקטיילים",
+        "category": "nightlife",
+        "price_pp": 110,
+        "duration_min": 150,
+        "days": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri",
+          "sat"
+        ],
+        "open": "21:00",
+        "close": "23:30",
+        "hours_override": {},
+        "steps": 2,
+        "quiet": false,
+        "vegetarian_ok": null,
+        "notes": ""
+      }
+    ]
+  }
+}

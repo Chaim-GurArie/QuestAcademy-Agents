@@ -4,7 +4,7 @@ import sys
 
 from pydantic import BaseModel, ValidationError
 
-from .llm import ATTEMPTS, LLMError, ask
+from .llm import ATTEMPTS, LLMError, Reply, Usage, ask
 
 
 def extract_json(text: str) -> dict:
@@ -26,19 +26,27 @@ def describe(error: ValueError) -> list[str]:
     return [str(error)]
 
 
-def ask_json(system: str, user: str, schema: type[BaseModel]) -> BaseModel:
-    """Ask until the answer fits the pydantic model, and return it as an instance.
+def ask_json(system: str, user: str, schema: type[BaseModel]) -> tuple[BaseModel, Reply]:
+    """Ask until the answer fits the pydantic model. Return it as an instance, with the model's reply.
 
+    The reply's usage and failures cover the invalid answers too.
     Raises LLMError after ATTEMPTS invalid answers.
     """
-    prompt = user
+    prompt, usage, failures = user, [], []
     for attempt in range(1, ATTEMPTS + 1):
         reply = ask(system, prompt, schema.model_json_schema())
+        usage.append(reply.usage)
+        failures += reply.failures
         try:
-            return schema.model_validate(extract_json(reply.text))
+            answer = schema.model_validate(extract_json(reply.text))
+            reply.usage, reply.failures = Usage.total(usage), failures
+            return answer, reply
         except ValueError as error:  # Covers both JSON errors and pydantic's ValidationError.
             problems = "\n".join(f"- {line}" for line in describe(error))
-        print(f"{reply.model}: invalid answer {attempt}/{ATTEMPTS}\n{problems}", file=sys.stderr)
+        failures.append(f"{reply.model}: invalid answer {attempt}/{ATTEMPTS}\n{problems}")
+        print(failures[-1], file=sys.stderr)
         prompt = (f"{user}\n\nהתשובה הקודמת שלך:\n{reply.text}\n\n"
                   f"היא נפסלה בגלל השגיאות האלה:\n{problems}\n\nתקן והחזר רק את ה-JSON המלא.")
-    raise LLMError(f"No valid JSON after {ATTEMPTS} attempts. Last problems:\n{problems}")
+    error = LLMError(f"No valid JSON after {ATTEMPTS} attempts. Last problems:\n{problems}", Usage.total(usage))
+    error.failures = failures
+    raise error
