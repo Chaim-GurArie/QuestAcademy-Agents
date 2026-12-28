@@ -1,7 +1,6 @@
 """Model access for all agents: one entry point, ask(), configured in .env."""
 import json
 import os
-import subprocess
 import sys
 import time
 from dataclasses import astuple, dataclass, field
@@ -93,42 +92,6 @@ class Target:
         return urlparse(self.base_url).hostname or self.provider
 
 
-def ask_claude_code(target: Target, system: str, user: str, schema: Optional[dict] = None) -> tuple[str, Usage]:
-    """Ask through the Claude Code CLI signed in on this computer.
-
-    With a schema, Claude Code enforces the JSON structure of the answer.
-    """
-    command = ["claude", "-p", "--safe-mode", "--tools", "", "--no-session-persistence",
-               "--output-format", "json", "--model", target.model, "--system-prompt", system]
-    if schema:
-        # Claude Code rejects the "$schema" key, which only names the JSON Schema version.
-        schema = {key: value for key, value in schema.items() if key != "$schema"}
-        command += ["--json-schema", json.dumps(schema, ensure_ascii=False)]
-    # Without the key, the run uses the subscription and not the paid API account.
-    env = {name: value for name, value in os.environ.items() if name != "ANTHROPIC_API_KEY"}
-    try:
-        run = subprocess.run(command, input=user, env=env, capture_output=True,
-                             text=True, encoding="utf-8", timeout=900)
-    except FileNotFoundError:
-        raise LLMConfigError("claude command not found. Install Claude Code or use the api provider") from None
-    except subprocess.TimeoutExpired:
-        raise LLMError("Claude Code timed out after 15 minutes") from None
-    try:
-        answer = json.loads(run.stdout)
-    except json.JSONDecodeError:
-        raise LLMError(f"Claude Code failed: {(run.stderr or run.stdout).strip()[:300]}") from None
-    tokens = answer.get("usage") or {}
-    # Cached input is reported apart from input_tokens.
-    input_parts = [tokens[name] for name in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
-                   if tokens.get(name) is not None]
-    usage = Usage(sum(input_parts) if input_parts else None, tokens.get("output_tokens"), answer.get("total_cost_usd"))
-    if run.returncode or answer.get("is_error"):
-        raise LLMError(f"Claude Code failed: {answer.get('result') or answer.get('errors')}", usage)
-    if answer.get("structured_output") is not None:
-        return json.dumps(answer["structured_output"], ensure_ascii=False), usage
-    return answer["result"], usage
-
-
 def declare_required(schema: Any) -> Any:
     """Return a copy of a JSON Schema in which every required property is also declared."""
     if isinstance(schema, list):
@@ -198,7 +161,7 @@ def ask_api(target: Target, system: str, user: str, schema: Optional[dict] = Non
     return answer.message.content, usage
 
 
-PROVIDERS = {"api": ask_api, "claude_code": ask_claude_code}
+PROVIDERS = {"api": ask_api}
 
 
 def try_model(target: Target, system: str, user: str, schema: Optional[dict],
@@ -210,8 +173,10 @@ def try_model(target: Target, system: str, user: str, schema: Optional[dict],
     Failed attempts are appended to failures, and the usage of every attempt to attempts.
     Raises LLMError after the last one.
     """
-    if target.provider not in PROVIDERS or not target.model:
-        raise LLMConfigError(f"Set a model and a valid provider in .env ({', '.join(PROVIDERS)})")
+    if target.provider not in PROVIDERS:
+        raise LLMConfigError(f"Unknown provider '{target.provider}'. Set PROVIDER in .env to {' or '.join(PROVIDERS)}")
+    if not target.model:
+        raise LLMConfigError("MODEL is missing in .env")
     attempt = 1
     while True:
         try:

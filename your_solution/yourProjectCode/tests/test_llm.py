@@ -1,4 +1,4 @@
-"""Tests of a provider that refuses the JSON schema. The API client is fake."""
+"""Tests of the model connection: a refused JSON schema and wrong settings. The API client is fake."""
 import json
 from types import SimpleNamespace
 
@@ -65,3 +65,14 @@ def test_second_refusal_is_a_configuration_error(fake_api):
 
     assert len(requests) == 2
     assert len(caught.value.failures) == 2
+
+
+@pytest.mark.parametrize("name, value, reason", [
+    ("PROVIDER", "other", "Unknown provider 'other'"), ("PROVIDER", "", "Unknown provider ''"),
+    ("MODEL", "", "MODEL is missing"), ("API_KEY", "", "API_KEY is missing"),
+])
+def test_wrong_settings_give_a_clear_error(fake_api, monkeypatch, name, value, reason):
+    monkeypatch.setenv(f"LLM_PRIMARY_{name}", value)
+    with pytest.raises(LLMError, match=reason):
+        ask("system", "user")
+    assert fake_api[1] == []
