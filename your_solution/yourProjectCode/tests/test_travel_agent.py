@@ -1,8 +1,10 @@
 """Tests of the travel agent's decisions. The model is fake."""
 import pytest
 
-from trip_team.agents.travel_agent import DisputeQuestion, Orders, Question, ask_about_dispute, ask_human, route_veto
+from trip_team.agents.travel_agent import PROMPT, DisputeQuestion, Orders, Question, ask_about_dispute, ask_human, route_veto
 from trip_team.llm import is_closed
+from trip_team.prompts import load_prompt
+from trip_team.world import REPO
 
 ORDER = {"send_to": "itinerary", "instruction": "להחליף את A-ETH-05 במסעדה צמחונית"}
 TO_LOGISTICS = {"send_to": "logistics", "instruction": "לתקן את הנימוק"}
@@ -77,6 +79,10 @@ def test_a_wrong_question_goes_back(model, change, reason):
     model({**QUESTION, **change}, QUESTION)
     result = ask()
     assert reason in result.corrections[0] and result.output == QUESTION
+
+
+def test_the_prompt_in_stage_4_is_the_one_that_runs():
+    assert load_prompt(REPO / "your_solution/stage4-travel-agent/travel-agent.md") == load_prompt(PROMPT)
 
 
 def test_the_forms_are_closed():
