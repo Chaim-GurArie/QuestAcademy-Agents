@@ -1,0 +1,55 @@
+{
+  "verdict": "veto",
+  "vetoed_for": [
+    "noa",
+    "itai",
+    "ran"
+  ],
+  "travelers": [
+    {
+      "traveler_id": "noa",
+      "wish_met": "yes",
+      "explanations_correct": false,
+      "wrong_explanation": "logistics_reason",
+      "problem": "הפעילויות A-ETH-01 ו-A-ETH-04 מופיעות אצל נועה בפעם השלישית, וההסבר הכללי כותב 'שני יחיד' בעוד שיש חדר יחיד אחד ושני חדרים זוגיים.",
+      "fixable": true,
+      "suggested_fix": "לתקן את ההסבר לשני חדרים זוגיים וחדר יחיד אחד, ולהחליף את ההופעה השלישית של A-ETH-04 ב-14.3 בפעילות אחרת שנועה עוד לא עשתה."
+    },
+    {
+      "traveler_id": "dana",
+      "wish_met": "not_relevant",
+      "explanations_correct": true,
+      "wrong_explanation": null,
+      "problem": "אין ארוחה ב-13.3, ואין מסעדה פתוחה בשבת בנתונים.",
+      "fixable": false,
+      "suggested_fix": null
+    },
+    {
+      "traveler_id": "itai",
+      "wish_met": "yes",
+      "explanations_correct": true,
+      "wrong_explanation": null,
+      "problem": "A-ETH-07 מופיע אצל איתי בפעם השלישית (12.3, 13.3, 14.3).",
+      "fixable": true,
+      "suggested_fix": "ב-14.3 לאיתי בלבד להוריד את A-ETH-07 ולהוסיף את A-ETH-10 בשעה 21:00, שאיתי עשה רק פעם אחת."
+    },
+    {
+      "traveler_id": "ran",
+      "wish_met": "not_relevant",
+      "explanations_correct": true,
+      "wrong_explanation": null,
+      "problem": "A-ETH-01 מופיע אצל רן ארבע פעמים (11.3, 12.3, 13.3, 14.3).",
+      "fixable": true,
+      "suggested_fix": "למחוק את A-ETH-01 לרן מ-12.3 ומ-14.3, כך שייוותרו שתי הופעות בלבד; לרן יש שם פעילות אחרת בכל אחד מהימים האלה."
+    },
+    {
+      "traveler_id": "yael",
+      "wish_met": "not_relevant",
+      "explanations_correct": true,
+      "wrong_explanation": null,
+      "problem": "אין ארוחה ב-13.3, ואין מסעדה פתוחה בשבת בנתונים.",
+      "fixable": false,
+      "suggested_fix": null
+    }
+  ]
+}

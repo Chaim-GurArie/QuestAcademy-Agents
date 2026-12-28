@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from conftest import ALL, edit, good_plan
+from conftest import ALL, APPROVE, CHECK_ALL, edit, good_plan, step
 from trip_team.agents.base import CORRECTIONS
 from trip_team.agents.rules_checker import LIMIT, NO_FIX, TOOLS, Step, build_input, check_rules
 from trip_team.llm import LLMError, Usage, is_closed
@@ -15,16 +15,6 @@ BAD_PLAN = edit(good_plan(), "days.0.items.0.activity_id", "A-ETH-05")
 SWAP = {"remove": "A-ETH-05", "add": "A-ETH-06"}
 
 
-def step(action: str = "call_tools", tools: list = (), change: dict = None, verdict: str = None, violations: list = ()):
-    """Return one answer of the model."""
-    if change is not None:
-        change = {"remove": None, "add": None, "date": None, "start": None, "traveler_ids": None, **change}
-    return {"action": action, "tools": list(tools), "try_change": change, "verdict": verdict,
-            "violations": [dict(zip(("violation_id", "suggested_fix", "fix_id"), row)) for row in violations]}
-
-
-CHECK_ALL = step(tools=TOOLS)
-APPROVE = step("decide", verdict="approve")
 FAILED_TRY = step(change={"remove": "A-XXX"})
 NO_FIX_FOUND = step("decide", verdict="veto", violations=[("v1", NO_FIX, None)])
 

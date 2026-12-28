@@ -6,6 +6,7 @@ import pytest
 
 import run_single
 from trip_team import structured
+from trip_team.agents.rules_checker import TOOLS as RULE_CHECKS
 from trip_team.checks import check_access, check_budget, check_documents, check_schedule, check_structure
 from trip_team.llm import Reply, Usage
 from trip_team.official import check_plan, compute_cost, load_validator
@@ -14,6 +15,7 @@ from trip_team.world import PACK
 TOOLS = [check_budget, check_documents, check_schedule, check_access]
 ALL = ["noa", "dana", "itai", "ran", "yael"]
 OPEN_WITHOUT_SATURDAY = ["sun", "mon", "tue", "wed", "thu", "fri"]
+
 
 def official_errors(plan: dict, scenario: dict) -> list:
     """Return the validator's errors for any scenario dict. The stated total is set right first."""
@@ -56,17 +58,37 @@ def facts(violations: list) -> list:
 
 @pytest.fixture
 def model(monkeypatch):
-    """Return a function that sets the model's answers. It returns the list of prompts the model got."""
+    """Return a function that sets the model's answers. It returns the list of prompts the model got.
+
+    An answer that is an exception is raised, as when no model answers.
+    """
     def answers(*steps):
         steps, prompts = list(steps), []
 
         def ask(system, user, schema):
             prompts.append(user)
-            return Reply(json.dumps(steps.pop(0)), "fake-model", "fake", usage=Usage(10, 1))
+            answer = steps.pop(0)
+            if isinstance(answer, Exception):
+                raise answer
+            return Reply(json.dumps(answer), "fake-model", "fake", usage=Usage(10, 1))
 
         monkeypatch.setattr(structured, "ask", ask)
         return prompts
     return answers
+
+
+# Answers of a fake rules checker
+
+def step(action: str = "call_tools", tools: list = (), change: dict = None, verdict: str = None, violations: list = ()):
+    """Return one answer of the model."""
+    if change is not None:
+        change = {"remove": None, "add": None, "date": None, "start": None, "traveler_ids": None, **change}
+    return {"action": action, "tools": list(tools), "try_change": change, "verdict": verdict,
+            "violations": [dict(zip(("violation_id", "suggested_fix", "fix_id"), row)) for row in violations]}
+
+
+CHECK_ALL = step(tools=RULE_CHECKS)
+APPROVE = step("decide", verdict="approve")
 
 
 # Made-up scenarios: nothing may depend on the four scenarios of the task
