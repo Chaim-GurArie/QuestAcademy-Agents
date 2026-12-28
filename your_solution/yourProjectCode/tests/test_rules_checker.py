@@ -91,6 +91,13 @@ def test_giving_up_without_trying_a_fix_is_refused(model):
     assert result.output["violations"][0]["suggested_fix"] == NO_FIX
 
 
+def test_no_fix_is_accepted_when_the_calls_ran_out(model):
+    model(CHECK_ALL, *[FAILED_TRY] * (LIMIT - len(TOOLS)), NO_FIX_FOUND)
+    result = check_rules(BAD_PLAN, SCENARIO)
+    assert result.corrections == []
+    assert len(result.tool_calls) == LIMIT
+
+
 def test_deciding_or_trying_before_the_checks_is_refused(model):
     model(APPROVE, step(change=SWAP), CHECK_ALL, APPROVE)
     assert len(check_rules(good_plan(), SCENARIO).corrections) == 2

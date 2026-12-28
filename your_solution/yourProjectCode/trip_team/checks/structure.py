@@ -102,7 +102,7 @@ class StructureCheck:
         kind = room.get("room_type")
         hotel_id = hotel and hotel["id"]
         if hotel and not find(hotel["room_price_per_night"], kind):
-            self.report("room_type", f"אין חדר מסוג {kind} ב{hotel['name']}", kind,
+            self.report("room_type", f"{hotel['name']}: אין חדר מסוג {kind}", kind,
                         list(hotel["room_price_per_night"]), item=hotel_id)
             return False
         most, count = find(self.world.rules["room_types"], kind), len(as_list(room.get("traveler_ids")))

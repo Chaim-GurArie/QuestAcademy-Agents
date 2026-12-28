@@ -41,7 +41,7 @@ def check_documents(plan: dict, scenario: dict, relaxes: Iterable[str] = ()) -> 
     if not destination or reader.city not in allowed:
         return found + [violation("destination", f"היעד {reader.city} לא מותר בתרחיש", reader.city, allowed)]
     if scenario.get("abroad_only") and not destination["abroad"] and "abroad_only" not in relaxes:
-        found.append(violation("abroad_only", f"היעד חייב להיות בחו\"ל, ו{destination['name']} בארץ",
+        found.append(violation("abroad_only", f"{destination['name']}: היעד בארץ, וצריך יעד בחו\"ל",
                                reader.city, "abroad"))
 
     if destination["passport"] and "passport" not in relaxes:
@@ -141,7 +141,7 @@ def check_hours(item: dict, weekday: str, start: int, end: int) -> list[dict]:
     # Written only in the notes, so the official validator does not check it.
     departure = FIXED_DEPARTURE.search(item["notes"])
     if departure and start != to_minutes(departure[1]):
-        found.append(violation("fixed_departure", f"ל{item['name']} יש יציאה אחת ביום, בשעה {departure[1]}",
+        found.append(violation("fixed_departure", f"{item['name']}: יציאה אחת ביום, בשעה {departure[1]}",
                                to_clock(start), departure[1], item=item["id"]))
     return found
 
@@ -155,8 +155,9 @@ def check_access(plan: dict, scenario: dict, relaxes: Iterable[str] = ()) -> lis
         for person in people:
             most = person["max_steps"]
             if most is not None and item["steps"] > most:
-                found.append(violation("steps", f"ב{item['name']} יש {item['steps']} מדרגות, והמקסימום של {person['name']} הוא {most}",
-                                       item["steps"], most, person["id"], item["id"]))
+                found.append(violation(
+                    "steps", f"{item['name']}: {item['steps']} מדרגות, והמקסימום של {person['name']} הוא {most}",
+                    item["steps"], most, person["id"], item["id"]))
     for item, people in visits:
         for person in people:
             if person["dietary"] not in (None, "vegetarian"):
