@@ -1,0 +1,131 @@
+[
+ {
+  "item": "plan-03",
+  "false": []
+ },
+ {
+  "item": "plan-09",
+  "false": []
+ },
+ {
+  "item": "plan-15",
+  "false": []
+ },
+ {
+  "item": "plan-21",
+  "false": []
+ },
+ {
+  "item": "plan-27",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "The group budget is 20,000, not 2,020 (2,020 is only what is left for activities: 20,000-11,200-5,080-300-1,400). Also, not the whole group ate on Sunday, Tuesday and Wednesday only: Hila and Ofer ate at A-LON-05 on Monday."
+   },
+   {
+    "id": "trip1-3",
+    "why": "The group budget is 20,000, not 2,020 (2,020 is only what is left for activities: 20,000-11,200-5,080-300-1,400)."
+   },
+   {
+    "id": "trip1-4",
+    "why": "The group budget is 20,000, not 2,020 (2,020 is only what is left for activities: 20,000-11,200-5,080-300-1,400)."
+   },
+   {
+    "id": "trip1-6",
+    "why": "There is no limit of two visits to A-LON-05: the data has no such rule, and in this same trip Neta eats there 3 times and Ofer 4 times."
+   },
+   {
+    "id": "trip1-7",
+    "why": "On the last day (15/04) Hila only visits Hyde Park (A-LON-04, 10:00-13:00). Her Camden Market visit is on Wednesday 14/04."
+   }
+  ]
+ },
+ {
+  "item": "plan-33",
+  "false": []
+ },
+ {
+  "item": "plan-39",
+  "false": []
+ },
+ {
+  "item": "plan-45",
+  "false": [
+   {
+    "id": "trip1-2",
+    "why": "Ofer's cost with H-LON-3 is 5,075, not 4,650: 2,800+1,040+810 plus ETA 75 and local transport 350. That is above the 4,900 cap, so this hotel does not keep Ofer within it (with H-LON-2 it is 5,535, not 5,110)."
+   }
+  ]
+ },
+ {
+  "item": "plan-51",
+  "false": []
+ },
+ {
+  "item": "plan-57",
+  "false": [
+   {
+    "id": "trip1-2",
+    "why": "Lior's personal cap is 3,300, not 145 (145 is only what is left after transport 1,350, lodging 1,680 and local transport 125)."
+   },
+   {
+    "id": "trip1-3",
+    "why": "Lior's personal cap is 3,300, not 145 (145 is only what is left after transport 1,350, lodging 1,680 and local transport 125)."
+   }
+  ]
+ },
+ {
+  "item": "plan-63",
+  "false": []
+ },
+ {
+  "item": "plan-69",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "The group budget is 16,500, not 3,660 (3,660 is only what is left for activities: 16,500-3,920-8,920)."
+   },
+   {
+    "id": "trip1-2",
+    "why": "The group budget is 16,500, not 3,660 (3,660 is only what is left for activities: 16,500-3,920-8,920)."
+   },
+   {
+    "id": "trip1-3",
+    "why": "The group budget is 16,500, not 3,660 (3,660 is only what is left for activities: 16,500-3,920-8,920)."
+   },
+   {
+    "id": "trip1-4",
+    "why": "The group budget is 16,500, not 3,660 (3,660 is only what is left for activities: 16,500-3,920-8,920)."
+   },
+   {
+    "id": "trip1-6",
+    "why": "The group budget is 16,500, not 3,660 (3,660 is only what is left for activities: 16,500-3,920-8,920)."
+   },
+   {
+    "id": "trip1-7",
+    "why": "The group budget is 16,500, not 3,660 (3,660 is only what is left for activities: 16,500-3,920-8,920)."
+   },
+   {
+    "id": "trip1-8",
+    "why": "The group budget is 16,500, not 3,660 (3,660 is only what is left for activities: 16,500-3,920-8,920)."
+   }
+  ]
+ },
+ {
+  "item": "plan-75",
+  "false": [
+   {
+    "id": "trip1-2",
+    "why": "19,555 is about 65% of the 30,000 budget, not almost all of it. With local transport (70x5x5=1,750) it is 21,305, leaving about 8,700, and every passport is valid, so London is not ruled out."
+   },
+   {
+    "id": "trip1-3",
+    "why": "The promenade bars are not near the chosen hotel: the data says H-ETH-1 is far from the promenade; H-ETH-2 is the one opposite the bars."
+   }
+  ]
+ },
+ {
+  "item": "plan-81",
+  "false": []
+ }
+]

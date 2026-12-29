@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="Arial, sans-serif" direction="rtl" role="img" aria-label="השוואה בין חמש השיטות">
+<rect width="760" height="470" fill="#ffffff"/>
+<text x="745.0" y="26" font-size="16" fill="#191919" text-anchor="start">תוכניות עם הסבר שגוי</text>
+<text x="745.0" y="45" font-size="12" fill="#666666" text-anchor="start">אחוז מהתוכניות שנבדקו, כל התרחישים. פחות זה טוב יותר</text>
+<text x="745.0" y="75" font-size="14" fill="#191919" text-anchor="start">1. יחיד שהוגש</text>
+<path d="M520 60h-416.0q-4 0 -4 4v12q0 4 4 4h416.0z" fill="#257de0"/>
+<text x="92.0" y="75" font-size="14" fill="#191919" text-anchor="start">72%</text>
+<text x="745.0" y="107" font-size="14" fill="#191919" text-anchor="start">2. יחיד עם דף העובדות</text>
+<path d="M520 92h-306.2q-4 0 -4 4v12q0 4 4 4h306.2z" fill="#257de0"/>
+<text x="201.8" y="107" font-size="14" fill="#191919" text-anchor="start">53%</text>
+<text x="745.0" y="139" font-size="14" fill="#191919" text-anchor="start">3. אותו יחיד, עם בדיקות קוד</text>
+<path d="M520 124h-269.7q-4 0 -4 4v12q0 4 4 4h269.7z" fill="#257de0"/>
+<text x="238.3" y="139" font-size="14" fill="#191919" text-anchor="start">47%</text>
+<text x="745.0" y="171" font-size="14" fill="#191919" text-anchor="start">4. הצוות</text>
+<path d="M520 156h-189.8q-4 0 -4 4v12q0 4 4 4h189.8z" fill="#257de0"/>
+<text x="318.2" y="171" font-size="14" fill="#191919" text-anchor="start">33%</text>
+<text x="745.0" y="203" font-size="14" fill="#191919" text-anchor="start">5. הצוות בלי הנציג</text>
+<path d="M520 188h-157.5q-4 0 -4 4v12q0 4 4 4h157.5z" fill="#257de0"/>
+<text x="350.5" y="203" font-size="14" fill="#191919" text-anchor="start">28%</text>
+<path d="M520.5 54v164" stroke="#c2c2c2"/>
+<text x="745.0" y="261" font-size="16" fill="#191919" text-anchor="start">ימים מלאים בלי ארוחה</text>
+<text x="745.0" y="280" font-size="12" fill="#666666" text-anchor="start">ממוצע לריצה, h1 עד h3. פחות זה טוב יותר</text>
+<text x="745.0" y="310" font-size="14" fill="#191919" text-anchor="start">1. יחיד שהוגש</text>
+<path d="M520 295h-416.0q-4 0 -4 4v12q0 4 4 4h416.0z" fill="#257de0"/>
+<text x="92.0" y="310" font-size="14" fill="#191919" text-anchor="start">11.7</text>
+<text x="745.0" y="342" font-size="14" fill="#191919" text-anchor="start">2. יחיד עם דף העובדות</text>
+<path d="M520 327h-84.3q-4 0 -4 4v12q0 4 4 4h84.3z" fill="#257de0"/>
+<text x="423.7" y="342" font-size="14" fill="#191919" text-anchor="start">2.5</text>
+<text x="745.0" y="374" font-size="14" fill="#191919" text-anchor="start">3. אותו יחיד, עם בדיקות קוד</text>
+<path d="M520 359h-79.5q-4 0 -4 4v12q0 4 4 4h79.5z" fill="#257de0"/>
+<text x="428.5" y="374" font-size="14" fill="#191919" text-anchor="start">2.3</text>
+<text x="745.0" y="406" font-size="14" fill="#191919" text-anchor="start">4. הצוות</text>
+<path d="M520 391h-166.0q-4 0 -4 4v12q0 4 4 4h166.0z" fill="#257de0"/>
+<text x="342.0" y="406" font-size="14" fill="#191919" text-anchor="start">4.8</text>
+<text x="745.0" y="438" font-size="14" fill="#191919" text-anchor="start">5. הצוות בלי הנציג</text>
+<path d="M520 423h-163.0q-4 0 -4 4v12q0 4 4 4h163.0z" fill="#257de0"/>
+<text x="345.0" y="438" font-size="14" fill="#191919" text-anchor="start">4.7</text>
+<path d="M520.5 289v164" stroke="#c2c2c2"/>
+</svg>

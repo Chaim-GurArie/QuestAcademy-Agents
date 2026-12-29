@@ -1,0 +1,15 @@
+{
+ "condition": "single",
+ "scenario": "h4",
+ "run": 5,
+ "outcome": "interrupted",
+ "finished": "2026-12-29T16:29:21",
+ "seconds": 45,
+ "slept": false,
+ "calls": 3,
+ "input_tokens": 0,
+ "output_tokens": 0,
+ "error": "No model answered.\nPRIMARY (claude_code, claude-haiku-5-5): Claude Code failed: You've hit your 5-hour limit · resets 4:30pm (Asia/Jerusalem)",
+ "plan": null,
+ "trace": []
+}

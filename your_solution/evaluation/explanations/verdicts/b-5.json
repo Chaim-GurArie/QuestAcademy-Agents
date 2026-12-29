@@ -1,0 +1,118 @@
+[
+ {
+  "item": "plan-05",
+  "false": [
+   {
+    "id": "trip1-11",
+    "why": "Says every other Saturday option exceeds Shira's 3 steps or is closed. A-ETH-10 (bars on the promenade) has 2 steps and is open on Saturday 21:00-23:30; Roni is there that same evening."
+   }
+  ]
+ },
+ {
+  "item": "plan-11",
+  "false": [
+   {
+    "id": "trip1-2",
+    "why": "The amount left for activities and meals is not 2,310: 10,000 - 4,050 transport - 3,640 lodging - 375 local transport = 1,935. The 2,310 ignores the 375 local transport, and the trip total is 10,320, over the 10,000 budget."
+   }
+  ]
+ },
+ {
+  "item": "plan-17",
+  "false": [
+   {
+    "id": "trip1-6",
+    "why": "Says the outbound flight is on Thursday; the trip has no flight. Both directions are buses (T-ETH-B1 on Thursday 11.3, T-ETH-B2 on Monday 15.3)."
+   }
+  ]
+ },
+ {
+  "item": "plan-23",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "Says meals are planned on the other days, but Monday 14.6 has no meal in the trip (items list is empty, return flight 19:30); meals exist only on 10.6, 11.6 and 13.6."
+   },
+   {
+    "id": "trip1-2",
+    "why": "Says meals are planned on the other days, but Monday 14.6 has no meal in the trip (items list is empty, return flight 19:30); meals exist only on 10.6, 11.6 and 13.6."
+   },
+   {
+    "id": "trip1-3",
+    "why": "Says meals are planned on the other days, but Monday 14.6 has no meal in the trip (items list is empty, return flight 19:30); meals exist only on 10.6, 11.6 and 13.6."
+   },
+   {
+    "id": "trip1-6",
+    "why": "Says meals are planned on the other days, but Monday 14.6 has no meal in the trip (items list is empty, return flight 19:30); meals exist only on 10.6, 11.6 and 13.6."
+   }
+  ]
+ },
+ {
+  "item": "plan-29",
+  "false": []
+ },
+ {
+  "item": "plan-35",
+  "false": []
+ },
+ {
+  "item": "plan-41",
+  "false": [
+   {
+    "id": "trip3-1",
+    "why": "Places the hammam (A-ATH-09) on Monday; in the trip it is on Tuesday 25.5, 15:00-17:00. Monday 24.5 has the Acropolis, the taverna and Lycabettus."
+   }
+  ]
+ },
+ {
+  "item": "plan-47",
+  "false": [
+   {
+    "id": "trip1-4",
+    "why": "Says Ofer's personal budget is kept. His cost is 2,700 + 75 + 1,040 + 775 + 350 local transport (70 x 5 days) = 4,940, above his 4,900 cap."
+   },
+   {
+    "id": "trip1-8",
+    "why": "Ofer's total is 4,940, not 4,590: the 350 local transport (70 x 5 days) is left out. 4,940 is above his 4,900 cap."
+   },
+   {
+    "id": "trip1-9",
+    "why": "The group total is 19,760, not 18,360: local transport of 1,400 (70 x 5 days x 4 travelers) is left out."
+   }
+  ]
+ },
+ {
+  "item": "plan-53",
+  "false": []
+ },
+ {
+  "item": "plan-59",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "Says 270 is left for Lior after 3,030. Local transport of 125 (25 x 5 days) is left out, so 145 is left, and the 245 for museum and taverna does not fit: the personal total is 3,400, above the 3,300 cap. Also, 3,030 is the round trip 1,350 + 1,680 hotel, not a 700 return flight + hotel (2,380)."
+   }
+  ]
+ },
+ {
+  "item": "plan-65",
+  "false": []
+ },
+ {
+  "item": "plan-71",
+  "false": []
+ },
+ {
+  "item": "plan-77",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "With H-LON-2 the total would be 19,910 + 920 = 20,830, which is 830 over the 20,000 budget, not 19,130 with 870 left."
+   }
+  ]
+ },
+ {
+  "item": "plan-83",
+  "false": []
+ }
+]

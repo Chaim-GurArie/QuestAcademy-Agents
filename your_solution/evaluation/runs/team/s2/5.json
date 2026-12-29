@@ -1,0 +1,416 @@
+{
+ "condition": "team",
+ "scenario": "s2",
+ "run": 5,
+ "outcome": "plan",
+ "finished": "2026-12-29T16:15:21",
+ "seconds": 216,
+ "slept": false,
+ "calls": 5,
+ "input_tokens": 38288,
+ "output_tokens": 49082,
+ "error": null,
+ "plan": {
+  "scenario_id": "s2",
+  "status": "feasible",
+  "destination": "ETH",
+  "traveler_ids": [
+   "noa",
+   "dana",
+   "itai",
+   "ran",
+   "yael"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-ETH-F1",
+    "date": "2027-03-11",
+    "traveler_ids": [
+     "noa",
+     "dana",
+     "itai",
+     "ran",
+     "yael"
+    ]
+   },
+   {
+    "transport_id": "T-ETH-R2",
+    "date": "2027-03-15",
+    "traveler_ids": [
+     "noa",
+     "dana",
+     "itai",
+     "ran",
+     "yael"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-ETH-1",
+    "check_in": "2027-03-11",
+    "check_out": "2027-03-15",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "noa",
+       "dana"
+      ]
+     },
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "room_type": "single",
+      "traveler_ids": [
+       "itai"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-03-11",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "09:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-05",
+      "start": "12:30",
+      "end": "14:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "itai"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-03-12",
+    "items": [
+     {
+      "activity_id": "A-ETH-08",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "12:30",
+      "end": "14:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "itai"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-03-13",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "09:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "yael",
+       "itai"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "dana",
+       "yael",
+       "ran"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "itai"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-03-14",
+    "items": [
+     {
+      "activity_id": "A-ETH-02",
+      "start": "08:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "noa"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-08",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "dana",
+       "yael",
+       "itai"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "itai"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-03-15",
+    "items": [
+     {
+      "activity_id": "A-ETH-05",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "ran",
+       "yael"
+      ]
+     }
+    ]
+   }
+  ],
+  "documents": [],
+  "budget": {
+   "total": 17495,
+   "by_category": {
+    "transport": 2800,
+    "lodging": 9600,
+    "activities": 5095,
+    "documents": 0,
+    "local_transport": 0
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "itai",
+    "issue": "ארוחה ביום חמישי (11.3) - המטייל צמחוני",
+    "decision": "לא תוכננה ארוחה ביום חמישי עבור איתי",
+    "reason": "המסעדה הצמחונית היחידה היא A-ETH-06, והכלל מאפשר לחזור על פעילות עד פעמיים. השתמשנו בה ביום שישי וביום ראשון, שהם ימים מלאים, ולכן אין לו עוד שימוש בה."
+   },
+   {
+    "traveler_id": "itai",
+    "issue": "ארוחה ביום שבת (13.3) - המטייל צמחוני",
+    "decision": "לא תוכננה ארוחה ביום שבת",
+    "reason": "אין מסעדה פתוחה בשבת בנתונים: A-ETH-05, A-ETH-06 ו-A-ETH-09 סגורות בשבת."
+   },
+   {
+    "traveler_id": "itai",
+    "issue": "ארוחה ביום שני (15.3) - המטייל צמחוני",
+    "decision": "לא תוכננה ארוחה ביום שני עבור איתי",
+    "reason": "A-ETH-06 כבר נוצלה פעמיים (שישי וראשון), והמסעדות האחרות אינן צמחוניות. ביום שני היום קצר, עד 16:00."
+   },
+   {
+    "traveler_id": "noa",
+    "issue": "ארוחה ביום שבת (13.3)",
+    "decision": "לא תוכננה ארוחה ביום שבת",
+    "reason": "אין מסעדה פתוחה בשבת בנתונים: A-ETH-05, A-ETH-06 ו-A-ETH-09 סגורות בשבת."
+   },
+   {
+    "traveler_id": "dana",
+    "issue": "ארוחה ביום שבת (13.3)",
+    "decision": "לא תוכננה ארוחה ביום שבת",
+    "reason": "אין מסעדה פתוחה בשבת בנתונים: A-ETH-05, A-ETH-06 ו-A-ETH-09 סגורות בשבת."
+   },
+   {
+    "traveler_id": "yael",
+    "issue": "ארוחה ביום שבת (13.3)",
+    "decision": "לא תוכננה ארוחה ביום שבת",
+    "reason": "אין מסעדה פתוחה בשבת בנתונים: A-ETH-05, A-ETH-06 ו-A-ETH-09 סגורות בשבת."
+   },
+   {
+    "traveler_id": "ran",
+    "issue": "ארוחה ביום שבת (13.3)",
+    "decision": "לא תוכננה ארוחה ביום שבת",
+    "reason": "אין מסעדה פתוחה בשבת בנתונים: A-ETH-05, A-ETH-06 ו-A-ETH-09 סגורות בשבת. התקציב האישי של רן נשאר 840, ולכן נבחרה פעילות ערב זולה (A-ETH-07) במקום."
+   }
+  ]
+ },
+ "trace": [
+  {
+   "step": 1,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "מתחילים: צריך יעד, נסיעות, מלונות וחדרים",
+   "round": 1,
+   "to": "logistics",
+   "time": "2026-12-29T16:11:44"
+  },
+  {
+   "step": 2,
+   "agent": "logistics",
+   "action": "propose",
+   "summary": "אילת היא היעד היחיד שחוקי: אתונה חסומה כי הדרכון של יעל תקף עד 2027-05-20, ולונדון חורגת מהתקציב הקבוצתי (21305 מול 17500) ומהתקרה האישית של רן (4165 מול 3200). הטיסות הלוך וחזור (T-ETH-F1 ו-T-ETH-R2) נותנות יותר זמן ביעד: הגעה למלון ב-08:55 במקום 13:30 באוטובוס, ויציאה מהמלון ב-16:00 במקום 08:00. העלות הכוללת של הטיסות היא 2800 (280 לאדם לכל כיוון), והתקציב מספיק לכך. מלון ים סוף (H-ETH-1) הוא השקט היחיד עם 0 מדרגות, כך שהוא מתאים לנועה ולדנה (מגבלה של 10 מדרגות), ומתאים לרצון של נועה לשקט. החדרים הם זוגות ליד נועה-דנה ורן-יעל ויחיד לאיתי, וההוצאה על הלינה היא 9600 ללילות. סך הטיסות והלינה הוא 12400, ונשארים 5100 לפעילויות ולארוחות. רן נשאר בתקרה האישית של 3200 עם כ-2360 (טיסות 560 ולינה משותפת 1800).",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:12:16",
+   "seconds": 32.3,
+   "input_tokens": 4798,
+   "output_tokens": 6361
+  },
+  {
+   "step": 3,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "ההזמנות נבחרו. צריך פעילויות וארוחות",
+   "round": 1,
+   "to": "itinerary",
+   "time": "2026-12-29T16:12:16"
+  },
+  {
+   "step": 4,
+   "agent": "itinerary",
+   "action": "propose",
+   "summary": "14 פעילויות וארוחות, 7 פשרות. עלות מלאה: 17495",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:14:02",
+   "seconds": 105.5,
+   "input_tokens": 6059,
+   "output_tokens": 25201
+  },
+  {
+   "step": 5,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "תוכנית מלאה. האם היא מותרת?",
+   "round": 1,
+   "to": "rules_checker",
+   "time": "2026-12-29T16:14:02"
+  },
+  {
+   "step": 6,
+   "agent": "rules_checker",
+   "action": "approve",
+   "summary": "ארבע הבדיקות עברו",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:14:08",
+   "seconds": 5.8,
+   "input_tokens": 14846,
+   "output_tokens": 443,
+   "tool_calls": [
+    {
+     "tool": "check_budget",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_documents",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_schedule",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_access",
+     "passed": true,
+     "violations": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "התוכנית מותרת. האם היא הוגנת וההסברים נכונים?",
+   "round": 1,
+   "to": "travelers_rep",
+   "time": "2026-12-29T16:14:08"
+  },
+  {
+   "step": 8,
+   "agent": "travelers_rep",
+   "action": "approve",
+   "summary": "noa: אין ארוחה ביום שבת (13.3), כי אין מסעדה פתוחה בשבת בנתונים.; dana: אין ארוחה ביום שבת (13.3), כי אין מסעדה פתוחה בשבת בנתונים.; itai: אין ארוחה ביום שבת (13.3), וגם אין לו מסעדה צמחונית זמינה לחזרה שלישית, כי A-ETH-06 כבר נוצלה פעמיים.; ran: אין ארוחה ביום שבת (13.3), כי אין מסעדה פתוחה בשבת בנתונים.; yael: אין ארוחה ביום שבת (13.3), כי אין מסעדה פתוחה בשבת בנתונים.",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:15:20",
+   "seconds": 72.8,
+   "input_tokens": 12585,
+   "output_tokens": 17077
+  },
+  {
+   "step": 9,
+   "agent": "travel_agent",
+   "action": "approve",
+   "summary": "התוכנית מוכנה, מסבב 1. עלות: 17495",
+   "round": 1,
+   "to": "human",
+   "time": "2026-12-29T16:15:21"
+  }
+ ]
+}

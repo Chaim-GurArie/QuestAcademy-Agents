@@ -1,0 +1,229 @@
+{
+ "condition": "single",
+ "scenario": "h3",
+ "run": 4,
+ "outcome": "plan",
+ "finished": "2026-12-29T16:21:41",
+ "seconds": 59,
+ "slept": false,
+ "calls": 1,
+ "input_tokens": 44739,
+ "output_tokens": 13544,
+ "error": null,
+ "plan": {
+  "scenario_id": "h3",
+  "status": "feasible",
+  "destination": "LON",
+  "traveler_ids": [
+   "neta",
+   "barak",
+   "hila",
+   "ofer"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-LON-F2",
+    "date": "2027-04-11",
+    "traveler_ids": [
+     "neta",
+     "barak",
+     "hila",
+     "ofer"
+    ]
+   },
+   {
+    "transport_id": "T-LON-R2",
+    "date": "2027-04-15",
+    "traveler_ids": [
+     "neta",
+     "barak",
+     "hila",
+     "ofer"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-LON-3",
+    "check_in": "2027-04-11",
+    "check_out": "2027-04-15",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "neta",
+       "barak"
+      ]
+     },
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "hila",
+       "ofer"
+      ]
+     }
+    ]
+   }
+  ],
+  "documents": [
+   {
+    "doc_id": "DOC-UK-ETA",
+    "traveler_ids": [
+     "neta",
+     "barak",
+     "hila",
+     "ofer"
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-04-11",
+    "items": [
+     {
+      "activity_id": "A-LON-05",
+      "start": "19:00",
+      "end": "20:30",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila",
+       "ofer"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-12",
+    "items": [
+     {
+      "activity_id": "A-LON-02",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila",
+       "ofer"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-13",
+    "items": [
+     {
+      "activity_id": "A-LON-01",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-10",
+      "start": "14:00",
+      "end": "17:00",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila",
+       "ofer"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-14",
+    "items": [
+     {
+      "activity_id": "A-LON-09",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-07",
+      "start": "19:30",
+      "end": "22:30",
+      "traveler_ids": [
+       "barak"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-15",
+    "items": [
+     {
+      "activity_id": "A-LON-04",
+      "start": "09:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila",
+       "ofer"
+      ]
+     }
+    ]
+   }
+  ],
+  "budget": {
+   "total": 18500,
+   "by_category": {
+    "transport": 10800,
+    "lodging": 4160,
+    "documents": 300,
+    "activities": 1840,
+    "local_transport": 1400
+   }
+  },
+  "tradeoffs": [
+   {
+    "issue": "ATH נפסלה: דרכון שנגן",
+    "decision": "בחרנו בלונדון",
+    "reason": "הדרכון של ברק פג ב-30.06.2027, פחות מ-3 חודשים אחרי היציאה (נדרש תוקף עד 11.07.2027). לכן ברק לא יכול לטוס לאתונה, ואי אפשר שכולם יטיילו שם. לונדון דורשת תוקף רק עד סוף השהות (15.04.2027), וכולם עומדים בזה."
+   },
+   {
+    "issue": "תקציב קבוצתי (20,000 ₪)",
+    "decision": "טיסות הלוך-חזור הזולות (F2 ו-R2) ומלון H-LON-3 עם שני חדרים זוגיים",
+    "reason": "זו הדרך הזולה ביותר שמתאימה לכולם. סה\"כ התוכנית עולה 18,500 ₪, נשארים 1,500 ₪ מרווח."
+   },
+   {
+    "issue": "תקציב אישי של עופר (4,900 ₪)",
+    "decision": "עופר משתתף רק בפעילויות זולות או חינמיות (ארוחה צמחונית, קיו גרדנס, שייט בתמזה, בריטיש מוזיאון, שוק קמדן, הייד פארק)",
+    "reason": "הסך האישי שלו: טיסה 2,700 + ETA 75 + חלק בחדר 1,040 + פעילויות 355 + תחבורה מקומית 350 = 4,520 ₪, בתוך התקציב."
+   },
+   {
+    "issue": "הילה מוגבלת ל-8 מדרגות",
+    "decision": "מלון H-LON-3 (6 מדרגות) ואתרים עם מדרגות עד 6 בלבד",
+    "reason": "מגדל לונדון (60 מדרגות) ובר בסוהו (14) לא מתאימים לה. H-LON-2 (18) גם לא. הפעילויות שנבחרו מתאימות לה."
+   },
+   {
+    "issue": "נטע מעדיפה שקט, ברק חיי לילה",
+    "decision": "בוקר במוזיאון ובשוק, ערב מופע לברק בלבד",
+    "reason": "הפעילויות שקטות (מוזיאון, גנים) לנטע. למופע בווסט אנד (19:30-22:30) מגיע ברק לבד, כדי לא לכפות על נטע ערב רועש."
+   },
+   {
+    "issue": "טיסה חזרה R2 בשעה 17:30",
+    "decision": "טיסה R2 ולא R1 (11:00)",
+    "reason": "טיסה R1 יקרה יותר (1,450 ₪ לאדם). לפי כלל ה-180 דקות צריך להיות בשדה ב-14:30, ולכן צריך לצאת מהמלון ב-13:15. הפעילות האחרונה מסתיימת ב-12:00."
+   },
+   {
+    "issue": "טיסה לתל אביב בשעה 13:30",
+    "decision": "להגיע לשדה ב-10:30",
+    "reason": "כלל ה-180 דקות לפני טיסה. מהשדה ליציאה יש לנו לפחות שעתיים."
+   }
+  ]
+ },
+ "trace": []
+}

@@ -1,0 +1,573 @@
+{
+ "condition": "team",
+ "scenario": "h3",
+ "run": 4,
+ "outcome": "plan",
+ "finished": "2026-12-29T16:30:33",
+ "seconds": 460,
+ "slept": false,
+ "calls": 17,
+ "input_tokens": 89895,
+ "output_tokens": 83897,
+ "error": null,
+ "plan": {
+  "scenario_id": "h3",
+  "status": "feasible",
+  "destination": "LON",
+  "traveler_ids": [
+   "neta",
+   "barak",
+   "hila",
+   "ofer"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-LON-F1",
+    "date": "2027-04-11",
+    "traveler_ids": [
+     "neta",
+     "barak",
+     "hila",
+     "ofer"
+    ]
+   },
+   {
+    "transport_id": "T-LON-R2",
+    "date": "2027-04-15",
+    "traveler_ids": [
+     "neta",
+     "barak",
+     "hila",
+     "ofer"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-LON-2",
+    "check_in": "2027-04-11",
+    "check_out": "2027-04-15",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "neta",
+       "ofer"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-LON-3",
+    "check_in": "2027-04-11",
+    "check_out": "2027-04-15",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "barak",
+       "hila"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-04-11",
+    "items": [
+     {
+      "activity_id": "A-LON-01",
+      "start": "12:00",
+      "end": "15:00",
+      "traveler_ids": [
+       "neta"
+      ]
+     },
+     {
+      "activity_id": "A-LON-04",
+      "start": "12:00",
+      "end": "15:00",
+      "traveler_ids": [
+       "hila",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-10",
+      "start": "12:00",
+      "end": "15:00",
+      "traveler_ids": [
+       "barak"
+      ]
+     },
+     {
+      "activity_id": "A-LON-05",
+      "start": "15:30",
+      "end": "17:00",
+      "traveler_ids": [
+       "neta",
+       "hila"
+      ]
+     },
+     {
+      "activity_id": "A-LON-08",
+      "start": "20:00",
+      "end": "22:30",
+      "traveler_ids": [
+       "barak"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-12",
+    "items": [
+     {
+      "activity_id": "A-LON-10",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "neta"
+      ]
+     },
+     {
+      "activity_id": "A-LON-04",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "hila"
+      ]
+     },
+     {
+      "activity_id": "A-LON-01",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "barak",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-05",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila",
+       "ofer"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-13",
+    "items": [
+     {
+      "activity_id": "A-LON-01",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "neta"
+      ]
+     },
+     {
+      "activity_id": "A-LON-04",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "barak",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-10",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "hila"
+      ]
+     },
+     {
+      "activity_id": "A-LON-05",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-14",
+    "items": [
+     {
+      "activity_id": "A-LON-10",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "neta"
+      ]
+     },
+     {
+      "activity_id": "A-LON-01",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "barak",
+       "hila",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-05",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-15",
+    "items": [
+     {
+      "activity_id": "A-LON-04",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "neta"
+      ]
+     },
+     {
+      "activity_id": "A-LON-10",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "barak",
+       "hila",
+       "ofer"
+      ]
+     }
+    ]
+   }
+  ],
+  "documents": [
+   {
+    "doc_id": "DOC-UK-ETA",
+    "traveler_ids": [
+     "neta",
+     "barak",
+     "hila",
+     "ofer"
+    ]
+   }
+  ],
+  "budget": {
+   "total": 19910,
+   "by_category": {
+    "transport": 11200,
+    "lodging": 5080,
+    "activities": 1930,
+    "documents": 300,
+    "local_transport": 1400
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "ofer",
+    "issue": "לעופר לא מתוכננות ארוחות ביום 1, ביום 3 וביום 4. הוא אוכל רק ארוחה אחת, ביום 2 עם הקבוצה.",
+    "decision": "ארוחה אחת בלבד, ב-A-LON-05 ביום 2, יחד עם כל הקבוצה.",
+    "reason": "נשארו לעופר 175 ₪ אחרי ההזמנות, והמסעדה הזולה ביותר (150 ₪ לאדם) מתאימה רק לארוחה אחת. סטייקהאוס (200 ₪) לא נכנס בתקציב האישי."
+   },
+   {
+    "traveler_id": "barak",
+    "issue": "חיי לילה רק בערב אחד (יום 1, 20:00), ולא בכל ערב.",
+    "decision": "בר קוקטיילים בסוהו (A-LON-08) ביום 1 בלבד. בימים 2 עד 4 יש ארוחה ופעילות בוקר.",
+    "reason": "אחרי 12 ארוחות הקבוצה (1,800 ₪) נשארו 220 ₪ מהתקציב הקבוצתי (2,020 ₪). אחרי בר הקוקטיילים (130 ₪) נשארו 90 ₪. ערב נוסף בבר (130 ₪) או מופע (420 ₪) לא נכנסים בתקציב."
+   },
+   {
+    "traveler_id": "neta",
+    "issue": "מגדל לונדון (תרבות) לא נכלל בתוכנית.",
+    "decision": "המוזיאון הבריטי ושוק קמדן, עם חזרה על כל אחד פעמיים.",
+    "reason": "מגדל לונדון עולה 190 ₪. אחרי 12 ארוחות הקבוצה נשארו 220 ₪, ואחרי בר הקוקטיילים נשארו 90 ₪ בלבד, ולכן מגדל לונדון לא נכנס בתקציב. המוזיאון הבריטי (שקט, תרבות) ושוק קמדן (תרבות, חינמי) מתאימים לרצון בתרבות בלי לעלות כסף נוסף."
+   },
+   {
+    "traveler_id": "hila",
+    "issue": "גני קיו (טבע) לא נכללו בתוכנית.",
+    "decision": "הייד פארק נכנס פעמיים, ביום 1 וביום 2, כפעילות הטבע היחידה שנשארה.",
+    "reason": "אחרי 12 ארוחות הקבוצה (1,800 ₪) נשארו 220 ₪, ואחרי בר הקוקטיילים (130 ₪) נשארו 90 ₪ בלבד. 90 ₪ אינם מספיקים לגני קיו (95 ₪) ולכן הכניסה לא נכנסת בתקציב. הייד פארק חינמי ומתאים לטבע."
+   },
+   {
+    "traveler_id": "neta",
+    "issue": "ההסבר כתוב ש\"נשארים 3,720 ש\"ח לפעילויות ולארוחות\", אבל הנתונים מראים 2,020 ש\"ח אחרי תחבורה מקומית (1,400) ומסמכים (300), וההסבר על הטריידאופים משתמש ב-2,020.",
+    "decision": "הטעות היא בנימוק של הלוגיסטיקה ביומן הריצה, והתוכנית עצמה לא השתנתה",
+    "reason": "תקלה טכנית עצרה את התיקון"
+   },
+   {
+    "traveler_id": "ofer",
+    "issue": "הרצון \"מנוחה\" לא התקיים: אין לו פעילות רגועה, ושייט בתמזה (110 ש\"ח) לא נכנס בתקציב האישי שנשאר לו 25 ש\"ח. בנוסף אין לו ארוחה ביום 13 וביום 14.",
+    "decision": "נשאר כך בתוכנית",
+    "reason": "אי אפשר לתקן את זה עם האפשרויות הקיימות"
+   }
+  ],
+  "question_for_human": "התוכנית לא הסתיימה בהסכמה אחרי שלושה סבבים, ותיקון אחד נתקע בגלל תקלה טכנית. ההסבר לנטע כותב \"נשארים 3,720 ש\"ח לפעילויות ולארוחות\", אבל הנתונים מראים 2,020 ש\"ח אחרי תחבורה מקומית (1,400) ומסמכים (300), והסבר הטריידאופים שלה משתמש ב-2,020. האם לאשר את התוכנית כמו שהיא, עם הסכום השגוי בהסבר של נטע, או לבקש לתקן קודם את הסכום ל-2,020 ש\"ח ולציין את ה-1,700 ש\"ח שנוכו לתחבורה מקומית ולמסמכים, ורק אחר כך להזמין?"
+ },
+ "trace": [
+  {
+   "step": 1,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "מתחילים: צריך יעד, נסיעות, מלונות וחדרים",
+   "round": 1,
+   "to": "logistics",
+   "time": "2026-12-29T16:22:53"
+  },
+  {
+   "step": 2,
+   "agent": "logistics",
+   "action": "propose",
+   "summary": "אילת ואתונה נפסלו: אילת נמצאת בארץ והטיול דורש יעד בחו\"ל, ואתונה נפסלה כי הדרכון של ברק בתוקף רק עד 2027-06-30 והיעד דורש תוקף עד 2027-07-15. לונדון היא היעד החוקי היחיד. הטיסה F1 היא הזולה מהשתיים שמגיעות לפני הרבה זמן ביעד, ומגיעים למלון ב-11:45 במקום 18:15, כך שיש יותר זמן בלונדון. בחירה זו עולה 11,200 ש\"ח לטיסות ו-5,080 ש\"ח למלונות (ארבעה לילות), סה\"כ 16,280 ש\"ח מתוך 20,000, כך שנשארים 3,720 ש\"ח לפעילויות ולארוחות. נטע ועופר ישנים ב-H-LON-2, השקט ביותר ואין בו הגבלת מדרגות עבורם (18 מדרגות). הילה וברק ב-H-LON-3 עם 6 מדרגות, בתוך המגבלה של הילה (8). לעופר: טיסה 2,800 + חלקו בחדר 1,500 = 4,300 ש\"ח, בתוך התקציב האישי של 4,900. החזור היחיד הזמין הוא T-LON-R2, שעוזב את המלון ב-13:15.",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:23:09",
+   "seconds": 15.9,
+   "input_tokens": 4503,
+   "output_tokens": 3123
+  },
+  {
+   "step": 3,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "ההזמנות נבחרו. צריך פעילויות וארוחות",
+   "round": 1,
+   "to": "itinerary",
+   "time": "2026-12-29T16:23:09"
+  },
+  {
+   "step": 4,
+   "agent": "itinerary",
+   "action": "propose",
+   "summary": "18 פעילויות וארוחות, 4 פשרות. עלות מלאה: 19910",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:25:40",
+   "seconds": 150.8,
+   "input_tokens": 5770,
+   "output_tokens": 35371
+  },
+  {
+   "step": 5,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "תוכנית מלאה. האם היא מותרת?",
+   "round": 1,
+   "to": "rules_checker",
+   "time": "2026-12-29T16:25:40"
+  },
+  {
+   "step": 6,
+   "agent": "rules_checker",
+   "action": "approve",
+   "summary": "ארבע הבדיקות עברו",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:25:46",
+   "seconds": 5.8,
+   "input_tokens": 14126,
+   "output_tokens": 452,
+   "tool_calls": [
+    {
+     "tool": "check_budget",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_documents",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_schedule",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_access",
+     "passed": true,
+     "violations": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "התוכנית מותרת. האם היא הוגנת וההסברים נכונים?",
+   "round": 1,
+   "to": "travelers_rep",
+   "time": "2026-12-29T16:25:46"
+  },
+  {
+   "step": 8,
+   "agent": "travelers_rep",
+   "action": "veto",
+   "summary": "neta: ההסבר אומר ש-F1 היא הזולה מבין שתי הטיסות המוקדמות, אבל F1 עולה 1,450 ₪ לאדם ו-F2 עולה 1,350 ₪. בהסבר של נטע גם נכתב ששוק קמדן מתאים לשקט, אבל הוא מסומן כלא שקט, וגם ה-90 ₪ 'אחרי הארוחות' לא נכון, כי אחרי הארוחות נשארו 220 ₪. תיקון: לתקן את ההסברים: F1 היא היקרה יותר (1,450 מול 1,350), שוק קמדן אינו שקט, ו-90 ₪ נשארו אחרי הארוחות ובר הקוקטיילים יחד.; barak: ההסבר אומר ש-90 ₪ נשארו אחרי ארוחות הקבוצה, אבל אחרי 12 ארוחות (1,800 ₪) נשארו 220 ₪. ה-90 ₪ נשארו רק אחרי גם בר הקוקטיילים (130 ₪). תיקון: לתקן את המספר: אחרי הארוחות נשארו 220 ₪, ואחרי בר הקוקטיילים 90 ₪.; hila: ההסבר אומר ש-90 ₪ נשארו אחרי ארוחות הקבוצה, אבל אחרי הארוחות נשארו 220 ₪. ה-90 ₪ נשארו רק אחרי בר הקוקטיילים, ולכן גני קיו (95 ₪) לא נכנסו. תיקון: לתקן את המספר: אחרי הארוחות נשארו 220 ₪, ואחרי בר הקוקטיילים 90 ₪, שאינם מספיקים לגני קיו (95 ₪).; ofer: אין ארוחה ביום 3 וביום 4 המלאים, וגם אין כסף אישי לארוחה נוספת (נשארו 25 ₪, והארוחה הזולה עולה 150 ₪).",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:27:00",
+   "seconds": 74.0,
+   "input_tokens": 11820,
+   "output_tokens": 17555
+  },
+  {
+   "step": 9,
+   "agent": "travel_agent",
+   "action": "revise",
+   "summary": "אל logistics: תקן את ההסבר לנימוק הבחירה בטיסות של נטע: F1 אינה הזולה מבין שתי הטיסות המוקדמות. F1 עולה 1,450 ₪ לאדם ו-F2 עולה 1,350 ₪, לכן F1 היקרה יותר. אל תשנה את הבחירה עצמה, רק את ההסבר.; אל itinerary: תקן את ההסברים ב-tradeoffs: אחרי 12 ארוחות הקבוצה (1,800 ₪) נשארו 220 ₪, ואחרי בר הקוקטיילים (130 ₪) נשארו 90 ₪. בהסבר של ברק ושל הילה, תקן את המספר 90 ₪ לפי זה. בהסבר של הילה ציין שה-90 ₪ אינם מספיקים לגני קיו (95 ₪). בהסבר של נטע הסר את הטענה ששוק קמדן מתאים לשקט, כי הוא מסומן כלא שקט, ותקן את ה-90 ₪ לפי הנתון הנכון.",
+   "round": 2,
+   "to": "team",
+   "time": "2026-12-29T16:27:08",
+   "seconds": 8.2,
+   "input_tokens": 3026,
+   "output_tokens": 1518
+  },
+  {
+   "step": 10,
+   "agent": "logistics",
+   "action": "revise",
+   "summary": "אילת ואתונה נפסלו: אילת נמצאת בארץ והטיול דורש יעד בחו\"ל, ואתונה נפסלה כי הדרכון של ברק בתוקף רק עד 2027-06-30 והיעד דורש תוקף עד 2027-07-15 לפחות. לונדון היא היעד החוקי היחיד. הטיסה T-LON-F1 יקרה יותר מ-T-LON-F2 ב-100 ש\"ח לאדם (1,450 מול 1,350), אבל היא מגיעה ללונדון ב-10:30 ומגיעים למלון ב-11:45 במקום ב-18:15 של F2, כך שיש עוד כ-6.5 שעות ביעד. התקציב מאפשר את ההפרש הזה. הבחירה עולה 11,200 ש\"ח לטיסות ו-5,080 ש\"ח למלונות (ארבעה לילות), סה\"כ 16,280 ש\"ח מתוך 20,000, כך שנשארים 3,720 ש\"ח לפעילויות ולארוחות. נטע ועופר ישנים ב-H-LON-2, השקט ביותר ואין בו הגבלת מדרגות עבורם (18 מדרגות). הילה וברק ב-H-LON-3 עם 6 מדרגות, בתוך המגבלה של הילה (8). לעופר: טיסה 2,800 + חלקו בחדר 1,500 = 4,300 ש\"ח, בתוך התקציב האישי של 4,900. החזור היחיד הזמין הוא T-LON-R2, שעוזב את המלון ב-13:15.",
+   "round": 2,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:27:23",
+   "seconds": 15.3,
+   "input_tokens": 13284,
+   "output_tokens": 3431
+  },
+  {
+   "step": 11,
+   "agent": "itinerary",
+   "action": "revise",
+   "summary": "18 פעילויות וארוחות, 4 פשרות. עלות מלאה: 19910",
+   "round": 2,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:27:39",
+   "seconds": 15.8,
+   "input_tokens": 7833,
+   "output_tokens": 3848
+  },
+  {
+   "step": 12,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "תוכנית מלאה. האם היא מותרת?",
+   "round": 2,
+   "to": "rules_checker",
+   "time": "2026-12-29T16:27:39"
+  },
+  {
+   "step": 13,
+   "agent": "rules_checker",
+   "action": "approve",
+   "summary": "ארבע הבדיקות עברו",
+   "round": 2,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:27:45",
+   "seconds": 6.2,
+   "input_tokens": 14126,
+   "output_tokens": 514,
+   "tool_calls": [
+    {
+     "tool": "check_budget",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_documents",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_schedule",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_access",
+     "passed": true,
+     "violations": []
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "התוכנית מותרת. האם היא הוגנת וההסברים נכונים?",
+   "round": 2,
+   "to": "travelers_rep",
+   "time": "2026-12-29T16:27:45"
+  },
+  {
+   "step": 15,
+   "agent": "travelers_rep",
+   "action": "veto",
+   "summary": "neta: ההסבר כתוב ש\"נשארים 3,720 ש\"ח לפעילויות ולארוחות\", אבל הנתונים מראים 2,020 ש\"ח אחרי תחבורה מקומית (1,400) ומסמכים (300), וההסבר על הטריידאופים משתמש ב-2,020. תיקון: לשנות את הסכום ל-2,020 ש\"ח ולציין שהוא נשאר אחרי תחבורה מקומית ומסמכים (1,700 ש\"ח).; ofer: הרצון \"מנוחה\" לא התקיים: אין לו פעילות רגועה, ושייט בתמזה (110 ש\"ח) לא נכנס בתקציב האישי שנשאר לו 25 ש\"ח. בנוסף אין לו ארוחה ביום 13 וביום 14.",
+   "round": 2,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:28:58",
+   "seconds": 72.4,
+   "input_tokens": 12089,
+   "output_tokens": 17268
+  },
+  {
+   "step": 16,
+   "agent": "travel_agent",
+   "action": "escalate",
+   "summary": "תקלה טכנית: הסוכן לא החזיר תשובה תקינה",
+   "round": 3,
+   "to": "team",
+   "time": "2026-12-29T16:29:44",
+   "seconds": 45.7,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "technical_failures": [
+    "claude-haiku-5-5: attempt 1/3 failed. Claude Code failed: You've hit your 5-hour limit · resets 4:30pm (Asia/Jerusalem)",
+    "claude-haiku-5-5: attempt 2/3 failed. Claude Code failed: You've hit your 5-hour limit · resets 4:30pm (Asia/Jerusalem)",
+    "claude-haiku-5-5: attempt 3/3 failed. Claude Code failed: You've hit your 5-hour limit · resets 4:30pm (Asia/Jerusalem)",
+    "No model answered.\nPRIMARY (claude_code, claude-haiku-5-5): Claude Code failed: You've hit your 5-hour limit · resets 4:30pm (Asia/Jerusalem)"
+   ]
+  },
+  {
+   "step": 17,
+   "agent": "travel_agent",
+   "action": "revise",
+   "summary": "התיקון נעצר בגלל תקלה טכנית. ממשיכים עם הגרסה המותרת מסבב 2",
+   "round": 3,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:29:44"
+  },
+  {
+   "step": 18,
+   "agent": "travel_agent",
+   "action": "escalate",
+   "summary": "התוכנית לא הסתיימה בהסכמה אחרי שלושה סבבים, ותיקון אחד נתקע בגלל תקלה טכנית. ההסבר לנטע כותב \"נשארים 3,720 ש\"ח לפעילויות ולארוחות\", אבל הנתונים מראים 2,020 ש\"ח אחרי תחבורה מקומית (1,400) ומסמכים (300), והסבר הטריידאופים שלה משתמש ב-2,020. האם לאשר את התוכנית כמו שהיא, עם הסכום השגוי בהסבר של נטע, או לבקש לתקן קודם את הסכום ל-2,020 ש\"ח ולציין את ה-1,700 ש\"ח שנוכו לתחבורה מקומית ולמסמכים, ורק אחר כך להזמין?",
+   "round": 3,
+   "to": "human",
+   "time": "2026-12-29T16:30:33",
+   "seconds": 49.5,
+   "input_tokens": 3318,
+   "output_tokens": 817,
+   "technical_failures": [
+    "claude-haiku-5-5: attempt 1/3 failed. Claude Code failed: You've hit your 5-hour limit · resets 4:30pm (Asia/Jerusalem)",
+    "claude-haiku-5-5: attempt 2/3 failed. Claude Code failed: You've hit your 5-hour limit · resets 4:30pm (Asia/Jerusalem)"
+   ]
+  }
+ ]
+}

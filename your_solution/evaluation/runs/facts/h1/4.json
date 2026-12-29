@@ -1,0 +1,243 @@
+{
+ "condition": "facts",
+ "scenario": "h1",
+ "run": 4,
+ "outcome": "plan",
+ "finished": "2026-12-29T16:17:13",
+ "seconds": 137,
+ "slept": false,
+ "calls": 1,
+ "input_tokens": 7493,
+ "output_tokens": 31185,
+ "error": null,
+ "plan": {
+  "scenario_id": "h1",
+  "status": "feasible",
+  "destination": "ATH",
+  "traveler_ids": [
+   "maya",
+   "omer",
+   "lior"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-ATH-F1",
+    "date": "2027-05-10",
+    "traveler_ids": [
+     "maya",
+     "omer",
+     "lior"
+    ]
+   },
+   {
+    "transport_id": "T-ATH-R1",
+    "date": "2027-05-14",
+    "traveler_ids": [
+     "maya",
+     "omer",
+     "lior"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-ATH-2",
+    "check_in": "2027-05-10",
+    "check_out": "2027-05-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "maya",
+       "lior"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ATH-3",
+    "check_in": "2027-05-10",
+    "check_out": "2027-05-14",
+    "rooms": [
+     {
+      "room_type": "single",
+      "traveler_ids": [
+       "omer"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-05-10",
+    "items": [
+     {
+      "activity_id": "A-ATH-03",
+      "start": "11:00",
+      "end": "13:30",
+      "traveler_ids": [
+       "maya",
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-06",
+      "start": "13:45",
+      "end": "15:15",
+      "traveler_ids": [
+       "maya",
+       "omer",
+       "lior"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-11",
+    "items": [
+     {
+      "activity_id": "A-ATH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "maya"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-04",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-06",
+      "start": "12:00",
+      "end": "13:30",
+      "traveler_ids": [
+       "maya",
+       "omer",
+       "lior"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-02",
+      "start": "14:00",
+      "end": "16:00",
+      "traveler_ids": [
+       "maya",
+       "lior"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-12",
+    "items": [
+     {
+      "activity_id": "A-ATH-05",
+      "start": "09:00",
+      "end": "14:00",
+      "traveler_ids": [
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-03",
+      "start": "10:00",
+      "end": "12:30",
+      "traveler_ids": [
+       "maya"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-06",
+      "start": "19:30",
+      "end": "21:00",
+      "traveler_ids": [
+       "maya",
+       "omer",
+       "lior"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-13",
+    "items": [
+     {
+      "activity_id": "A-ATH-04",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-02",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "maya",
+       "lior"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-06",
+      "start": "12:30",
+      "end": "14:00",
+      "traveler_ids": [
+       "maya",
+       "omer",
+       "lior"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-14",
+    "items": []
+   }
+  ],
+  "documents": [],
+  "budget": {
+   "total": 10015,
+   "by_category": {
+    "transport": 3900,
+    "lodging": 3040,
+    "activities": 2700,
+    "documents": 0,
+    "local_transport": 375
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "lior",
+    "issue": "אין לליאור פעילות מנוחה עם מדרגות עד 5. מדרגות בהאמאם (9) ובהר ליקבטוס (8) חורגות מהמגבלה.",
+    "decision": "ליאור הולך פעמיים למוזיאון האקרופוליס, מקום שקט עם 0 מדרגות, ביום שלישי וביום חמישי.",
+    "reason": "מתוך הפעילויות, רק המוזיאון שקט וגם עומד במגבלת 5 מדרגות."
+   },
+   {
+    "traveler_id": "lior",
+    "issue": "ליאור לא קיבל חדר לבד.",
+    "decision": "ליאור חולק חדר זוגי במלון מטרופוליס עם מאיה, ועלות החדר מחולקת לשניים (1120 לליאור).",
+    "reason": "חדר יחיד עולה 1680 לליאור. יחד עם הטיסות (1300) זה 2980 ולא נשאר מספיק לפעילויות ולארוחות מתוך התקרה האישית 3300."
+   },
+   {
+    "traveler_id": "omer",
+    "issue": "עומר לא ישן במלון השקט או במלון עם מעלית.",
+    "decision": "עומר ישן ביחיד בהוסטל מונסטיראקי (200 ללילה).",
+    "reason": "לעומר אין מגבלת מדרגות, והחדר היחיד הזול ביותר מכניס את הקבוצה לתקציב הקבוצתי (סה\"כ 9640 מתוך 10000)."
+   },
+   {
+    "traveler_id": "maya",
+    "issue": "ביום האחרון (שישי) אין זמן פנוי ביעד.",
+    "decision": "נבחרה נסיעה חזור T-ATH-R1 שיוצאת ב-10:30 וההמראה מהמלון ב-06:30.",
+    "reason": "הנסיעה T-ATH-R2 (ערב, 700 לאדם) עולה יותר והתקציב הקבוצתי לא מספיק לתוכנית מלאה ביעד (חסרים כ-270 ש\"ח עם ארוחות ופעילויות מלאות)."
+   }
+  ]
+ },
+ "trace": []
+}

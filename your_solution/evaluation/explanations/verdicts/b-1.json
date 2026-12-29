@@ -1,0 +1,104 @@
+[
+ {
+  "item": "plan-01",
+  "false": [
+   {
+    "id": "trip1-2",
+    "why": "The cheapest London round trip is 1,350 + 1,350 = 2,700 per person (T-LON-F2 + T-LON-R2, both run on Thu 11.3 and Mon 15.3), 13,500 for the five, not at least 2,800 and 14,000."
+   },
+   {
+    "id": "trip1-9",
+    "why": "Flights and buses do run on Friday: T-ETH-F1, T-ETH-B1, T-ETH-R1 and T-ETH-B2 all list fri. Only Saturday has no service."
+   }
+  ]
+ },
+ {
+  "item": "plan-07",
+  "false": []
+ },
+ {
+  "item": "plan-13",
+  "false": []
+ },
+ {
+  "item": "plan-19",
+  "false": []
+ },
+ {
+  "item": "plan-25",
+  "false": []
+ },
+ {
+  "item": "plan-31",
+  "false": []
+ },
+ {
+  "item": "plan-37",
+  "false": [
+   {
+    "id": "trip1-3",
+    "why": "The trip has one double and one single room (560 + 420 = 980 per night, 3,920 in total) for three travelers, not two doubles and a single."
+   }
+  ]
+ },
+ {
+  "item": "plan-43",
+  "false": []
+ },
+ {
+  "item": "plan-49",
+  "false": [
+   {
+    "id": "trip1-2",
+    "why": "The trip total is 21,440 (19,740 + 300 ETA + 1,400 local transport) against a group budget of 20,000, so it is 1,440 over; 260 is not left. The 260 leaves out the ETA and local transport."
+   }
+  ]
+ },
+ {
+  "item": "plan-55",
+  "false": [
+   {
+    "id": "trip1-5",
+    "why": "Neta is in the British Museum only on days 1 and 2. On day 4 (14.4) Neta is in Hyde Park (A-LON-04) and the steakhouse, not in the museum."
+   }
+  ]
+ },
+ {
+  "item": "plan-61",
+  "false": []
+ },
+ {
+  "item": "plan-67",
+  "false": [
+   {
+    "id": "trip3-2",
+    "why": "Inbal visits the Acropolis Museum on 23.5, 25.5 and 26.5 but not on Thursday 27.5, when there is only a meal (A-ATH-07), so it is not on all the other days."
+   }
+  ]
+ },
+ {
+  "item": "plan-73",
+  "false": []
+ },
+ {
+  "item": "plan-79",
+  "false": []
+ },
+ {
+  "item": "plan-85",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "The minimum lodging in Athens is not 8,400: only Shira needs H-ATH-2 (single 420), the other six fit in three doubles in H-ATH-3 (300 each), 1,320 per night, 5,280 for 4 nights. With flights 9,100 and local transport 875 that is 15,255, within the 16,500 budget."
+   },
+   {
+    "id": "trip1-2",
+    "why": "13,200 is not the minimum possible cost: only Shira is limited to 3 steps. A single in H-ETH-1 (600) and three doubles in H-ETH-3 (380 each) cost 1,740 per night, 6,960 for 4 nights."
+   },
+   {
+    "id": "trip1-4",
+    "why": "After buses (1,680) and lodging (13,200) 1,620 is left, so the jeep tour (1,540) or the spa (1,120) does fit the budget with the lodging. The spa is also not a restaurant (A-ETH-08, category relax)."
+   }
+  ]
+ }
+]

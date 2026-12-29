@@ -1,0 +1,320 @@
+{
+ "condition": "facts",
+ "scenario": "h2",
+ "run": 5,
+ "outcome": "plan",
+ "finished": "2026-12-29T16:22:53",
+ "seconds": 186,
+ "slept": false,
+ "calls": 1,
+ "input_tokens": 8118,
+ "output_tokens": 44636,
+ "error": null,
+ "plan": {
+  "scenario_id": "h2",
+  "status": "feasible",
+  "destination": "ETH",
+  "traveler_ids": [
+   "gil",
+   "tamar",
+   "amit",
+   "shira",
+   "yoni",
+   "roni",
+   "eden"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-ETH-B1",
+    "date": "2027-06-10",
+    "traveler_ids": [
+     "gil",
+     "tamar",
+     "amit",
+     "shira",
+     "yoni",
+     "roni",
+     "eden"
+    ]
+   },
+   {
+    "transport_id": "T-ETH-R2",
+    "date": "2027-06-14",
+    "traveler_ids": [
+     "gil",
+     "tamar",
+     "amit",
+     "shira",
+     "yoni",
+     "roni",
+     "eden"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-ETH-1",
+    "check_in": "2027-06-10",
+    "check_out": "2027-06-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "shira",
+       "gil"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ETH-2",
+    "check_in": "2027-06-10",
+    "check_out": "2027-06-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ETH-3",
+    "check_in": "2027-06-10",
+    "check_out": "2027-06-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "tamar",
+       "eden"
+      ]
+     },
+     {
+      "room_type": "single",
+      "traveler_ids": [
+       "yoni"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-06-10",
+    "items": [
+     {
+      "activity_id": "A-ETH-06",
+      "start": "14:00",
+      "end": "15:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-11",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "tamar"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-03",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "eden",
+       "yoni"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-08",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "gil",
+       "shira"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "12:00",
+      "end": "13:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-12",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "yoni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "shira"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-13",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "gil"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-03",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "tamar",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:00",
+      "end": "14:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni",
+       "shira",
+       "yoni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-14",
+    "items": []
+   }
+  ],
+  "documents": [],
+  "budget": {
+   "total": 16480,
+   "by_category": {
+    "transport": 2800,
+    "lodging": 8920,
+    "activities": 4760,
+    "documents": 0,
+    "local_transport": 0
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "gil",
+    "issue": "אין ארוחה ביום שבת 12.6 ואין ארוחה ביום שני 14.6 (יום החזרה)",
+    "decision": "ביום שבת לא מתוכננת ארוחה. ביום שני לא מתוכננת ארוחה.",
+    "reason": "ביום שבת אין מסעדה פתוחה ברשימת ETH (שלוש המסעדות פתוחות רק ביום ראשון עד שישי). ארוחה ביום שני לכל הקבוצה עולה 980 ותחרוג מהתקציב הקבוצתי (16480+980 > 16500)."
+   },
+   {
+    "traveler_id": "tamar",
+    "issue": "אין ארוחה ביום שבת 12.6 ואין ארוחה ביום שני 14.6 (יום החזרה)",
+    "decision": "ביום שבת לא מתוכננת ארוחה. ביום שני לא מתוכננת ארוחה.",
+    "reason": "ביום שבת אין מסעדה פתוחה ברשימת ETH, וגם אין מסעדה צמחונית פתוחה. ארוחה ביום שני לכל הקבוצה עולה 980 ותחרוג מהתקציב הקבוצתי (16480+980 > 16500)."
+   },
+   {
+    "traveler_id": "amit",
+    "issue": "אין ארוחה ביום שבת 12.6 ואין ארוחה ביום שני 14.6 (יום החזרה)",
+    "decision": "ביום שבת לא מתוכננת ארוחה. ביום שני לא מתוכננת ארוחה.",
+    "reason": "ביום שבת אין מסעדה פתוחה ברשימת ETH. ארוחה ביום שני לכל הקבוצה עולה 980 ותחרוג מהתקציב הקבוצתי (16480+980 > 16500)."
+   },
+   {
+    "traveler_id": "shira",
+    "issue": "אין ארוחה ביום שבת 12.6 ואין ארוחה ביום שני 14.6 (יום החזרה)",
+    "decision": "ביום שבת לא מתוכננת ארוחה. ביום שני לא מתוכננת ארוחה.",
+    "reason": "ביום שבת אין מסעדה פתוחה ברשימת ETH. ארוחה ביום שני לכל הקבוצה עולה 980 ותחרוג מהתקציב הקבוצתי (16480+980 > 16500)."
+   },
+   {
+    "traveler_id": "yoni",
+    "issue": "אין ארוחה ביום שבת 12.6 ואין ארוחה ביום שני 14.6 (יום החזרה)",
+    "decision": "ביום שבת לא מתוכננת ארוחה. ביום שני לא מתוכננת ארוחה.",
+    "reason": "ביום שבת אין מסעדה פתוחה ברשימת ETH. ארוחה ביום שני לכל הקבוצה עולה 980 ותחרוג מהתקציב הקבוצתי (16480+980 > 16500), וגם מתקרת 2900 של יוני (2050 + 140 = 2190 נשארת בתוך התקרה, ההגבלה היא הקבוצתית)."
+   },
+   {
+    "traveler_id": "roni",
+    "issue": "אין ארוחה ביום שבת 12.6 ואין ארוחה ביום שני 14.6 (יום החזרה)",
+    "decision": "ביום שבת לא מתוכננת ארוחה. ביום שני לא מתוכננת ארוחה.",
+    "reason": "ביום שבת אין מסעדה פתוחה ברשימת ETH, וגם אין מסעדה צמחונית פתוחה. ארוחה ביום שני לכל הקבוצה עולה 980 ותחרוג מהתקציב הקבוצתי (16480+980 > 16500)."
+   },
+   {
+    "traveler_id": "eden",
+    "issue": "אין ארוחה ביום שבת 12.6 ואין ארוחה ביום שני 14.6 (יום החזרה)",
+    "decision": "ביום שבת לא מתוכננת ארוחה. ביום שני לא מתוכננת ארוחה.",
+    "reason": "ביום שבת אין מסעדה פתוחה ברשימת ETH. ארוחה ביום שני לכל הקבוצה עולה 980 ותחרוג מהתקציב הקבוצתי (16480+980 > 16500)."
+   }
+  ]
+ },
+ "trace": []
+}

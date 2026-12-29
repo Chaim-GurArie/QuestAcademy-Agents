@@ -1,8 +1,10 @@
 """Tests of the experiment's code. No model is called."""
+import sys
+
 import pytest
 
 from conftest import ALL
-from evaluation import baselines, checkers, run
+from evaluation import baselines, blind, checkers, run, tables
 from evaluation.metrics import measure
 from trip_team.flow import broken_rules
 from trip_team.llm import LLMError, Usage
@@ -80,3 +82,21 @@ def test_a_finished_run_is_saved_and_a_technical_failure_stays_open(tmp_path, mo
     monkeypatch.setitem(run.CONDITIONS, "single", down)
     run.run_cell("single", "s2", 2)
     assert not (tmp_path / "single/s2/2.json").exists() and len(list((tmp_path / "single/s2").glob("2-interrupted*"))) == 1
+
+
+def test_the_tables_in_the_documents_match_the_saved_runs(monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["tables", "--check"])
+    tables.main()
+
+
+def test_labels_are_shuffled_only_inside_a_scenario():
+    apart = {"s2": [0, 0, 0], "s3": [0, 0, 0]}, {"s2": [9, 9, 9], "s3": [9, 9, 9]}
+    assert tables.p_value(*apart) < 0.02 and tables.compare(*apart)[0] == "2 / 0 / 0"
+    # The scenarios differ, the methods do not.
+    assert tables.p_value({"s2": [0, 0], "s3": [9, 9]}, {"s2": [0, 0], "s3": [9, 9]}) == 1
+
+
+def test_the_judge_does_not_see_the_sentences_of_the_code():
+    trip = {"tradeoffs": [{"traveler_id": "noa", "issue": "א", "decision": "נשאר כך בתוכנית", "reason": "אחרי 3 סבבים אין הסכמה בצוות"}]}
+    found = blind.explanations({"question_for_human": "מה עושים?"}, [trip])
+    assert list(found) == ["trip1-1", "question"] and "בצוות" not in found["trip1-1"]

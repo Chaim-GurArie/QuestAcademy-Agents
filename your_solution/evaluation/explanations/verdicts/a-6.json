@@ -1,0 +1,123 @@
+[
+ {
+  "item": "plan-06",
+  "false": [
+   {
+    "id": "trip1-3",
+    "why": "There is no \"Monastiraki museum\" in the data. The Athens place with 9 steps is A-ATH-09, a historic hammam and spa."
+   }
+  ]
+ },
+ {
+  "item": "plan-12",
+  "false": []
+ },
+ {
+  "item": "plan-18",
+  "false": []
+ },
+ {
+  "item": "plan-24",
+  "false": [
+   {
+    "id": "trip1-2",
+    "why": "4,190 leaves out the ETA (75) and local transport (70 x 5 = 350). Guy costs 2,700+1,040+450+75+350 = 4,615, already above the 4,300 cap; one more meal gives 4,765, not 4,340."
+   },
+   {
+    "id": "question",
+    "why": "London costs 29,720, not 27,170 (27,170 leaves out 450 ETA and 2,100 local transport), so it is 11,220 over 18,500, not 8,670. Athens costs 15,105, not 14,605 (500 local transport left out)."
+   }
+  ]
+ },
+ {
+  "item": "plan-30",
+  "false": []
+ },
+ {
+  "item": "plan-36",
+  "false": []
+ },
+ {
+  "item": "plan-42",
+  "false": [
+   {
+    "id": "question",
+    "why": "Athens costs 13,750, not 13,250: the 500 for local transport (25 x 5 days x 4) is left out."
+   }
+  ]
+ },
+ {
+  "item": "plan-48",
+  "false": [
+   {
+    "id": "trip1-5",
+    "why": "The group total is 21,655, not 19,955 (300 ETA and 1,400 local transport left out). It is already above 20,000 without the cruise; with it the total is 21,765, not 20,065."
+   },
+   {
+    "id": "trip1-6",
+    "why": "The totals leave out 300 ETA and 1,400 local transport. The plan costs 21,655, already above 20,000; the base of 19,825 is really 21,525, and with the show 21,945, not 20,245."
+   }
+  ]
+ },
+ {
+  "item": "plan-54",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "The 3 months count from leaving the Schengen area, which is the return day 2027-04-15, so the passport must be valid until 2027-07-15, not 2027-07-11."
+   },
+   {
+    "id": "trip1-7",
+    "why": "17:30 minus 180 minutes minus 75 minutes transfer is 13:15, not 14:15."
+   }
+  ]
+ },
+ {
+  "item": "plan-60",
+  "false": [
+   {
+    "id": "trip1-2",
+    "why": "A legal option did remain on 14.5: the free walking tour A-ATH-03 (0 ILS, open 10:00-18:00, 150 minutes) fits before leaving the hotel at 15:30. Omer has no step limit and never took it."
+   }
+  ]
+ },
+ {
+  "item": "plan-66",
+  "false": []
+ },
+ {
+  "item": "plan-72",
+  "false": [
+   {
+    "id": "trip1-7",
+    "why": "Snorkeling A-ETH-01 has 8 steps, not 0, which is above the limit of 3 for Shira."
+   }
+  ]
+ },
+ {
+  "item": "plan-78",
+  "false": [
+   {
+    "id": "trip2-2",
+    "why": "Dor has no activity on 2027-05-27: snorkeling is for Lihi, Guy and Nadav and the observatory is for Yam, so the morning is empty, not full."
+   },
+   {
+    "id": "question",
+    "why": "In Athens a traveler does lose something: Dor wished for nature and gets no nature activity at all (A-ATH-04 and A-ATH-05 were removed, as trip3-1 says)."
+   }
+  ]
+ },
+ {
+  "item": "plan-84",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "The meals are not quiet: all meals of Lior are at the grill A-ATH-07, which is marked quiet: false."
+   },
+   {
+    "id": "trip1-2",
+    "why": "The meals are not at a separate time on 14.5: the grill and the tavern both start at 12:00. On 10, 12 and 13.5 they overlap too."
+   }
+  ]
+ }
+]

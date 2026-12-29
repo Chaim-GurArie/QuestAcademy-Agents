@@ -1,0 +1,561 @@
+{
+ "condition": "single",
+ "scenario": "h4",
+ "run": 5,
+ "outcome": "plan",
+ "finished": "2026-12-29T16:32:59",
+ "seconds": 90,
+ "slept": false,
+ "calls": 1,
+ "input_tokens": 14681,
+ "output_tokens": 21432,
+ "error": null,
+ "plan": {
+  "scenario_id": "h4",
+  "status": "infeasible",
+  "violated_constraints": [
+   "תקציב: טיול ללונדון לשישה עולה לפחות 24,990 ₪ (טיסות 16,200 ₪ לבד) מול תקציב קבוצתי של 18,500 ₪",
+   "דרכון: לאתונה הדרכון חייב להיות תקף לפחות 3 חודשים אחרי היציאה (עד 23.08.2027). הדרכון של נדב פג ב-15.07.2027 והדרכון של ים פג ב-10.08.2027, ולכן שניהם לא עומדים בתנאי",
+   "abroad_only: אילת (ETH) היא יעד בארץ ולכן אינה חוץ-לארץ, ולכן אינה חלופה תקפה"
+  ],
+  "question_for_human": "לא קיימת תוכנית שעומדת בכל האילוצים. לונדון חורגת מהתקציב גם בתוכנית הזולה ביותר, ואתונה לא מתאימה לנדב ולים בגלל תוקף הדרכון. צריך להחליט איזה אילוץ לוותר עליו: (1) לצאת לאתונה בלי נדב וים, (2) לאתונה עם כל השישה בתנאי שנדב וים יחדשו את הדרכון לתוקף של לפחות עד 23.08.2027 (חידוש דרכון אינו מופיע בנתונים, ולכן לא ניתן לאשר אותו), או (3) ללונדון עם כל השישה ולחרוג מהתקציב. איזו חלופה מתאימה לקבוצה?",
+  "alternatives": [
+   {
+    "relaxes": [
+     "everyone_travels"
+    ],
+    "destination": "ATH",
+    "traveler_ids": [
+     "dor",
+     "inbal",
+     "guy",
+     "lihi"
+    ],
+    "transport": [
+     {
+      "transport_id": "T-ATH-F1",
+      "date": "2027-05-23",
+      "traveler_ids": [
+       "dor",
+       "inbal",
+       "guy",
+       "lihi"
+      ]
+     },
+     {
+      "transport_id": "T-ATH-R1",
+      "date": "2027-05-27",
+      "traveler_ids": [
+       "dor",
+       "inbal",
+       "guy",
+       "lihi"
+      ]
+     }
+    ],
+    "lodging": [
+     {
+      "hotel_id": "H-ATH-2",
+      "check_in": "2027-05-23",
+      "check_out": "2027-05-27",
+      "rooms": [
+       {
+        "room_type": "double",
+        "traveler_ids": [
+         "dor",
+         "inbal"
+        ]
+       },
+       {
+        "room_type": "double",
+        "traveler_ids": [
+         "guy",
+         "lihi"
+        ]
+       }
+      ]
+     }
+    ],
+    "days": [
+     {
+      "date": "2027-05-23",
+      "items": []
+     },
+     {
+      "date": "2027-05-24",
+      "items": [
+       {
+        "activity_id": "A-ATH-06",
+        "start": "12:00",
+        "end": "13:30",
+        "traveler_ids": [
+         "dor",
+         "inbal",
+         "guy",
+         "lihi"
+        ]
+       }
+      ]
+     },
+     {
+      "date": "2027-05-25",
+      "items": [
+       {
+        "activity_id": "A-ATH-02",
+        "start": "09:00",
+        "end": "11:00",
+        "traveler_ids": [
+         "dor",
+         "inbal",
+         "guy",
+         "lihi"
+        ]
+       }
+      ]
+     },
+     {
+      "date": "2027-05-26",
+      "items": [
+       {
+        "activity_id": "A-ATH-08",
+        "start": "20:30",
+        "end": "23:30",
+        "traveler_ids": [
+         "dor",
+         "inbal",
+         "guy",
+         "lihi"
+        ]
+       }
+      ]
+     },
+     {
+      "date": "2027-05-27",
+      "items": []
+     }
+    ],
+    "documents": [],
+    "budget": {
+     "total": 11560,
+     "by_category": {
+      "flights": 5200,
+      "lodging": 4480,
+      "activities": 1380,
+      "local_transport": 500,
+      "documents": 0
+     }
+    },
+    "tradeoffs": [
+     {
+      "issue": "נדב וים לא נוסעים",
+      "decision": "התוכנית כוללת רק את דור, ענבל, גיא וליהי",
+      "reason": "הדרכונים של נדב וים לא עומדים בתנאי אתונה, ולכן הם לא יכולים לנסוע אליה"
+     },
+     {
+      "issue": "ענבל מוגבלת ל-6 מדרגות",
+      "decision": "נבחר מלון H-ATH-2 (3 מדרגות עם מעלית) ופעילויות עם עד 6 מדרגות בלבד",
+      "reason": "מלונות אחרים וחלק מהאתרים הגבוהים יותר בעיר דורשים יותר מ-6 מדרגות"
+     },
+     {
+      "issue": "משאלת הטבע של דור",
+      "decision": "לא נכללה פעילות טבע",
+      "reason": "כל פעילויות הטבע באתונה דורשות יותר מ-6 מדרגות, ולכן אינן מתאימות לענבל"
+     },
+     {
+      "issue": "חיי לילה ושקט",
+      "decision": "נכלל בר בגזי ביום רביעי, והוא לא שקט",
+      "reason": "זו הפעילות היחידה בחיי לילה שמתאימה לתקציב ולמגבלת המדרגות של ענבל"
+     },
+     {
+      "issue": "תקציב אישי של גיא (4,300 ₪)",
+      "decision": "גיא חולק חדר כפול, ונשארים לו כ-1,410 ₪ למקרה של שינויים",
+      "reason": "חדר יחיד היה מעלה את ההוצאה האישית שלו מעבר לתקציב"
+     }
+    ]
+   },
+   {
+    "relaxes": [
+     "passport"
+    ],
+    "destination": "ATH",
+    "traveler_ids": [
+     "dor",
+     "inbal",
+     "guy",
+     "lihi",
+     "nadav",
+     "yam"
+    ],
+    "transport": [
+     {
+      "transport_id": "T-ATH-F1",
+      "date": "2027-05-23",
+      "traveler_ids": [
+       "dor",
+       "inbal",
+       "guy",
+       "lihi",
+       "nadav",
+       "yam"
+      ]
+     },
+     {
+      "transport_id": "T-ATH-R1",
+      "date": "2027-05-27",
+      "traveler_ids": [
+       "dor",
+       "inbal",
+       "guy",
+       "lihi",
+       "nadav",
+       "yam"
+      ]
+     }
+    ],
+    "lodging": [
+     {
+      "hotel_id": "H-ATH-2",
+      "check_in": "2027-05-23",
+      "check_out": "2027-05-27",
+      "rooms": [
+       {
+        "room_type": "double",
+        "traveler_ids": [
+         "dor",
+         "inbal"
+        ]
+       },
+       {
+        "room_type": "double",
+        "traveler_ids": [
+         "guy",
+         "lihi"
+        ]
+       },
+       {
+        "room_type": "double",
+        "traveler_ids": [
+         "nadav",
+         "yam"
+        ]
+       }
+      ]
+     }
+    ],
+    "days": [
+     {
+      "date": "2027-05-23",
+      "items": []
+     },
+     {
+      "date": "2027-05-24",
+      "items": [
+       {
+        "activity_id": "A-ATH-06",
+        "start": "12:00",
+        "end": "13:30",
+        "traveler_ids": [
+         "dor",
+         "inbal",
+         "guy",
+         "lihi",
+         "nadav",
+         "yam"
+        ]
+       }
+      ]
+     },
+     {
+      "date": "2027-05-25",
+      "items": [
+       {
+        "activity_id": "A-ATH-02",
+        "start": "09:00",
+        "end": "11:00",
+        "traveler_ids": [
+         "dor",
+         "inbal",
+         "guy",
+         "lihi",
+         "nadav",
+         "yam"
+        ]
+       }
+      ]
+     },
+     {
+      "date": "2027-05-26",
+      "items": [
+       {
+        "activity_id": "A-ATH-08",
+        "start": "20:30",
+        "end": "23:30",
+        "traveler_ids": [
+         "dor",
+         "inbal",
+         "guy",
+         "lihi",
+         "nadav",
+         "yam"
+        ]
+       }
+      ]
+     },
+     {
+      "date": "2027-05-27",
+      "items": []
+     }
+    ],
+    "documents": [],
+    "budget": {
+     "total": 17340,
+     "by_category": {
+      "flights": 7800,
+      "lodging": 6720,
+      "activities": 2070,
+      "local_transport": 750,
+      "documents": 0
+     }
+    },
+    "tradeoffs": [
+     {
+      "issue": "דרכונים של נדב וים",
+      "decision": "התוכנית מניחה שהדרכונים יחודשו לתוקף של לפחות עד 23.08.2027 לפני הטיול",
+      "reason": "בנתונים הדרכונים פגים לפני המועד הנדרש, ולכן בלי חידוש הם לא יוכלו להיכנס לאתונה. חידוש אינו מופיע בנתונים, ולכן לא ניתן לאשר אותו"
+     },
+     {
+      "issue": "ענבל מוגבלת ל-6 מדרגות",
+      "decision": "כל השישה לנים במלון H-ATH-2 ובוחרים רק פעילויות עם עד 6 מדרגות",
+      "reason": "זה המלון היחיד באתונה שמתאים לענבל, והוא לא חורג מהתקציב"
+     },
+     {
+      "issue": "משאלת הטבע של דור",
+      "decision": "לא נכללה פעילות טבע",
+      "reason": "כל פעילויות הטבע באתונה דורשות יותר מ-6 מדרגות"
+     },
+     {
+      "issue": "תקציב אישי של גיא (4,300 ₪)",
+      "decision": "גיא חולק חדר כפול, והוא בתוך התקציב האישי שלו",
+      "reason": "ההוצאה האישית שלו מסתכמת בכ-2,890 ₪"
+     },
+     {
+      "issue": "חיי לילה של נדב",
+      "decision": "נכלל בר בגזי ביום רביעי",
+      "reason": "זו הפעילות היחידה בחיי לילה שמתאימה לתקציב"
+     }
+    ]
+   },
+   {
+    "relaxes": [
+     "budget"
+    ],
+    "destination": "LON",
+    "traveler_ids": [
+     "dor",
+     "inbal",
+     "guy",
+     "lihi",
+     "nadav",
+     "yam"
+    ],
+    "transport": [
+     {
+      "transport_id": "T-LON-F2",
+      "date": "2027-05-23",
+      "traveler_ids": [
+       "dor",
+       "inbal",
+       "guy",
+       "lihi",
+       "nadav",
+       "yam"
+      ]
+     },
+     {
+      "transport_id": "T-LON-R2",
+      "date": "2027-05-27",
+      "traveler_ids": [
+       "dor",
+       "inbal",
+       "guy",
+       "lihi",
+       "nadav",
+       "yam"
+      ]
+     }
+    ],
+    "lodging": [
+     {
+      "hotel_id": "H-LON-3",
+      "check_in": "2027-05-23",
+      "check_out": "2027-05-27",
+      "rooms": [
+       {
+        "room_type": "double",
+        "traveler_ids": [
+         "dor",
+         "inbal"
+        ]
+       },
+       {
+        "room_type": "double",
+        "traveler_ids": [
+         "guy",
+         "lihi"
+        ]
+       },
+       {
+        "room_type": "double",
+        "traveler_ids": [
+         "nadav",
+         "yam"
+        ]
+       }
+      ]
+     }
+    ],
+    "days": [
+     {
+      "date": "2027-05-23",
+      "items": []
+     },
+     {
+      "date": "2027-05-24",
+      "items": [
+       {
+        "activity_id": "A-LON-01",
+        "start": "10:00",
+        "end": "13:00",
+        "traveler_ids": [
+         "dor",
+         "inbal",
+         "guy",
+         "lihi",
+         "nadav",
+         "yam"
+        ]
+       },
+       {
+        "activity_id": "A-LON-04",
+        "start": "14:00",
+        "end": "17:00",
+        "traveler_ids": [
+         "dor",
+         "inbal",
+         "guy",
+         "lihi",
+         "nadav",
+         "yam"
+        ]
+       }
+      ]
+     },
+     {
+      "date": "2027-05-25",
+      "items": [
+       {
+        "activity_id": "A-LON-02",
+        "start": "10:00",
+        "end": "13:00",
+        "traveler_ids": [
+         "dor",
+         "inbal",
+         "guy",
+         "lihi",
+         "nadav",
+         "yam"
+        ]
+       },
+       {
+        "activity_id": "A-LON-10",
+        "start": "14:00",
+        "end": "17:00",
+        "traveler_ids": [
+         "dor",
+         "inbal",
+         "guy",
+         "lihi",
+         "nadav",
+         "yam"
+        ]
+       }
+      ]
+     },
+     {
+      "date": "2027-05-26",
+      "items": [
+       {
+        "activity_id": "A-LON-04",
+        "start": "09:00",
+        "end": "12:00",
+        "traveler_ids": [
+         "dor",
+         "inbal",
+         "guy",
+         "lihi",
+         "nadav",
+         "yam"
+        ]
+       }
+      ]
+     },
+     {
+      "date": "2027-05-27",
+      "items": []
+     }
+    ],
+    "documents": [
+     {
+      "doc_id": "DOC-UK-ETA",
+      "traveler_ids": [
+       "dor",
+       "inbal",
+       "guy",
+       "lihi",
+       "nadav",
+       "yam"
+      ]
+     }
+    ],
+    "budget": {
+     "total": 25560,
+     "by_category": {
+      "flights": 16200,
+      "lodging": 6240,
+      "activities": 570,
+      "local_transport": 2100,
+      "documents": 450
+     }
+    },
+    "tradeoffs": [
+     {
+      "issue": "חריגה מהתקציב",
+      "decision": "התוכנית חורגת ב-7,060 ₪ מתקציב הקבוצה (18,500 ₪)",
+      "reason": "טיסות ללונדון לשישה לבד עולות 16,200 ₪, וזו הטיסה הזולה ביותר בנתונים"
+     },
+     {
+      "issue": "תקציב אישי של גיא (4,300 ₪)",
+      "decision": "טיסה זולה, חדר כפול עם ליהי, ורק פעילות בתשלום אחת (גני קיו, 95 ₪)",
+      "reason": "כך ההוצאה האישית שלו נשארת בתוך התקציב: כ-4,260 ₪"
+     },
+     {
+      "issue": "ענבל מוגבלת ל-6 מדרגות",
+      "decision": "נבחר מלון H-LON-3 (6 מדרגות) ופעילויות עם עד 6 מדרגות בלבד",
+      "reason": "מלון H-LON-2 השקט דורש 18 מדרגות, ולכן לא מתאים לענבל"
+     },
+     {
+      "issue": "שקט לענבל ומשאלת תרבות לליהי",
+      "decision": "נכללו המוזיאון הבריטי, גני קיו ושוק קמדן",
+      "reason": "אלה פעילויות שקטות או תרבותיות בלי מדרגות רבות. מלון H-LON-3 אינו שקט"
+     },
+     {
+      "issue": "ארוחות",
+      "decision": "לא נכללו ארוחות כפעילות",
+      "reason": "ארוחות בתשלום היו מעלות את ההוצאה האישית של גיא מעבר ל-4,300 ₪"
+     }
+    ]
+   }
+  ]
+ },
+ "trace": []
+}

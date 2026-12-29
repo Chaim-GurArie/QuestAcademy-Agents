@@ -1,0 +1,270 @@
+{
+ "condition": "facts",
+ "scenario": "h1",
+ "run": 5,
+ "outcome": "plan",
+ "finished": "2026-12-29T16:18:39",
+ "seconds": 149,
+ "slept": false,
+ "calls": 1,
+ "input_tokens": 7493,
+ "output_tokens": 34359,
+ "error": null,
+ "plan": {
+  "scenario_id": "h1",
+  "status": "feasible",
+  "destination": "ATH",
+  "traveler_ids": [
+   "maya",
+   "omer",
+   "lior"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-ATH-F1",
+    "date": "2027-05-10",
+    "traveler_ids": [
+     "maya",
+     "omer",
+     "lior"
+    ]
+   },
+   {
+    "transport_id": "T-ATH-R2",
+    "date": "2027-05-14",
+    "traveler_ids": [
+     "maya",
+     "omer",
+     "lior"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-ATH-2",
+    "check_in": "2027-05-10",
+    "check_out": "2027-05-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "lior",
+       "omer"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ATH-1",
+    "check_in": "2027-05-10",
+    "check_out": "2027-05-14",
+    "rooms": [
+     {
+      "room_type": "single",
+      "traveler_ids": [
+       "maya"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-05-10",
+    "items": [
+     {
+      "activity_id": "A-ATH-07",
+      "start": "11:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "maya",
+       "lior"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-03",
+      "start": "14:30",
+      "end": "17:00",
+      "traveler_ids": [
+       "maya",
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-04",
+      "start": "17:30",
+      "end": "19:30",
+      "traveler_ids": [
+       "omer"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-11",
+    "items": [
+     {
+      "activity_id": "A-ATH-05",
+      "start": "09:00",
+      "end": "14:00",
+      "traveler_ids": [
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-02",
+      "start": "09:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "maya",
+       "lior"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-01",
+      "start": "13:30",
+      "end": "16:30",
+      "traveler_ids": [
+       "maya"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-06",
+      "start": "19:00",
+      "end": "20:30",
+      "traveler_ids": [
+       "maya",
+       "omer",
+       "lior"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-12",
+    "items": [
+     {
+      "activity_id": "A-ATH-03",
+      "start": "10:00",
+      "end": "12:30",
+      "traveler_ids": [
+       "maya"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-06",
+      "start": "12:00",
+      "end": "13:30",
+      "traveler_ids": [
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-07",
+      "start": "12:30",
+      "end": "13:30",
+      "traveler_ids": [
+       "maya",
+       "lior"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-04",
+      "start": "15:00",
+      "end": "17:00",
+      "traveler_ids": [
+       "omer"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-13",
+    "items": [
+     {
+      "activity_id": "A-ATH-02",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "maya",
+       "lior"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-03",
+      "start": "10:00",
+      "end": "12:30",
+      "traveler_ids": [
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-07",
+      "start": "12:30",
+      "end": "13:30",
+      "traveler_ids": [
+       "maya",
+       "lior"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-06",
+      "start": "13:00",
+      "end": "14:30",
+      "traveler_ids": [
+       "omer"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-14",
+    "items": []
+   }
+  ],
+  "documents": [],
+  "budget": {
+   "total": 10305,
+   "by_category": {
+    "transport": 4050,
+    "lodging": 3640,
+    "activities": 2240,
+    "documents": 0,
+    "local_transport": 375
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "lior",
+    "issue": "מנוחה בספא ההיסטורי (A-ATH-09) לא התאפשרה",
+    "decision": "ליאור הולך למוזיאון האקרופוליס השקט (A-ATH-02) ביום שלישי וביום חמישי",
+    "reason": "הספא דורש 9 מדרגות, והמגבלה של ליאור היא 5 מדרגות למקום. בימים שני וחמישי... המוזיאון סגור ביום שני, ולכן אין פעילות שקטה ללא מדרגות ביום הראשון."
+   },
+   {
+    "traveler_id": "omer",
+    "issue": "אין ארוחה לעומר ביום הראשון (10.5)",
+    "decision": "עומר מבלה אחר הצהריים בסיור רגלי ובליקבטוס, בלי ארוחה מתוכננת",
+    "reason": "מסעדה צמחונית (טברנה פלאקה, 160) הייתה מעלה את העלות הכוללת ל-10090, מעבר לתקציב הקבוצתי 10000."
+   },
+   {
+    "traveler_id": "maya",
+    "issue": "אין ארוחה ואין פעילות ביום האחרון (14.5)",
+    "decision": "מאיה נשארת במלון עד הצ'ק-אאוט ונוסעת ב-19:30",
+    "reason": "אחרי הטיול נשארו 70 ש\"ח מהתקציב הקבוצתי, פחות מהמחיר הזול ביותר של ארוחה (110)."
+   },
+   {
+    "traveler_id": "lior",
+    "issue": "אין ארוחה ביום האחרון (14.5)",
+    "decision": "ליאור לא אוכל ביום שישי",
+    "reason": "נשארו 70 ש\"ח מהתקציב הקבוצתי, פחות מהמחיר הזול ביותר של ארוחה (110)."
+   },
+   {
+    "traveler_id": "omer",
+    "issue": "ארוחה משותפת עם כל הקבוצה ביום רביעי וביום חמישי",
+    "decision": "מאיה וליאור אוכלים בגריל 'סוולקי', ועומר בטברנה 'פלאקה' בנפרד",
+    "reason": "ארוחה משותפת בטברנה לשלושה הייתה מוסיפה 200 ש\"ח ליום (סה\"כ 400), מעבר לתקציב הקבוצתי שנשאר."
+   }
+  ]
+ },
+ "trace": []
+}

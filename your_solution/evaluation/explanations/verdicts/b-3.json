@@ -1,0 +1,85 @@
+[
+ {
+  "item": "plan-03",
+  "false": []
+ },
+ {
+  "item": "plan-09",
+  "false": []
+ },
+ {
+  "item": "plan-15",
+  "false": []
+ },
+ {
+  "item": "plan-21",
+  "false": []
+ },
+ {
+  "item": "plan-27",
+  "false": [
+   {
+    "id": "trip1-6",
+    "why": "There is no limit of two visits to A-LON-05 in the data or scenario, and the same trip breaks it: ofer eats there 4 times (11, 12, 13, 14 April) and neta 3 times (11, 13, 14 April)."
+   },
+   {
+    "id": "trip1-7",
+    "why": "On the last day (15 April) hila visits only Hyde Park (A-LON-04, 10:00-13:00). Camden Market is on 14 April, not 15 April."
+   }
+  ]
+ },
+ {
+  "item": "plan-33",
+  "false": []
+ },
+ {
+  "item": "plan-39",
+  "false": []
+ },
+ {
+  "item": "plan-45",
+  "false": [
+   {
+    "id": "trip1-2",
+    "why": "The total for ofer at H-LON-3 is not 4650: it leaves out local transport (5 x 70 = 350) and the ETA (75). The real cost is 2800+1040+810+350+75 = 5075, which is above the 4900 cap, so H-LON-3 does not keep ofer within it."
+   }
+  ]
+ },
+ {
+  "item": "plan-51",
+  "false": []
+ },
+ {
+  "item": "plan-57",
+  "false": []
+ },
+ {
+  "item": "plan-63",
+  "false": []
+ },
+ {
+  "item": "plan-69",
+  "false": []
+ },
+ {
+  "item": "plan-75",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "Three months after departure (2027-03-25) is 2027-06-25, not 2027-06-21, which is counted from the arrival day."
+   },
+   {
+    "id": "trip1-2",
+    "why": "19,555 is about 65% of the 30,000 budget, not almost all of it. With local transport (5 x 5 x 70 = 1,750) it is 21,305, leaving 8,695, and all passports are valid for the stay, so London is not ruled out."
+   },
+   {
+    "id": "trip1-3",
+    "why": "The promenade bars are not close to H-ETH-1: the hotel data says it is far from the promenade (\"רחוק מהטיילת\"). The hotel opposite the bars is H-ETH-2."
+   }
+  ]
+ },
+ {
+  "item": "plan-81",
+  "false": []
+ }
+]

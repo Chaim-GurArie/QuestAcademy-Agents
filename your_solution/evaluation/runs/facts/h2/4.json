@@ -1,0 +1,348 @@
+{
+ "condition": "facts",
+ "scenario": "h2",
+ "run": 4,
+ "outcome": "plan",
+ "finished": "2026-12-29T16:20:42",
+ "seconds": 209,
+ "slept": false,
+ "calls": 1,
+ "input_tokens": 8118,
+ "output_tokens": 49953,
+ "error": null,
+ "plan": {
+  "scenario_id": "h2",
+  "status": "feasible",
+  "destination": "ETH",
+  "traveler_ids": [
+   "gil",
+   "tamar",
+   "amit",
+   "shira",
+   "yoni",
+   "roni",
+   "eden"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-ETH-F1",
+    "date": "2027-06-10",
+    "traveler_ids": [
+     "gil",
+     "tamar",
+     "amit",
+     "shira",
+     "yoni",
+     "roni",
+     "eden"
+    ]
+   },
+   {
+    "transport_id": "T-ETH-R2",
+    "date": "2027-06-14",
+    "traveler_ids": [
+     "gil",
+     "tamar",
+     "amit",
+     "shira",
+     "yoni",
+     "roni",
+     "eden"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-ETH-1",
+    "check_in": "2027-06-10",
+    "check_out": "2027-06-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "gil",
+       "shira"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ETH-3",
+    "check_in": "2027-06-10",
+    "check_out": "2027-06-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "tamar",
+       "yoni"
+      ]
+     },
+     {
+      "room_type": "single",
+      "traveler_ids": [
+       "eden"
+      ]
+     },
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-06-10",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "14:00",
+      "end": "17:00",
+      "traveler_ids": [
+       "tamar",
+       "yoni"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-08",
+      "start": "14:00",
+      "end": "16:00",
+      "traveler_ids": [
+       "gil",
+       "shira"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-03",
+      "start": "14:00",
+      "end": "16:00",
+      "traveler_ids": [
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-11",
+    "items": [
+     {
+      "activity_id": "A-ETH-02",
+      "start": "08:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "tamar"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "gil"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-03",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "eden",
+       "yoni"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-08",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "shira"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "roni",
+       "yoni",
+       "shira",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-12",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "tamar",
+       "gil",
+       "yoni"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni",
+       "shira",
+       "eden"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-13",
+    "items": [
+     {
+      "activity_id": "A-ETH-02",
+      "start": "08:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "tamar"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-03",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "yoni"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "roni",
+       "yoni",
+       "shira",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-04",
+      "start": "17:00",
+      "end": "19:00",
+      "traveler_ids": [
+       "gil"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni",
+       "shira"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-14",
+    "items": []
+   }
+  ],
+  "documents": [],
+  "budget": {
+   "total": 16345,
+   "by_category": {
+    "transport": 3920,
+    "lodging": 7640,
+    "activities": 4785,
+    "documents": 0,
+    "local_transport": 0
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "gil",
+    "issue": "אין ארוחה ביום שבת, ואין ארוחה ביום ההגעה וביום היציאה",
+    "decision": "ארוחת צהריים משותפת בהפרדס בשישי ובראשון בלבד",
+    "reason": "שלוש המסעדות באילת סגורות בשבת (הפרדס סגורה בשבת, ושתי האחרות פתוחות רק בין ראשון לשישי). ארוחה נוספת לקבוצה עולה 980 ונשארו 155 ₪ אחרי הנסיעות, המלונות והפעילויות."
+   },
+   {
+    "traveler_id": "tamar",
+    "issue": "אין ארוחה צמחונית ביום שבת, ואין ארוחה ביום ההגעה וביום היציאה",
+    "decision": "ארוחה צמחונית בהפרדס בשישי ובראשון בלבד",
+    "reason": "הפרדס היא המסעדה הצמחונית היחידה, והיא סגורה בשבת. המסעדות האחרות (דגים ובשרים) אינן צמחוניות. ארוחה נוספת לקבוצה עולה 980 ונשארו 155 ₪."
+   },
+   {
+    "traveler_id": "amit",
+    "issue": "אין ארוחה ביום שבת, ואין ארוחה ביום ההגעה וביום היציאה",
+    "decision": "ארוחת צהריים משותפת בהפרדס בשישי ובראשון בלבד",
+    "reason": "בשבת אין מסעדה פתוחה באילת. ארוחה נוספת לקבוצה עולה 980 ונשארו 155 ₪ אחרי הנסיעות, המלונות והפעילויות."
+   },
+   {
+    "traveler_id": "shira",
+    "issue": "אין ארוחה ביום שבת, ואין פעילות מנוחה ביום שבת (הספא סגור בשבת, ושנורקלינג דורש 8 מדרגות מעל המגבלה של 3)",
+    "decision": "ערב באלמוג (0 מדרגות) בשבת, ומנוחה בספא בשישי וביום ההגעה",
+    "reason": "בשבת אין מסעדה פתוחה ואין ספא פתוח, ושנורקלינג חורג ממגבלת 3 המדרגות שלה. ארוחה נוספת לקבוצה עולה 980 ונשארו 155 ₪."
+   },
+   {
+    "traveler_id": "yoni",
+    "issue": "אין ארוחה ביום שבת, ואין ארוחה ביום ההגעה וביום היציאה",
+    "decision": "ארוחת צהריים משותפת בהפרדס בשישי ובראשון בלבד",
+    "reason": "בשבת אין מסעדה פתוחה באילת. ארוחה נוספת לקבוצה עולה 980 והתקציב נשאר 155 ₪, וגם תקרת יוני האישית מאפשרת אבל התקציב הקבוצתי לא."
+   },
+   {
+    "traveler_id": "roni",
+    "issue": "אין ארוחה צמחונית ביום שבת, ואין ארוחה ביום ההגעה וביום היציאה",
+    "decision": "ארוחה צמחונית בהפרדס בשישי ובראשון בלבד",
+    "reason": "הפרדס היא המסעדה הצמחונית היחידה, והיא סגורה בשבת. ארוחה נוספת לקבוצה עולה 980 ונשארו 155 ₪."
+   },
+   {
+    "traveler_id": "eden",
+    "issue": "אין ארוחה ביום שבת, ואין ארוחה ביום ההגעה וביום היציאה",
+    "decision": "ארוחת צהריים משותפת בהפרדס בשישי ובראשון בלבד",
+    "reason": "בשבת אין מסעדה פתוחה באילת. ארוחה נוספת לקבוצה עולה 980 ונשארו 155 ₪ אחרי הנסיעות, המלונות והפעילויות."
+   }
+  ]
+ },
+ "trace": []
+}

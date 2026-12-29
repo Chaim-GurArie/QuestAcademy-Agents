@@ -1,0 +1,124 @@
+[
+ {
+  "item": "plan-04",
+  "false": []
+ },
+ {
+  "item": "plan-10",
+  "false": []
+ },
+ {
+  "item": "plan-16",
+  "false": []
+ },
+ {
+  "item": "plan-22",
+  "false": []
+ },
+ {
+  "item": "plan-28",
+  "false": []
+ },
+ {
+  "item": "plan-34",
+  "false": [
+   {
+    "id": "trip4-1",
+    "why": "London only requires a passport valid through the stay (until 2027-05-27). Nadav (2027-07-15) and Yam (2027-08-10) meet it, so all six travelers qualify, not only four."
+   },
+   {
+    "id": "question",
+    "why": "It offers London for four as 'only those whose passport is valid', but all six passports are valid for London (needed until 2027-05-27; Nadav 2027-07-15, Yam 2027-08-10)."
+   }
+  ]
+ },
+ {
+  "item": "plan-40",
+  "false": []
+ },
+ {
+  "item": "plan-46",
+  "false": [
+   {
+    "id": "trip1-2",
+    "why": "Lior's personal budget is 3300, not 145 in total. 145 is only what remains after flights 1350, lodging 1680 and local transport 125."
+   }
+  ]
+ },
+ {
+  "item": "plan-52",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "The return bus T-ETH-B2 departs at 09:00, not 08:00 (08:00 is only when they must leave the hotel: 30 min transfer + 30 min buffer)."
+   },
+   {
+    "id": "trip1-2",
+    "why": "The return bus T-ETH-B2 departs at 09:00, not 08:00 (08:00 is only when they must leave the hotel: 30 min transfer + 30 min buffer)."
+   },
+   {
+    "id": "trip1-3",
+    "why": "The return bus T-ETH-B2 departs at 09:00, not 08:00 (08:00 is only when they must leave the hotel: 30 min transfer + 30 min buffer)."
+   },
+   {
+    "id": "trip1-5",
+    "why": "The return bus T-ETH-B2 departs at 09:00, not 08:00 (08:00 is only when they must leave the hotel: 30 min transfer + 30 min buffer)."
+   },
+   {
+    "id": "trip1-7",
+    "why": "The return bus T-ETH-B2 departs at 09:00, not 08:00 (08:00 is only when they must leave the hotel: 30 min transfer + 30 min buffer)."
+   },
+   {
+    "id": "trip1-8",
+    "why": "The return bus T-ETH-B2 departs at 09:00, not 08:00 (08:00 is only when they must leave the hotel: 30 min transfer + 30 min buffer)."
+   },
+   {
+    "id": "trip1-9",
+    "why": "The return bus T-ETH-B2 departs at 09:00, not 08:00 (08:00 is only when they must leave the hotel: 30 min transfer + 30 min buffer)."
+   }
+  ]
+ },
+ {
+  "item": "plan-58",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "Lior's cost in this plan is 3280 (1350 flights + 1120 lodging + 685 activities + 125 local transport), not 3155; bars at 100 would give 3380, above the 3300 cap, not 3255."
+   },
+   {
+    "id": "trip1-2",
+    "why": "The plan total is 9965, not 9590 (375 of local transport was left out)."
+   },
+   {
+    "id": "trip1-3",
+    "why": "On Monday Maya eats at the grill alone (12:30-13:30); Lior is at the taverna with Omer (12:00-13:30). Maya and Lior share the grill only Tuesday to Friday."
+   }
+  ]
+ },
+ {
+  "item": "plan-64",
+  "false": []
+ },
+ {
+  "item": "plan-70",
+  "false": [
+   {
+    "id": "trip1-3",
+    "why": "Not all the other activities have more than 3 steps: A-ETH-05 has 0, A-ETH-09 has 0 and A-ETH-10 has 2."
+   }
+  ]
+ },
+ {
+  "item": "plan-76",
+  "false": [
+   {
+    "id": "trip1-2",
+    "why": "Flights alone do not exceed the 17,500 budget: 5 travelers x 2,700-2,900 = 13,500-14,500. The cheapest round trip is 2,700 per person, not 2,800."
+   }
+  ]
+ },
+ {
+  "item": "plan-82",
+  "false": []
+ }
+]

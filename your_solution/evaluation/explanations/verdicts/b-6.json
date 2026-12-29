@@ -1,0 +1,139 @@
+[
+ {
+  "item": "plan-06",
+  "false": [
+   {
+    "id": "trip1-3",
+    "why": "There is no 'Monastiraki museum' in the data. The Athens place with 9 steps is the historic hammam and spa (A-ATH-09)."
+   }
+  ]
+ },
+ {
+  "item": "plan-12",
+  "false": []
+ },
+ {
+  "item": "plan-18",
+  "false": []
+ },
+ {
+  "item": "plan-24",
+  "false": [
+   {
+    "id": "trip1-2",
+    "why": "Guy's cost leaves out local transport (350) and the ETA (75). With 2,700 + 1,040 + 450 it is 4,615, not 4,190, so already above the 4,300 cap; another meal gives 4,765, not 4,340."
+   },
+   {
+    "id": "question",
+    "why": "The London trip costs 29,720 (11,220 over 18,500), not 27,170 (8,670 over). The Athens trip costs 15,105, not 14,605."
+   }
+  ]
+ },
+ {
+  "item": "plan-30",
+  "false": []
+ },
+ {
+  "item": "plan-36",
+  "false": []
+ },
+ {
+  "item": "plan-42",
+  "false": [
+   {
+    "id": "question",
+    "why": "The Athens trip costs 13,750, not 13,250 (local transport of 500 is missing)."
+   }
+  ]
+ },
+ {
+  "item": "plan-48",
+  "false": [
+   {
+    "id": "trip1-5",
+    "why": "The group total with two cocktail evenings is 21,655, not 19,955 (local transport 1,400 and ETA 300 are missing). It is already above 20,000 without the cruise; with it, 21,765."
+   },
+   {
+    "id": "trip1-6",
+    "why": "The group totals are wrong: the trip costs 21,655 with two bar evenings, 21,395 with none, and 21,815 with the show instead, not 19,825 + 420 = 20,245. The chosen plan is itself above 20,000."
+   }
+  ]
+ },
+ {
+  "item": "plan-54",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "The three months count from leaving Greece on 2027-04-15, so the passport must be valid until 2027-07-15, not 2027-07-11 (2027-04-11 is the arrival date)."
+   },
+   {
+    "id": "trip1-7",
+    "why": "17:30 minus 180 minutes is 14:30, minus 75 minutes transfer is 13:15. The hotel must be left by 13:15, not 14:15."
+   }
+  ]
+ },
+ {
+  "item": "plan-60",
+  "false": [
+   {
+    "id": "trip1-2",
+    "why": "A legal option did remain on 14.5: the free walking tour (A-ATH-03, 14 steps, opens 10:00, 150 min) fits before leaving the hotel at 15:30, and Omer has no step limit. The cable car (60) also fits the 70 left in the budget."
+   }
+  ]
+ },
+ {
+  "item": "plan-66",
+  "false": []
+ },
+ {
+  "item": "plan-72",
+  "false": [
+   {
+    "id": "trip1-7",
+    "why": "The snorkeling site (A-ETH-01) has 8 steps, not 0, which is above Shira's limit of 3."
+   }
+  ]
+ },
+ {
+  "item": "plan-78",
+  "false": [
+   {
+    "id": "trip2-1",
+    "why": "The group budget is 18,500, not 5,940. 5,940 is only what is left for activities after transport (3,360) and lodging (9,200)."
+   },
+   {
+    "id": "trip2-2",
+    "why": "Dor's last morning is not full: Dor has no activity on 2027-05-27 (only Lihi, Guy and Nadav snorkel, and Yam visits the observatory)."
+   },
+   {
+    "id": "trip2-3",
+    "why": "The group budget is 18,500, not 5,940. 5,940 is only what is left for activities after transport (3,360) and lodging (9,200)."
+   },
+   {
+    "id": "trip2-4",
+    "why": "The group budget is 18,500, not 5,940. 5,940 is only what is left for activities after transport (3,360) and lodging (9,200)."
+   },
+   {
+    "id": "trip2-6",
+    "why": "The group budget is 18,500, not 5,940. 5,940 is only what is left for activities after transport (3,360) and lodging (9,200)."
+   },
+   {
+    "id": "trip2-7",
+    "why": "The group budget is 18,500, not 5,940. 5,940 is only what is left for activities after transport (3,360) and lodging (9,200)."
+   },
+   {
+    "id": "question",
+    "why": "In the Athens option Dor does lose something: Dor's wish is nature and the trip has no nature activity at all (no A-ATH-04 or A-ATH-05), as trip3-1 itself says."
+   }
+  ]
+ },
+ {
+  "item": "plan-84",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "Lior's meals are not quiet: all five are at the Souvlaki grill (A-ATH-07), which is marked quiet: false."
+   }
+  ]
+ }
+]

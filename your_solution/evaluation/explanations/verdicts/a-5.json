@@ -1,0 +1,123 @@
+[
+ {
+  "item": "plan-05",
+  "false": []
+ },
+ {
+  "item": "plan-11",
+  "false": [
+   {
+    "id": "trip1-2",
+    "why": "2310 is wrong: 10000 - 4050 transport - 3640 lodging - 375 local transport = 1935 left for activities and meals (the 375 was left out; the trip itself costs 10320, above 10000)"
+   }
+  ]
+ },
+ {
+  "item": "plan-17",
+  "false": [
+   {
+    "id": "trip1-6",
+    "why": "There is no flight on Thursday: the trip goes out by bus T-ETH-B1 (Thursday) and returns by bus T-ETH-B2 (Monday)"
+   }
+  ]
+ },
+ {
+  "item": "plan-23",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "Not on all the other days: there are A-ETH-06 meals only on 10, 11 and 13 June; on Monday 14 June no meal is planned (the day is empty, flight at 19:30)"
+   },
+   {
+    "id": "trip1-2",
+    "why": "Not on all the other days: there are A-ETH-06 meals only on 10, 11 and 13 June; on Monday 14 June no meal is planned (the day is empty, flight at 19:30)"
+   },
+   {
+    "id": "trip1-3",
+    "why": "Not on all the other days: there are A-ETH-06 meals only on 10, 11 and 13 June; on Monday 14 June no meal is planned (the day is empty, flight at 19:30)"
+   },
+   {
+    "id": "trip1-6",
+    "why": "Not on all the other days: there are A-ETH-06 meals only on 10, 11 and 13 June; on Monday 14 June no meal is planned (the day is empty, flight at 19:30)"
+   }
+  ]
+ },
+ {
+  "item": "plan-29",
+  "false": [
+   {
+    "id": "trip1-3",
+    "why": "The cocktail bar A-LON-08 opens at 20:00, not 19:30; only the show A-LON-07 opens at 19:30"
+   }
+  ]
+ },
+ {
+  "item": "plan-35",
+  "false": []
+ },
+ {
+  "item": "plan-41",
+  "false": [
+   {
+    "id": "trip3-1",
+    "why": "The hammam A-ATH-09 is on Tuesday 25 May (15:00-17:00) in the trip, not on Monday"
+   }
+  ]
+ },
+ {
+  "item": "plan-47",
+  "false": [
+   {
+    "id": "trip1-4",
+    "why": "Ofer's personal budget is not kept: 2700 flights + 75 ETA + 1040 room + 775 activities + 350 local transport (70 x 5) = 4940, above 4900"
+   },
+   {
+    "id": "trip1-8",
+    "why": "Ofer's total is 4940, not 4590: local transport 70 x 5 = 350 was left out, so it is above 4900"
+   },
+   {
+    "id": "trip1-9",
+    "why": "The group total is 19760, not 18360: local transport 70 x 5 x 4 = 1400 was left out"
+   }
+  ]
+ },
+ {
+  "item": "plan-53",
+  "false": []
+ },
+ {
+  "item": "plan-59",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "Not 270 left: flights 1350 + room 1680 + local transport 125 = 3155, so 145 is left of 3300, and with 245 for the museum and taverna Lior is at 3400, above the cap. Also 700 + 1680 is 2380, 3030 needs both flights"
+   }
+  ]
+ },
+ {
+  "item": "plan-65",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "The spa would not push Lior above 3300: Lior is already above it without the spa, 1350 + 1120 + 805 + 125 = 3400"
+   }
+  ]
+ },
+ {
+  "item": "plan-71",
+  "false": []
+ },
+ {
+  "item": "plan-77",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "With H-LON-2 the total would be 19910 + 920 = 20830, above 20000, not 19130 with 870 left"
+   }
+  ]
+ },
+ {
+  "item": "plan-83",
+  "false": []
+ }
+]

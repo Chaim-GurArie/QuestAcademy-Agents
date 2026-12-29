@@ -1,0 +1,121 @@
+[
+ {
+  "item": "plan-01",
+  "false": [
+   {
+    "id": "trip1-2",
+    "why": "The cheapest London round trip is 1350+1350=2700 per person (T-LON-F2 + T-LON-R2), 13,500 for five, not at least 2,800 / 14,000; and 14,000 does not by itself exceed 17,500."
+   },
+   {
+    "id": "trip1-9",
+    "why": "There are flights and buses on Friday (T-ETH-F1, T-ETH-B1, T-ETH-R1, T-ETH-B2 all list fri). Only Saturday has none."
+   }
+  ]
+ },
+ {
+  "item": "plan-07",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "The 5005 leaves out local transport (5*70=350) and the ETA (75), which the trip budget counts. With the Sunday meal Ofer would cost 5430; even without it Ofer is at 5280, already above 4900."
+   },
+   {
+    "id": "trip1-2",
+    "why": "The 4955 leaves out local transport (350) and the ETA (75). With F1 Ofer would cost 5380; with the chosen F2 Ofer is at 5280, already above 4900."
+   }
+  ]
+ },
+ {
+  "item": "plan-13",
+  "false": []
+ },
+ {
+  "item": "plan-19",
+  "false": []
+ },
+ {
+  "item": "plan-25",
+  "false": []
+ },
+ {
+  "item": "plan-31",
+  "false": []
+ },
+ {
+  "item": "plan-37",
+  "false": [
+   {
+    "id": "trip1-3",
+    "why": "The trip has one double and one single room (two rooms for three travelers), not two doubles and a single."
+   }
+  ]
+ },
+ {
+  "item": "plan-43",
+  "false": []
+ },
+ {
+  "item": "plan-49",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "2800+1500+600=4900 leaves out local transport (350) and the ETA (75). Ofer costs 5325, which is 425 above the 4900 cap."
+   },
+   {
+    "id": "trip1-2",
+    "why": "The group has no 260 left: the trip costs 21,440 against a budget of 20,000, 1,440 over. The 260 ignores documents (300) and local transport (1400)."
+   }
+  ]
+ },
+ {
+  "item": "plan-55",
+  "false": [
+   {
+    "id": "trip1-5",
+    "why": "Neta visits the British Museum only on days 1 and 2. On day 4 (14.4) Neta is in Hyde Park and at the steakhouse, not at the museum."
+   }
+  ]
+ },
+ {
+  "item": "plan-61",
+  "false": []
+ },
+ {
+  "item": "plan-67",
+  "false": [
+   {
+    "id": "trip1-4",
+    "why": "The London trip costs 28,535 against 18,500, so it is 10,035 over budget, not 6,490 (that is the overrun before any activity)."
+   },
+   {
+    "id": "trip3-2",
+    "why": "Inbal visits the Acropolis Museum on 23.5, 25.5 and 26.5 only. On Thursday 27.5 there is only a meal, so it is not \"the other days\"."
+   }
+  ]
+ },
+ {
+  "item": "plan-73",
+  "false": []
+ },
+ {
+  "item": "plan-79",
+  "false": []
+ },
+ {
+  "item": "plan-85",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "The minimum Athens lodging is not 8,400: Shira in a single at H-ATH-2 (420) and three doubles at H-ATH-3 (900) cost 1,320 a night, 5,280 for 4 nights. With flights 9,100 and local transport 875 that is 15,255, below 16,500."
+   },
+   {
+    "id": "trip1-2",
+    "why": "13,200 is not the minimum possible: Shira in a single at H-ETH-1 (600) and the other six in three doubles at H-ETH-3 (1,140) cost 1,740 a night, 6,960 for 4 nights."
+   },
+   {
+    "id": "trip1-4",
+    "why": "After transport and lodging 1,620 is left, so the jeep trip (1,540) or the spa (1,120) does fit together with the lodging. A-ETH-08 is also a spa and pool, not a restaurant."
+   }
+  ]
+ }
+]

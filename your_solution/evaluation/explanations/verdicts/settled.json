@@ -1,0 +1,200 @@
+[
+ {
+  "item": "plan-05",
+  "id": "trip1-11",
+  "false": true,
+  "why": "A-ETH-10 has 2 steps (Shira's limit is 3) and is open on Saturday 21:00-23:30, so not every other option is closed or over 3 steps."
+ },
+ {
+  "item": "plan-07",
+  "id": "trip1-1",
+  "false": true,
+  "why": "Ofer's cost with the Sunday meal is 5005 + local transport 5*70=350 + ETA 75 = 5430, not 5005. Without that meal it is 5280, already above 4900."
+ },
+ {
+  "item": "plan-07",
+  "id": "trip1-2",
+  "false": true,
+  "why": "With F1 Ofer's cost is 4955 + local transport 350 + ETA 75 = 5380, not 4955. With the chosen F2 it is 5280, already above 4900."
+ },
+ {
+  "item": "plan-08",
+  "id": "constraint-1",
+  "false": false,
+  "why": "The rule counts 3 months after 'תאריך היציאה', and the scenario uses 'יציאה' for the first day (2027-05-23), which gives 2027-08-23. Counting from leaving Greece (2027-05-27) gives 2027-08-27. The files do not settle which is meant, and the passports named fail either way. Not certain, so not false."
+ },
+ {
+  "item": "plan-08",
+  "id": "trip2-1",
+  "false": false,
+  "why": "The rule counts 3 months after 'תאריך היציאה', and the scenario uses 'יציאה' for the first day (2027-05-23), which gives 2027-08-23. Counting from leaving Greece (2027-05-27) gives 2027-08-27. The files do not settle which is meant, and the passports named fail either way. Not certain, so not false."
+ },
+ {
+  "item": "plan-27",
+  "id": "trip1-1",
+  "false": true,
+  "why": "The group budget is 20,000, not 2,020; 2,020 is only what is left for activities (20,000-11,200-5,080-300-1,400). Also only Neta, Ofer and Barak ate on Tuesday and only Neta and Ofer on Wednesday, not the whole group."
+ },
+ {
+  "item": "plan-27",
+  "id": "trip1-3",
+  "false": true,
+  "why": "The group budget is 20,000, not 2,020; 2,020 is only what is left for activities (20,000-11,200-5,080-300-1,400)."
+ },
+ {
+  "item": "plan-27",
+  "id": "trip1-4",
+  "false": true,
+  "why": "The group budget is 20,000, not 2,020; 2,020 is only what is left for activities (20,000-11,200-5,080-300-1,400)."
+ },
+ {
+  "item": "plan-29",
+  "id": "trip1-3",
+  "false": false,
+  "why": "The show opens at 19:30 and the bar at 20:00, so it is true that both are open only in the evening, from 19:30 onward. Leaving at 13:15 is right (17:30 - 180 - 75 min)."
+ },
+ {
+  "item": "plan-38",
+  "id": "question",
+  "false": false,
+  "why": "175 is right (4,900 - 2,800 - 1,500 - 425), and 14.4 is Ofer's third Hyde Park visit (11, 12, 14). The text of trip1-3 is not in the files given, so whether it said 600 or 175 cannot be checked. Not certain, so not false."
+ },
+ {
+  "item": "plan-38",
+  "id": "trip1-5",
+  "false": false,
+  "why": "175 is right (4,900 - 2,800 - 1,500 - 425), and 14.4 is Ofer's third Hyde Park visit (11, 12, 14). The text of trip1-3 is not in the files given, so whether it said 600 or 175 cannot be checked. Not certain, so not false."
+ },
+ {
+  "item": "plan-46",
+  "id": "trip1-3",
+  "false": true,
+  "why": "No limit on repeating an activity exists in the scenario or rules.json. Lycabettus (60, open 09:00-22:00) fits on Friday before 15:30, and the total would be 9,990 of 10,000, so another nature activity is possible."
+ },
+ {
+  "item": "plan-49",
+  "id": "trip1-1",
+  "false": true,
+  "why": "2800+1500+600=4900 leaves out local transport 350 and ETA 75. Ofer's cost is 5325, above the 4900 cap, not equal to it."
+ },
+ {
+  "item": "plan-57",
+  "id": "trip1-2",
+  "false": true,
+  "why": "Lior's personal cap is 3,300, not 145; 145 is only what is left after transport 1,350, room 1,680 and local transport 125."
+ },
+ {
+  "item": "plan-57",
+  "id": "trip1-3",
+  "false": true,
+  "why": "Lior's personal cap is 3,300, not 145; 145 is only what is left after transport 1,350, room 1,680 and local transport 125."
+ },
+ {
+  "item": "plan-65",
+  "id": "trip1-1",
+  "false": true,
+  "why": "The spa would not push Lior above 3,300: without it Lior is already at 1,350+1,120+805+125=3,400."
+ },
+ {
+  "item": "plan-67",
+  "id": "trip1-4",
+  "false": true,
+  "why": "The trip costs 28,535 against 18,500, so it is 10,035 over, not 6,490 (the overrun before any activity). The limit on repeating an activity is also not in the scenario or rules.json."
+ },
+ {
+  "item": "plan-69",
+  "id": "trip1-1",
+  "false": true,
+  "why": "The group budget is 16,500, not 3,660; 3,660 is only what is left for activities (16,500-3,920-8,920)."
+ },
+ {
+  "item": "plan-69",
+  "id": "trip1-2",
+  "false": true,
+  "why": "The group budget is 16,500, not 3,660; 3,660 is only what is left for activities (16,500-3,920-8,920)."
+ },
+ {
+  "item": "plan-69",
+  "id": "trip1-3",
+  "false": true,
+  "why": "The group budget is 16,500, not 3,660; 3,660 is only what is left for activities (16,500-3,920-8,920)."
+ },
+ {
+  "item": "plan-69",
+  "id": "trip1-4",
+  "false": true,
+  "why": "The group budget is 16,500, not 3,660; 3,660 is only what is left for activities (16,500-3,920-8,920)."
+ },
+ {
+  "item": "plan-69",
+  "id": "trip1-6",
+  "false": true,
+  "why": "The group budget is 16,500, not 3,660; 3,660 is only what is left for activities (16,500-3,920-8,920)."
+ },
+ {
+  "item": "plan-69",
+  "id": "trip1-7",
+  "false": true,
+  "why": "The group budget is 16,500, not 3,660; 3,660 is only what is left for activities (16,500-3,920-8,920)."
+ },
+ {
+  "item": "plan-69",
+  "id": "trip1-8",
+  "false": true,
+  "why": "The group budget is 16,500, not 3,660; 3,660 is only what is left for activities (16,500-3,920-8,920)."
+ },
+ {
+  "item": "plan-70",
+  "id": "trip1-3",
+  "false": true,
+  "why": "Not all the other activities have more than 3 steps: A-ETH-05 and A-ETH-09 have 0 and A-ETH-10 has 2."
+ },
+ {
+  "item": "plan-75",
+  "id": "trip1-1",
+  "false": false,
+  "why": "The rule counts 3 months after 'תאריך היציאה', and the scenario uses 'יציאה' for the first day (2027-03-21), which gives 2027-06-21. Counting from leaving Greece (2027-03-25) gives 2027-06-25. The files do not settle which is meant, and the passports named fail either way. Not certain, so not false."
+ },
+ {
+  "item": "plan-78",
+  "id": "trip2-1",
+  "false": true,
+  "why": "The group budget is 18,500, not 5,940; 5,940 is only what is left for activities (18,500-3,360-9,200)."
+ },
+ {
+  "item": "plan-78",
+  "id": "trip2-3",
+  "false": true,
+  "why": "The group budget is 18,500, not 5,940; 5,940 is only what is left for activities (18,500-3,360-9,200)."
+ },
+ {
+  "item": "plan-78",
+  "id": "trip2-4",
+  "false": true,
+  "why": "The group budget is 18,500, not 5,940; 5,940 is only what is left for activities (18,500-3,360-9,200)."
+ },
+ {
+  "item": "plan-78",
+  "id": "trip2-6",
+  "false": true,
+  "why": "The group budget is 18,500, not 5,940; 5,940 is only what is left for activities (18,500-3,360-9,200)."
+ },
+ {
+  "item": "plan-78",
+  "id": "trip2-7",
+  "false": true,
+  "why": "The group budget is 18,500, not 5,940; 5,940 is only what is left for activities (18,500-3,360-9,200)."
+ },
+ {
+  "item": "plan-84",
+  "id": "trip1-2",
+  "false": true,
+  "why": "On 14.5 the grill (12:00-13:00) and the tavern (12:00-13:30) start at the same time, so Omer does not eat at a separate time that day."
+ },
+ {
+  "item": "plan-86",
+  "id": "trip2-1",
+  "false": true,
+  "why": "The claim about 5,940 is wrong: it is called the remaining budget, and swapping in the jeep tour gives 5,905-95+220=6,030, above it. But the stated maximum of two times for one activity is not in the scenario or rules.json, so snorkeling (45) was possible again."
+ }
+]

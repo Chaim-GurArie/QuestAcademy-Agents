@@ -1,0 +1,402 @@
+{
+ "condition": "facts_checks",
+ "scenario": "h2",
+ "run": 4,
+ "outcome": "plan",
+ "finished": "2026-12-29T16:21:14",
+ "seconds": 175,
+ "slept": false,
+ "calls": 1,
+ "input_tokens": 8118,
+ "output_tokens": 42175,
+ "error": null,
+ "plan": {
+  "scenario_id": "h2",
+  "status": "feasible",
+  "destination": "ETH",
+  "traveler_ids": [
+   "gil",
+   "tamar",
+   "amit",
+   "shira",
+   "yoni",
+   "roni",
+   "eden"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-ETH-B1",
+    "date": "2027-06-10",
+    "traveler_ids": [
+     "gil",
+     "tamar",
+     "amit",
+     "shira",
+     "yoni",
+     "roni",
+     "eden"
+    ]
+   },
+   {
+    "transport_id": "T-ETH-B2",
+    "date": "2027-06-14",
+    "traveler_ids": [
+     "gil",
+     "tamar",
+     "amit",
+     "shira",
+     "yoni",
+     "roni",
+     "eden"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-ETH-1",
+    "check_in": "2027-06-10",
+    "check_out": "2027-06-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "gil",
+       "shira"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ETH-2",
+    "check_in": "2027-06-10",
+    "check_out": "2027-06-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ETH-3",
+    "check_in": "2027-06-10",
+    "check_out": "2027-06-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "tamar",
+       "yoni"
+      ]
+     },
+     {
+      "room_type": "single",
+      "traveler_ids": [
+       "eden"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-06-10",
+    "items": [
+     {
+      "activity_id": "A-ETH-06",
+      "start": "14:00",
+      "end": "15:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-04",
+      "start": "17:00",
+      "end": "19:00",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "yoni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-11",
+    "items": [
+     {
+      "activity_id": "A-ETH-02",
+      "start": "08:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "tamar",
+       "yoni"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "gil"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-03",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-08",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "shira"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:15",
+      "end": "14:45",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-12",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "yoni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni",
+       "shira"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-13",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "tamar"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-03",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-08",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "shira"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:00",
+      "end": "14:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-04",
+      "start": "17:00",
+      "end": "19:00",
+      "traveler_ids": [
+       "gil",
+       "yoni"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-14",
+    "items": []
+   }
+  ],
+  "documents": [],
+  "budget": {
+   "total": 16370,
+   "by_category": {
+    "transport": 1680,
+    "lodging": 8920,
+    "activities": 5770,
+    "documents": 0,
+    "local_transport": 0
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "shira",
+    "issue": "מנוחה ביום שבת (שירה מוגבלת לעד 3 מדרגות)",
+    "decision": "בר ומועדון 'אלמוג' ב-20:30 עם הקבוצה",
+    "reason": "ביום שבת הספא סגור, ופעילויות אחרות שפתוחות בשבת (שנורקלינג עם 8 מדרגות) חורגות ממגבלת 3 המדרגות. רק הבר עומד בזה (0 מדרגות)."
+   },
+   {
+    "traveler_id": "gil",
+    "issue": "ארוחה ביום שבת",
+    "decision": "אין ארוחה מתוכננת ביום שבת",
+    "reason": "שלוש המסעדות (A-ETH-05, A-ETH-06, A-ETH-09) פתוחות רק בימים א'-ו', ולכן אין מסעדה פתוחה ביום שבת."
+   },
+   {
+    "traveler_id": "tamar",
+    "issue": "ארוחה ביום שבת (צמחונית)",
+    "decision": "אין ארוחה מתוכננת ביום שבת",
+    "reason": "שלוש המסעדות פתוחות רק בימים א'-ו', ורק A-ETH-06 מתאימה לצמחונים, והיא סגורה בשבת."
+   },
+   {
+    "traveler_id": "amit",
+    "issue": "ארוחה ביום שבת",
+    "decision": "אין ארוחה מתוכננת ביום שבת",
+    "reason": "שלוש המסעדות פתוחות רק בימים א'-ו', ולכן אין מסעדה פתוחה ביום שבת."
+   },
+   {
+    "traveler_id": "shira",
+    "issue": "ארוחה ביום שבת",
+    "decision": "אין ארוחה מתוכננת ביום שבת",
+    "reason": "שלוש המסעדות פתוחות רק בימים א'-ו', ולכן אין מסעדה פתוחה ביום שבת."
+   },
+   {
+    "traveler_id": "yoni",
+    "issue": "ארוחה ביום שבת",
+    "decision": "אין ארוחה מתוכננת ביום שבת",
+    "reason": "שלוש המסעדות פתוחות רק בימים א'-ו', ולכן אין מסעדה פתוחה ביום שבת."
+   },
+   {
+    "traveler_id": "roni",
+    "issue": "ארוחה ביום שבת (צמחונית)",
+    "decision": "אין ארוחה מתוכננת ביום שבת",
+    "reason": "שלוש המסעדות פתוחות רק בימים א'-ו', ורק A-ETH-06 מתאימה לצמחונים, והיא סגורה בשבת."
+   },
+   {
+    "traveler_id": "eden",
+    "issue": "ארוחה ביום שבת",
+    "decision": "אין ארוחה מתוכננת ביום שבת",
+    "reason": "שלוש המסעדות פתוחות רק בימים א'-ו', ולכן אין מסעדה פתוחה ביום שבת."
+   },
+   {
+    "traveler_id": "gil",
+    "issue": "ארוחה ביום שני (יום החזור)",
+    "decision": "אין ארוחה ביום שני",
+    "reason": "נסיעת החזור B2 יוצאת מהמלון ב-08:00, והמסעדות הפתוחות נפתחות ב-12:00, כך שאין שעות פנויות לארוחה."
+   },
+   {
+    "traveler_id": "tamar",
+    "issue": "ארוחה ביום שני (יום החזור)",
+    "decision": "אין ארוחה ביום שני",
+    "reason": "נסיעת החזור B2 יוצאת מהמלון ב-08:00, והמסעדות הפתוחות נפתחות ב-12:00, כך שאין שעות פנויות לארוחה."
+   },
+   {
+    "traveler_id": "amit",
+    "issue": "ארוחה ביום שני (יום החזור)",
+    "decision": "אין ארוחה ביום שני",
+    "reason": "נסיעת החזור B2 יוצאת מהמלון ב-08:00, והמסעדות הפתוחות נפתחות ב-12:00, כך שאין שעות פנויות לארוחה."
+   },
+   {
+    "traveler_id": "shira",
+    "issue": "ארוחה ביום שני (יום החזור)",
+    "decision": "אין ארוחה ביום שני",
+    "reason": "נסיעת החזור B2 יוצאת מהמלון ב-08:00, והמסעדות הפתוחות נפתחות ב-12:00, כך שאין שעות פנויות לארוחה."
+   },
+   {
+    "traveler_id": "yoni",
+    "issue": "ארוחה ביום שני (יום החזור)",
+    "decision": "אין ארוחה ביום שני",
+    "reason": "נסיעת החזור B2 יוצאת מהמלון ב-08:00, והמסעדות הפתוחות נפתחות ב-12:00, כך שאין שעות פנויות לארוחה."
+   },
+   {
+    "traveler_id": "roni",
+    "issue": "ארוחה ביום שני (יום החזור, צמחונית)",
+    "decision": "אין ארוחה ביום שני",
+    "reason": "נסיעת החזור B2 יוצאת מהמלון ב-08:00, והמסעדות הפתוחות נפתחות ב-12:00, כך שאין שעות פנויות לארוחה."
+   },
+   {
+    "traveler_id": "eden",
+    "issue": "ארוחה ביום שני (יום החזור)",
+    "decision": "אין ארוחה ביום שני",
+    "reason": "נסיעת החזור B2 יוצאת מהמלון ב-08:00, והמסעדות הפתוחות נפתחות ב-12:00, כך שאין שעות פנויות לארוחה."
+   }
+  ]
+ },
+ "trace": []
+}

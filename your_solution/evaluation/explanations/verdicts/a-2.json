@@ -1,0 +1,94 @@
+[
+ {
+  "item": "plan-02",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "Eilat is not the only destination that meets the constraints. London is allowed: Yael's passport (2027-05-20) covers the stay, and flights 13,500 + ETA 375 + H-LON-3 (2 doubles + 1 single, 4 nights) 5,680 + local transport 1,750 = 21,305, which leaves 8,695 of 30,000; Ran would pay 4,165 of 6,000 and H-LON-3 has 6 steps (Dana's limit is 10). Also, the 3 months for Athens count from leaving Greece on 2027-03-25, so the date is 2027-06-25, not 2027-06-21."
+   }
+  ]
+ },
+ {
+  "item": "plan-08",
+  "false": [
+   {
+    "id": "trip2-1",
+    "why": "The 3 months count from leaving Greece on 2027-05-27, so the passport must be valid until 2027-08-27, not 2027-08-23 (that counts from the arrival day)."
+   },
+   {
+    "id": "constraint-1",
+    "why": "The 3 months count from leaving Greece on 2027-05-27, so the passport must be valid until 2027-08-27, not 2027-08-23 (that counts from the arrival day)."
+   }
+  ]
+ },
+ {
+  "item": "plan-14",
+  "false": []
+ },
+ {
+  "item": "plan-20",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "With H-LON-2 Ofer's total would be 5,545 (2,800 flights + 1,500 room + 600 meals + 220 activities + 350 local transport + 75 ETA), not 5,120. In the plan as it is he already pays 5,085, above his 4,900 limit."
+   }
+  ]
+ },
+ {
+  "item": "plan-26",
+  "false": []
+ },
+ {
+  "item": "plan-32",
+  "false": []
+ },
+ {
+  "item": "plan-38",
+  "false": []
+ },
+ {
+  "item": "plan-44",
+  "false": []
+ },
+ {
+  "item": "plan-50",
+  "false": []
+ },
+ {
+  "item": "plan-56",
+  "false": []
+ },
+ {
+  "item": "plan-62",
+  "false": []
+ },
+ {
+  "item": "plan-68",
+  "false": []
+ },
+ {
+  "item": "plan-74",
+  "false": []
+ },
+ {
+  "item": "plan-80",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "13,200 is not the minimum lodging: only Shira needs H-ETH-1. One double there (900) plus 2 doubles and 1 single in H-ETH-3 (380+380+250) is 1,910 a night, 7,640 for 4 nights. With flights both ways (3,920) that is 11,560, inside 16,500, so the bus is not the only option."
+   },
+   {
+    "id": "trip1-5",
+    "why": "2,225 is the whole personal cost of Yoni and of Eden (240 bus + 1,800 room + 185 activities), not the cost of activities, which is 185 each (140 + 45)."
+   },
+   {
+    "id": "trip1-6",
+    "why": "Flights and lodging in Athens do not have to exceed the budget: 17,500 is with everyone in H-ATH-2. Flights 9,100 + one double in H-ATH-2 and 2 doubles + 1 single in H-ATH-3 (1,360 a night, 5,440) = 14,540, or 15,415 with local transport, below 16,500."
+   }
+  ]
+ },
+ {
+  "item": "plan-86",
+  "false": []
+ }
+]

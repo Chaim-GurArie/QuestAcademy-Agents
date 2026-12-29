@@ -1,0 +1,99 @@
+[
+ {
+  "item": "plan-02",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "Eilat is not the only destination that fits. London also fits: passports valid through the stay (Yael's to 2027-05-20), flights 13,500 + ETA 375 + local transport 1,750 + H-LON-3 (2 doubles + 1 single, 4 nights) 5,680 = 21,305 of 30,000, leaving 8,695 for activities; Ran's fixed share is 4,165 of 6,000."
+   }
+  ]
+ },
+ {
+  "item": "plan-08",
+  "false": []
+ },
+ {
+  "item": "plan-14",
+  "false": []
+ },
+ {
+  "item": "plan-20",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "With H-LON-2 Ofer's total would be 5,545 (5,085 in this trip + 460), not 5,120. His cost in this trip is already 5,085, above his 4,900 cap."
+   }
+  ]
+ },
+ {
+  "item": "plan-26",
+  "false": []
+ },
+ {
+  "item": "plan-32",
+  "false": []
+ },
+ {
+  "item": "plan-38",
+  "false": [
+   {
+    "id": "trip1-5",
+    "why": "The explanation for Ofer (trip1-3) says 175 is left, not 600; no explanation in the plan states 600."
+   },
+   {
+    "id": "question",
+    "why": "The explanation for Ofer (trip1-3) already says 175 is left (4,900 - 4,725); it does not state 600, so there is no such wrong amount to correct."
+   }
+  ]
+ },
+ {
+  "item": "plan-44",
+  "false": []
+ },
+ {
+  "item": "plan-50",
+  "false": []
+ },
+ {
+  "item": "plan-56",
+  "false": []
+ },
+ {
+  "item": "plan-62",
+  "false": []
+ },
+ {
+  "item": "plan-68",
+  "false": []
+ },
+ {
+  "item": "plan-74",
+  "false": []
+ },
+ {
+  "item": "plan-80",
+  "false": [
+   {
+    "id": "trip1-1",
+    "why": "13,200 is not the minimum lodging: H-ETH-1 double (Shira + 1) plus H-ETH-3 (2 doubles + 1 single) costs 1,910 x 4 = 7,640, and with flights 3,920 that is 11,560, within 16,500. Even with 13,200 lodging, bus one way and flight the other costs 2,800, total 16,000. The bus both ways is not the only option."
+   },
+   {
+    "id": "trip1-5",
+    "why": "2,225 is the full personal cost of Yoni and of Eden, not the activities. Their activities cost 185 each (140 + 45); 1,800 + 240 + 185 = 2,225."
+   },
+   {
+    "id": "trip1-6",
+    "why": "Flights and lodging in Athens do not have to exceed the budget: flights 9,100 + H-ATH-2 double for Shira and one more and H-ATH-3 for the other five (2 doubles + 1 single) 5,440 = 14,540 (15,415 with local transport), under 16,500. 17,500 is only the cost with everyone in H-ATH-2."
+   }
+  ]
+ },
+ {
+  "item": "plan-86",
+  "false": [
+   {
+    "id": "trip2-1",
+    "why": "220 is less than the 5,940 it is compared with, so it does not exceed it. The jeep tour does not fit because only 35 is left after the chosen activities (18,500 - 18,465)."
+   }
+  ]
+ }
+]
