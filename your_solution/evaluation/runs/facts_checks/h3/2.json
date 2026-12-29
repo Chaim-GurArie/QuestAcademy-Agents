@@ -1,0 +1,314 @@
+{
+ "condition": "facts_checks",
+ "scenario": "h3",
+ "run": 2,
+ "outcome": "plan",
+ "finished": "2026-12-29T13:03:27",
+ "seconds": 404,
+ "slept": false,
+ "calls": 3,
+ "input_tokens": 27499,
+ "output_tokens": 95150,
+ "error": null,
+ "plan": {
+  "scenario_id": "h3",
+  "status": "feasible",
+  "destination": "LON",
+  "traveler_ids": [
+   "neta",
+   "barak",
+   "hila",
+   "ofer"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-LON-F2",
+    "date": "2027-04-11",
+    "traveler_ids": [
+     "neta",
+     "barak",
+     "hila",
+     "ofer"
+    ]
+   },
+   {
+    "transport_id": "T-LON-R2",
+    "date": "2027-04-15",
+    "traveler_ids": [
+     "neta",
+     "barak",
+     "hila",
+     "ofer"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-LON-2",
+    "check_in": "2027-04-11",
+    "check_out": "2027-04-15",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "neta",
+       "ofer"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-LON-3",
+    "check_in": "2027-04-11",
+    "check_out": "2027-04-15",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "barak",
+       "hila"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-04-11",
+    "items": [
+     {
+      "activity_id": "A-LON-05",
+      "start": "19:15",
+      "end": "20:45",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila"
+      ]
+     },
+     {
+      "activity_id": "A-LON-08",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "barak"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-12",
+    "items": [
+     {
+      "activity_id": "A-LON-01",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "neta"
+      ]
+     },
+     {
+      "activity_id": "A-LON-02",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "hila"
+      ]
+     },
+     {
+      "activity_id": "A-LON-10",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "barak"
+      ]
+     },
+     {
+      "activity_id": "A-LON-09",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-04",
+      "start": "14:00",
+      "end": "17:00",
+      "traveler_ids": [
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-05",
+      "start": "19:00",
+      "end": "20:30",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila",
+       "ofer"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-13",
+    "items": [
+     {
+      "activity_id": "A-LON-10",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "neta"
+      ]
+     },
+     {
+      "activity_id": "A-LON-04",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "hila"
+      ]
+     },
+     {
+      "activity_id": "A-LON-01",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-05",
+      "start": "17:00",
+      "end": "18:30",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-07",
+      "start": "19:30",
+      "end": "22:30",
+      "traveler_ids": [
+       "barak"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-14",
+    "items": [
+     {
+      "activity_id": "A-LON-02",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "neta",
+       "hila",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-05",
+      "start": "17:00",
+      "end": "18:30",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-08",
+      "start": "20:00",
+      "end": "22:30",
+      "traveler_ids": [
+       "barak"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-15",
+    "items": [
+     {
+      "activity_id": "A-LON-04",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "neta",
+       "hila",
+       "ofer"
+      ]
+     }
+    ]
+   }
+  ],
+  "documents": [
+   {
+    "doc_id": "DOC-UK-ETA",
+    "traveler_ids": [
+     "neta",
+     "barak",
+     "hila",
+     "ofer"
+    ]
+   }
+  ],
+  "budget": {
+   "total": 21000,
+   "by_category": {
+    "transport": 10800,
+    "lodging": 5080,
+    "activities": 3420,
+    "documents": 300,
+    "local_transport": 1400
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "ofer",
+    "issue": "ארוחה ביום הראשון (א', 11.4) במסעדה הצמחונית A-LON-05, 150",
+    "decision": "ללא ארוחה ביום א'. ארוחות בימים ב', ג', ד' בלבד",
+    "reason": "עם ארוחה ביום א' העלות האישית של עופר תהיה 5005 (2700 טיסה + 1500 חדר + 600 ארוחות + 205 פעילויות), מעל התקרה 4900. יום א' אינו יום מלא, לכן הארוחה לא חובה."
+   },
+   {
+    "traveler_id": "ofer",
+    "issue": "טיסה F1 בבוקר (מגיעים למלון ב-11:45) במקום F2 (מגיעים ב-18:15), כלומר יותר זמן ביעד",
+    "decision": "טיסה F2 לכולם",
+    "reason": "F1 עולה 100 לעופר יותר מ-F2. עם F1 העלות האישית של עופר תהיה 4955, מעל התקרה 4900."
+   },
+   {
+    "traveler_id": "neta",
+    "issue": "ארוחה ביום האחרון (ה', 15.4)",
+    "decision": "ללא ארוחה ביום ה', הפעילות היא הייד פארק בבוקר בלבד",
+    "reason": "המסעדה הצמחונית A-LON-05 נפתחת ב-12:00 ונמשכת 90 דקות, כלומר מסתיימת ב-13:30, אחרי שעת היציאה מהמלון ב-13:15."
+   },
+   {
+    "traveler_id": "barak",
+    "issue": "ארוחה ביום האחרון (ה', 15.4)",
+    "decision": "ללא ארוחה ביום ה'",
+    "reason": "המסעדה A-LON-05 נפתחת ב-12:00 ונמשכת 90 דקות, כלומר מסתיימת ב-13:30, אחרי שעת היציאה מהמלון ב-13:15."
+   },
+   {
+    "traveler_id": "hila",
+    "issue": "ארוחה צמחונית ביום האחרון (ה', 15.4)",
+    "decision": "ללא ארוחה ביום ה'",
+    "reason": "המסעדה הצמחונית היחידה (A-LON-05) נפתחת ב-12:00 ונמשכת 90 דקות, כלומר מסתיימת ב-13:30, אחרי שעת היציאה מהמלון ב-13:15."
+   },
+   {
+    "traveler_id": "ofer",
+    "issue": "ארוחה ביום האחרון (ה', 15.4)",
+    "decision": "ללא ארוחה ביום ה'",
+    "reason": "המסעדה A-LON-05 נפתחת ב-12:00 ונמשכת 90 דקות, כלומר מסתיימת ב-13:30, אחרי שעת היציאה מהמלון ב-13:15."
+   }
+  ]
+ },
+ "trace": []
+}

@@ -1,0 +1,617 @@
+{
+ "condition": "team",
+ "scenario": "h3",
+ "run": 3,
+ "outcome": "plan",
+ "finished": "2026-12-29T13:04:29",
+ "seconds": 375,
+ "slept": false,
+ "calls": 16,
+ "input_tokens": 127538,
+ "output_tokens": 83749,
+ "error": null,
+ "plan": {
+  "scenario_id": "h3",
+  "status": "feasible",
+  "destination": "LON",
+  "traveler_ids": [
+   "neta",
+   "barak",
+   "hila",
+   "ofer"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-LON-F1",
+    "date": "2027-04-11",
+    "traveler_ids": [
+     "neta",
+     "barak",
+     "hila",
+     "ofer"
+    ]
+   },
+   {
+    "transport_id": "T-LON-R2",
+    "date": "2027-04-15",
+    "traveler_ids": [
+     "neta",
+     "barak",
+     "hila",
+     "ofer"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-LON-2",
+    "check_in": "2027-04-11",
+    "check_out": "2027-04-15",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "neta",
+       "ofer"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-LON-3",
+    "check_in": "2027-04-11",
+    "check_out": "2027-04-15",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "barak",
+       "hila"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-04-11",
+    "items": [
+     {
+      "activity_id": "A-LON-05",
+      "start": "12:00",
+      "end": "13:30",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila"
+      ]
+     },
+     {
+      "activity_id": "A-LON-01",
+      "start": "14:00",
+      "end": "17:00",
+      "traveler_ids": [
+       "neta"
+      ]
+     },
+     {
+      "activity_id": "A-LON-04",
+      "start": "14:00",
+      "end": "17:00",
+      "traveler_ids": [
+       "hila",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-10",
+      "start": "14:00",
+      "end": "17:00",
+      "traveler_ids": [
+       "barak"
+      ]
+     },
+     {
+      "activity_id": "A-LON-08",
+      "start": "20:00",
+      "end": "22:30",
+      "traveler_ids": [
+       "barak"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-12",
+    "items": [
+     {
+      "activity_id": "A-LON-01",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-05",
+      "start": "12:00",
+      "end": "13:30",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila"
+      ]
+     },
+     {
+      "activity_id": "A-LON-10",
+      "start": "14:00",
+      "end": "17:00",
+      "traveler_ids": [
+       "neta"
+      ]
+     },
+     {
+      "activity_id": "A-LON-04",
+      "start": "14:00",
+      "end": "17:00",
+      "traveler_ids": [
+       "hila"
+      ]
+     },
+     {
+      "activity_id": "A-LON-01",
+      "start": "14:00",
+      "end": "17:00",
+      "traveler_ids": [
+       "barak"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-13",
+    "items": [
+     {
+      "activity_id": "A-LON-04",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-10",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "hila"
+      ]
+     },
+     {
+      "activity_id": "A-LON-05",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-14",
+    "items": [
+     {
+      "activity_id": "A-LON-01",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "neta",
+       "hila",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-04",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "barak"
+      ]
+     },
+     {
+      "activity_id": "A-LON-05",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-15",
+    "items": [
+     {
+      "activity_id": "A-LON-04",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "neta"
+      ]
+     },
+     {
+      "activity_id": "A-LON-10",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "hila",
+       "barak",
+       "ofer"
+      ]
+     }
+    ]
+   }
+  ],
+  "documents": [
+   {
+    "doc_id": "DOC-UK-ETA",
+    "traveler_ids": [
+     "neta",
+     "barak",
+     "hila",
+     "ofer"
+    ]
+   }
+  ],
+  "budget": {
+   "total": 19910,
+   "by_category": {
+    "transport": 11200,
+    "lodging": 5080,
+    "activities": 1930,
+    "documents": 300,
+    "local_transport": 1400
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "ofer",
+    "issue": "אין ארוחה מתוכננת לעופר באף יום (כולל ביום הראשון ובימים המלאים 2–4)",
+    "decision": "עופר מצטרף לפעילויות חינמיות בלבד: מוזיאון בריטי, הייד פארק ושוק קמדן",
+    "reason": "התקציב האישי שנותר לעופר הוא 175 ₪, וארוחה בסטייקהאוס (200 ₪) חורגת ממנו. ארוחה בהודית הצמחונית (150 ₪) הייתה נכנסת לתקציב האישי, אבל לתקציב הקבוצה נשארו רק 90 ₪ אחרי ארוחות כל החברים לארבעה ימים והקוקטייל של ברק, ולכן אי אפשר להוסיף עוד 150 ₪."
+   },
+   {
+    "traveler_id": "neta",
+    "issue": "אין ארוחה ביום החמישי, שהוא יום חלקי עד 13:15",
+    "decision": "נטע מבקרת בהייד פארק עד 13:00 ויוצאת לאחר מכן",
+    "reason": "המסעדות הזמינות נפתחות ב-12:00, וארוחה של 90 דקות נמשכת עד 13:30, אחרי שעת העזיבה 13:15."
+   },
+   {
+    "traveler_id": "barak",
+    "issue": "ערב חיי לילה נוסף לא התאפשר: לא הוזמן מופע בווסט אנד (420 ₪) ולא בר שני (130 ₪) בימים 2–4",
+    "decision": "ברק מקבל ערב אחד בלבד, בר קוקטיילים בסוהו ביום הראשון",
+    "reason": "לתקציב הקבוצה נשארו 90 ₪ בלבד אחרי ארוחות ימים 1–4 והקוקטייל הראשון, ולכן אי אפשר לממן מופע או בר נוסף."
+   },
+   {
+    "traveler_id": "barak",
+    "issue": "אין ארוחה ביום החמישי, שהוא יום חלקי עד 13:15",
+    "decision": "ברק מבקר בשוק קמדן עד 13:00 ויוצא לאחר מכן",
+    "reason": "המסעדות הזמינות נפתחות ב-12:00, וארוחה של 90 דקות נמשכת עד 13:30, אחרי שעת העזיבה 13:15."
+   },
+   {
+    "traveler_id": "hila",
+    "issue": "גני קיו (טבע, 95 ₪ לאדם) לא נכללו בתוכנית",
+    "decision": "הילה חוזרת להייד פארק פעמיים (המקסימום המותר) ומבקרת גם בשוק קמדן ובמוזיאון הבריטי",
+    "reason": "לתקציב הקבוצה נשארו 90 ₪ בלבד אחרי הארוחות והקוקטייל, ומחיר הכניסה לגני קיו (95 ₪) חורג מהיתרה."
+   },
+   {
+    "traveler_id": "hila",
+    "issue": "אין ארוחה ביום החמישי, שהוא יום חלקי עד 13:15",
+    "decision": "הילה מבקרת בשוק קמדן עד 13:00 ויוצאת לאחר מכן",
+    "reason": "המסעדות הזמינות נפתחות ב-12:00, וארוחה של 90 דקות נמשכת עד 13:30, אחרי שעת העזיבה 13:15."
+   }
+  ]
+ },
+ "trace": [
+  {
+   "step": 1,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "מתחילים: צריך יעד, נסיעות, מלונות וחדרים",
+   "round": 1,
+   "to": "logistics",
+   "time": "2026-12-29T12:58:15"
+  },
+  {
+   "step": 2,
+   "agent": "logistics",
+   "action": "propose",
+   "summary": "אילת (ETH) לא חוקית כי היא בארץ והטיול דורש יעד בחו\"ל, ואתונה (ATH) חסומה כי הדרכון של ברק בתוקף רק עד 2027-06-30 והיעד דורש עד 2027-07-15. לכן לונדון (LON) היא היעד היחיד החוקי. טיסת הבוקר T-LON-F1 עולה 1450 לאדם במקום 1350 בטיסת אחה\"צ, אבל מגיעה למלון ב-11:45 במקום ב-18:15, כך שיש יותר זמן ביעד, והתקציב מאפשר זאת. חזור בטיסה T-LON-R2 היא האפשרות היחידה לחזור. נטע ועופר נשארים ב-H-LON-2, השקט ביותר, ללא מגבלת מדרגות עבורם, והחדר המשותף עולה 3000 ללילות, כלומר 1500 לאדם. הילה וברק ב-H-LON-3, שיש בו 6 מדרגות שעומדות במגבלה של 8 של הילה, והחדר המשותף עולה 2080. סך הכל: טיסות 11200 ומלונות 5080, סה\"כ 16280, נשארים כ-3720 לפעילויות וארוחות. עופר: 2800 לטיסה ו-1500 למלון, סה\"כ 4300 מתוך 4900, נשארים 600.",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T12:58:44",
+   "seconds": 29.2,
+   "input_tokens": 4503,
+   "output_tokens": 6096
+  },
+  {
+   "step": 3,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "ההזמנות נבחרו. צריך פעילויות וארוחות",
+   "round": 1,
+   "to": "itinerary",
+   "time": "2026-12-29T12:58:44"
+  },
+  {
+   "step": 4,
+   "agent": "itinerary",
+   "action": "propose",
+   "summary": "18 פעילויות וארוחות, 6 פשרות. עלות מלאה: 19910",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T13:00:44",
+   "seconds": 120.5,
+   "input_tokens": 5770,
+   "output_tokens": 28075
+  },
+  {
+   "step": 5,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "תוכנית מלאה. האם היא מותרת?",
+   "round": 1,
+   "to": "rules_checker",
+   "time": "2026-12-29T13:00:44"
+  },
+  {
+   "step": 6,
+   "agent": "rules_checker",
+   "action": "approve",
+   "summary": "ארבע הבדיקות עברו",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T13:00:50",
+   "seconds": 5.7,
+   "input_tokens": 14124,
+   "output_tokens": 483,
+   "tool_calls": [
+    {
+     "tool": "check_budget",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_documents",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_schedule",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_access",
+     "passed": true,
+     "violations": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "התוכנית מותרת. האם היא הוגנת וההסברים נכונים?",
+   "round": 1,
+   "to": "travelers_rep",
+   "time": "2026-12-29T13:00:50"
+  },
+  {
+   "step": 8,
+   "agent": "travelers_rep",
+   "action": "veto",
+   "summary": "neta: ההסבר הכללי כותב שלעופר נשארים 600 ₪ אחרי טיסה ומלון, אבל הנתונים מראים 175 ₪ שנותרו לו. ההסבר השמיט את חלקו של 425 ₪ במסמכים ובתחבורה המקומית. תיקון: לעדכן את ההסבר: לעופר נשארו 175 ₪ אחרי טיסה, מלון וחלקו של 425 ₪ במסמכים ובתחבורה המקומית.; ofer: אין ארוחה לעופר בימים 2–4 (meal_possible הוא false), וגם ביום הראשון אין ארוחה. ההסבר על התקציב נכון.",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T13:01:55",
+   "seconds": 65.3,
+   "input_tokens": 12223,
+   "output_tokens": 15529
+  },
+  {
+   "step": 9,
+   "agent": "travel_agent",
+   "action": "revise",
+   "summary": "אל logistics: תקן את ההסבר הכללי על התקציב: הוא כותב שלעופר נשארו 600 ₪ אחרי טיסה ומלון, אבל הנתונים מראים 175 ₪. עדכן: לעופר נשארו 175 ₪ אחרי טיסה, מלון וחלקו של 425 ₪ במסמכים ובתחבורה המקומית. אל תשנה דבר אחר.",
+   "round": 2,
+   "to": "team",
+   "time": "2026-12-29T13:01:59",
+   "seconds": 3.6,
+   "input_tokens": 2441,
+   "output_tokens": 409
+  },
+  {
+   "step": 10,
+   "agent": "logistics",
+   "action": "revise",
+   "summary": "אילת (ETH) לא חוקית כי היא בארץ והטיול דורש יעד בחו\"ל, ואתונה (ATH) חסומה כי הדרכון של ברק בתוקף רק עד 2027-06-30 והיעד דורש עד 2027-07-15. לכן לונדון (LON) היא היעד היחיד החוקי. טיסת הבוקר T-LON-F1 עולה 1450 לאדם במקום 1350 בטיסת אחה\"צ, אבל מגיעה למלון ב-11:45 במקום ב-18:15, כך שיש יותר זמן ביעד, והתקציב מאפשר זאת. חזור בטיסה T-LON-R2 היא האפשרות היחידה לחזור. נטע ועופר נשארים ב-H-LON-2, השקט ביותר, ללא מגבלת מדרגות עבורם, והחדר המשותף עולה 3000 ללילות, כלומר 1500 לאדם. הילה וברק ב-H-LON-3, שיש בו 6 מדרגות שעומדות במגבלה של 8 של הילה, והחדר המשותף עולה 2080. סך הכל: טיסות 11200 ומלונות 5080, סה\"כ 16280, נשארים כ-3720 לפעילויות וארוחות. עופר: 2800 לטיסה ו-1500 למלון, סה\"כ 4300 מתוך 4900, נשארו 600 לפני מסמכים ותחבורה מקומית. לאחר חלקו של 425 ₪ במסמכים ובתחבורה המקומית, נשארו לעופר 175 ₪.\"",
+   "round": 2,
+   "to": "travel_agent",
+   "time": "2026-12-29T13:02:06",
+   "seconds": 6.5,
+   "input_tokens": 5315,
+   "output_tokens": 1414
+  },
+  {
+   "step": 11,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "תוכנית מלאה. האם היא מותרת?",
+   "round": 2,
+   "to": "rules_checker",
+   "time": "2026-12-29T13:02:06"
+  },
+  {
+   "step": 12,
+   "agent": "rules_checker",
+   "action": "approve",
+   "summary": "ארבע הבדיקות עברו",
+   "round": 2,
+   "to": "travel_agent",
+   "time": "2026-12-29T13:02:20",
+   "seconds": 14.1,
+   "input_tokens": 36608,
+   "output_tokens": 1591,
+   "tool_calls": [
+    {
+     "tool": "check_budget",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_documents",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_schedule",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_access",
+     "passed": true,
+     "violations": []
+    }
+   ],
+   "corrections": [
+    "אי אפשר להחליט לפני שכל הבדיקות רצו. חסרות: check_budget, check_documents, check_schedule, check_access"
+   ]
+  },
+  {
+   "step": 13,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "התוכנית מותרת. האם היא הוגנת וההסברים נכונים?",
+   "round": 2,
+   "to": "travelers_rep",
+   "time": "2026-12-29T13:02:20"
+  },
+  {
+   "step": 14,
+   "agent": "travelers_rep",
+   "action": "veto",
+   "summary": "neta: בהסבר הכללי כתוב שנשארו כ-3720 ₪ לפעילויות וארוחות, אבל אחרי מסמכים (300 ₪) ותחבורה מקומית (1400 ₪) נשארו 2020 ₪, כפי שמופיע בנתוני התקציב לפני הפעילויות. תיקון: לתקן את המשפט ל'נשארו כ-2020 ₪ לפעילויות וארוחות, אחרי מסמכים ותחבורה מקומית'.; ofer: אין ארוחה בימים המלאים 12, 13 ו-14 באפריל, וה-meal_possible בכל אחד מהם הוא false.",
+   "round": 2,
+   "to": "travel_agent",
+   "time": "2026-12-29T13:03:18",
+   "seconds": 57.9,
+   "input_tokens": 12292,
+   "output_tokens": 14499
+  },
+  {
+   "step": 15,
+   "agent": "travel_agent",
+   "action": "revise",
+   "summary": "אל logistics: בהסבר הכללי תקן את המספר: במקום 'נשארו כ-3720 ₪ לפעילויות וארוחות' כתוב 'נשארו כ-2020 ₪ לפעילויות וארוחות, אחרי מסמכים ותחבורה מקומית'. זה המספר שמופיע בנתוני התקציב. אל תשנה דבר אחר.",
+   "round": 3,
+   "to": "team",
+   "time": "2026-12-29T13:03:23",
+   "seconds": 4.8,
+   "input_tokens": 2441,
+   "output_tokens": 628
+  },
+  {
+   "step": 16,
+   "agent": "logistics",
+   "action": "revise",
+   "summary": "אילת (ETH) לא חוקית כי היא בארץ והטיול דורש יעד בחו\\\"ל, ואתונה (ATH) חסומה כי הדרכון של ברק בתוקף רק עד 2027-06-30 והיעד דורש עד 2027-07-15. לכן לונדון (LON) היא היעד היחיד החוקי. טיסת הבוקר T-LON-F1 עולה 1450 לאדם במקום 1350 בטיסת אחה\\\"צ, אבל מגיעה למלון ב-11:45 במקום ב-18:15, כך שיש יותר זמן ביעד, והתקציב מאפשר זאת. חזור בטיסה T-LON-R2 היא האפשרות היחידה לחזור. נטע ועופר נשארים ב-H-LON-2, השקט ביותר, ללא מגבלת מדרגות עבורם, והחדר המשותף עולה 3000 ללילות, כלומר 1500 לאדם. הילה וברק ב-H-LON-3, שיש בו 6 מדרגות שעומדות במגבלה של 8 של הילה, והחדר המשותף עולה 2080. סך הכל: טיסות 11200 ומלונות 5080, סה\\\"כ 16280, נשארו כ-2020 ₪ לפעילויות וארוחות, אחרי מסמכים ותחבורה מקומית. עופר: 2800 לטיסה ו-1500 למלון, סה\\\"כ 4300 מתוך 4900, נשארו 600 לפני מסמכים ותחבורה מקומית. לאחר חלקו של 425 ₪ במסמכים ובתחבורה המקומית, נשארו לעופר 175 ₪.\\\"",
+   "round": 3,
+   "to": "travel_agent",
+   "time": "2026-12-29T13:03:32",
+   "seconds": 9.1,
+   "input_tokens": 5371,
+   "output_tokens": 2032
+  },
+  {
+   "step": 17,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "תוכנית מלאה. האם היא מותרת?",
+   "round": 3,
+   "to": "rules_checker",
+   "time": "2026-12-29T13:03:32"
+  },
+  {
+   "step": 18,
+   "agent": "rules_checker",
+   "action": "approve",
+   "summary": "ארבע הבדיקות עברו",
+   "round": 3,
+   "to": "travel_agent",
+   "time": "2026-12-29T13:03:37",
+   "seconds": 5.0,
+   "input_tokens": 14124,
+   "output_tokens": 415,
+   "tool_calls": [
+    {
+     "tool": "check_budget",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_documents",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_schedule",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_access",
+     "passed": true,
+     "violations": []
+    }
+   ]
+  },
+  {
+   "step": 19,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "התוכנית מותרת. האם היא הוגנת וההסברים נכונים?",
+   "round": 3,
+   "to": "travelers_rep",
+   "time": "2026-12-29T13:03:37"
+  },
+  {
+   "step": 20,
+   "agent": "travelers_rep",
+   "action": "approve",
+   "summary": "ofer: אין לעופר ארוחה בימים 12, 13 ו-14, שהם ימים מלאים, ו-meal_possible הוא false בכולם.",
+   "round": 3,
+   "to": "travel_agent",
+   "time": "2026-12-29T13:04:29",
+   "seconds": 52.6,
+   "input_tokens": 12326,
+   "output_tokens": 12578
+  },
+  {
+   "step": 21,
+   "agent": "travel_agent",
+   "action": "approve",
+   "summary": "התוכנית מוכנה, מסבב 3. עלות: 19910",
+   "round": 3,
+   "to": "human",
+   "time": "2026-12-29T13:04:29"
+  }
+ ]
+}

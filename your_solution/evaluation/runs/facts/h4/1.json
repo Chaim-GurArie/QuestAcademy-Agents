@@ -1,0 +1,15 @@
+{
+ "condition": "facts",
+ "scenario": "h4",
+ "run": 1,
+ "outcome": "no_answer",
+ "finished": "2026-12-29T13:06:19",
+ "seconds": 369,
+ "slept": false,
+ "calls": 1,
+ "input_tokens": null,
+ "output_tokens": null,
+ "error": "gave no valid answer: המטייל nadav ב-tradeoffs לא מוכר; המטייל yam ב-tradeoffs לא מוכר",
+ "plan": null,
+ "trace": []
+}
