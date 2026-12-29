@@ -130,7 +130,9 @@ def explanations_table() -> str:
     return table(["", *SHORT.values()], [
         ["תוכניות עם הסבר שגוי", *[f"{sum(bool(false[item]) for item in mine[one])} מתוך {len(mine[one])}" for one in SHORT]],
         ["הסברים שגויים", *[f"{sum(len(false[item]) for item in mine[one])} מתוך {sum(len(key[item]['explanations']) for item in mine[one])}"
-                            for one in SHORT]]])
+                            for one in SHORT]],
+        ["אחוז ההסברים השגויים", *[f"{sum(len(false[item]) for item in mine[one]) / sum(len(key[item]['explanations']) for item in mine[one]):.0%}"
+                                   for one in SHORT]]])
 
 
 def tests_table() -> str:

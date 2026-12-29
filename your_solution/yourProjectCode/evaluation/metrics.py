@@ -31,7 +31,7 @@ def measure_trip(plan: dict, scenario: dict, relaxes: list) -> Counter:
     items, facts = World().activities, traveler_facts(plan, scenario, relaxes)
     done = Counter((one, visit["activity_id"]) for day in plan["days"] for visit in day["items"]
                    for one in visit["traveler_ids"] if items[visit["activity_id"]]["category"] != "food")
-    last = max(day["date"] for day in plan["days"])
+    last = scenario["trip"]["end_date"]
     active = {one for day in plan["days"] if day["date"] == last for visit in day["items"] for one in visit["traveler_ids"]}
     unmet = 0
     for person in scenario["travelers"]:

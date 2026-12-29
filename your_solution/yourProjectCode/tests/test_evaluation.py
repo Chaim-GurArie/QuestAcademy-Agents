@@ -5,7 +5,7 @@ import pytest
 
 from conftest import ALL
 from evaluation import baselines, blind, checkers, run, tables
-from evaluation.metrics import measure
+from evaluation.metrics import measure, measure_trip
 from trip_team.flow import broken_rules
 from trip_team.llm import LLMError, Usage
 from trip_team.world import load_scenario, read_json
@@ -87,6 +87,12 @@ def test_a_finished_run_is_saved_and_a_technical_failure_stays_open(tmp_path, mo
 def test_the_tables_in_the_documents_match_the_saved_runs(monkeypatch):
     monkeypatch.setattr(sys, "argv", ["tables", "--check"])
     tables.main()
+
+
+def test_a_plan_without_the_last_day_leaves_everyone_without_a_plan_on_it():
+    plan = baselines.assemble(*baselines.trips_to_plan(S3), S3, baselines.Answer(**answer(("2027-03-22", "A-ETH-06", "13:00"))))
+    plan["days"] = [day for day in plan["days"] if day["date"] != S3["trip"]["end_date"]]
+    assert measure_trip(plan, S3, [])["last_day_unused"] == 5
 
 
 def test_labels_are_shuffled_only_inside_a_scenario():
