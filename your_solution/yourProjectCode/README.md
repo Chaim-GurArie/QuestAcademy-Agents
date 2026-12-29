@@ -32,6 +32,12 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
+## מה יש בתיקייה
+- `trip_team/`: הצוות. `flow.py` מנהל את הסבבים, `agents/` הסוכנים, `checks/` הכללים בקוד, `facts.py` דף העובדות, `relaxations.py` חיפוש החלופות, `llm.py` הקריאה למודל.
+- `run_single.py`, `run_team.py`: הפקודות. `runs/`: יומן הריצות.
+- `evaluation/`: הניסוי שמשווה בין הצוות לסוכן יחיד. [התכנון](../evaluation/README.md) ו[התוצאות](../comparison.md).
+- `tests/`: הבדיקות. הן רצות ב-GitHub בכל push, יחד עם `validate.py`.
+
 ## טוקנים ועלות בלוג
 בכל שורה ב-`runs.jsonl` יש שלושה שדות, כפי שהספק דיווח. הם מסכמים את כל הניסיונות של הריצה, ו-`null` אומר שהספק לא דיווח.
 - `input_tokens`: הטוקנים שנשלחו למודל, כולל קלט מהמטמון.

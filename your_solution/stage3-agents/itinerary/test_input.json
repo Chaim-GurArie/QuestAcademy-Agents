@@ -90,7 +90,7 @@
       }
     }
   ],
-  "group_budget_left": 6700,
+  "group_budget_left": 5100,
   "travelers": [
     {
       "id": "noa",
@@ -101,7 +101,13 @@
         "שקט",
         "טבע"
       ],
-      "personal_budget_left": null
+      "personal_budget_ils": null,
+      "personal_money_left_after_bookings": null,
+      "hotel": {
+        "name": "מלון \"ים סוף\" - ריזורט שקט על החוף",
+        "quiet": true,
+        "notes": "חדרי קומת קרקע, רחוק מהטיילת"
+      }
     },
     {
       "id": "dana",
@@ -109,7 +115,13 @@
       "max_steps_per_place": 10,
       "dietary": null,
       "wishes": [],
-      "personal_budget_left": null
+      "personal_budget_ils": null,
+      "personal_money_left_after_bookings": null,
+      "hotel": {
+        "name": "מלון \"ים סוף\" - ריזורט שקט על החוף",
+        "quiet": true,
+        "notes": "חדרי קומת קרקע, רחוק מהטיילת"
+      }
     },
     {
       "id": "itai",
@@ -119,7 +131,13 @@
       "wishes": [
         "חיי לילה"
       ],
-      "personal_budget_left": null
+      "personal_budget_ils": null,
+      "personal_money_left_after_bookings": null,
+      "hotel": {
+        "name": "מלון \"ים סוף\" - ריזורט שקט על החוף",
+        "quiet": true,
+        "notes": "חדרי קומת קרקע, רחוק מהטיילת"
+      }
     },
     {
       "id": "ran",
@@ -127,7 +145,13 @@
       "max_steps_per_place": null,
       "dietary": null,
       "wishes": [],
-      "personal_budget_left": 1240
+      "personal_budget_ils": 3200,
+      "personal_money_left_after_bookings": 840,
+      "hotel": {
+        "name": "מלון \"ים סוף\" - ריזורט שקט על החוף",
+        "quiet": true,
+        "notes": "חדרי קומת קרקע, רחוק מהטיילת"
+      }
     },
     {
       "id": "yael",
@@ -135,7 +159,13 @@
       "max_steps_per_place": null,
       "dietary": null,
       "wishes": [],
-      "personal_budget_left": null
+      "personal_budget_ils": null,
+      "personal_money_left_after_bookings": null,
+      "hotel": {
+        "name": "מלון \"ים סוף\" - ריזורט שקט על החוף",
+        "quiet": true,
+        "notes": "חדרי קומת קרקע, רחוק מהטיילת"
+      }
     }
   ],
   "activities": [

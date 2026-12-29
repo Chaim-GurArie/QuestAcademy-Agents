@@ -1,0 +1,239 @@
+{
+ "condition": "facts",
+ "scenario": "h1",
+ "run": 3,
+ "outcome": "plan",
+ "finished": "2026-12-29T12:45:49",
+ "seconds": 134,
+ "slept": false,
+ "calls": 1,
+ "input_tokens": 7493,
+ "output_tokens": 30459,
+ "error": null,
+ "plan": {
+  "scenario_id": "h1",
+  "status": "feasible",
+  "destination": "ATH",
+  "traveler_ids": [
+   "maya",
+   "omer",
+   "lior"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-ATH-F1",
+    "date": "2027-05-10",
+    "traveler_ids": [
+     "maya",
+     "omer",
+     "lior"
+    ]
+   },
+   {
+    "transport_id": "T-ATH-R2",
+    "date": "2027-05-14",
+    "traveler_ids": [
+     "maya",
+     "omer",
+     "lior"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-ATH-2",
+    "check_in": "2027-05-10",
+    "check_out": "2027-05-14",
+    "rooms": [
+     {
+      "room_type": "single",
+      "traveler_ids": [
+       "lior"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ATH-3",
+    "check_in": "2027-05-10",
+    "check_out": "2027-05-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "maya",
+       "omer"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-05-10",
+    "items": [
+     {
+      "activity_id": "A-ATH-03",
+      "start": "10:30",
+      "end": "13:00",
+      "traveler_ids": [
+       "maya",
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-10",
+      "start": "18:00",
+      "end": "19:30",
+      "traveler_ids": [
+       "maya",
+       "omer"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-11",
+    "items": [
+     {
+      "activity_id": "A-ATH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "maya"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-04",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-06",
+      "start": "12:30",
+      "end": "14:00",
+      "traveler_ids": [
+       "maya",
+       "omer",
+       "lior"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-02",
+      "start": "14:30",
+      "end": "16:30",
+      "traveler_ids": [
+       "maya",
+       "lior"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-12",
+    "items": [
+     {
+      "activity_id": "A-ATH-05",
+      "start": "09:00",
+      "end": "14:00",
+      "traveler_ids": [
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-03",
+      "start": "10:00",
+      "end": "12:30",
+      "traveler_ids": [
+       "maya"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-10",
+      "start": "18:00",
+      "end": "19:30",
+      "traveler_ids": [
+       "maya",
+       "omer"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-13",
+    "items": [
+     {
+      "activity_id": "A-ATH-02",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "maya"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-04",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-06",
+      "start": "12:30",
+      "end": "14:00",
+      "traveler_ids": [
+       "maya",
+       "omer"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-14",
+    "items": [
+     {
+      "activity_id": "A-ATH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "maya"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-06",
+      "start": "12:00",
+      "end": "13:30",
+      "traveler_ids": [
+       "maya",
+       "omer"
+      ]
+     }
+    ]
+   }
+  ],
+  "documents": [],
+  "budget": {
+   "total": 10070,
+   "by_category": {
+    "transport": 4050,
+    "lodging": 2880,
+    "activities": 2765,
+    "documents": 0,
+    "local_transport": 375
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "lior",
+    "issue": "ליאור לא יקבל פעילות בתשלום בימים רביעי ושישי ולא ארוחה בימים רביעי וחמישי",
+    "decision": "ליאור נשאר במלון במנוחה בימים אלה, ובתשלום יש לו רק מוזיאון ארכיאולוגי אחד ביום שלישי וארוחה אחת בטברנה עם הקבוצה",
+    "reason": "התקרה האישית של ליאור 3300. טיסה חזור 700 ומלון יחיד במלון H-ATH-2 ב-420 ללילה (4 לילות) עולים יחד 3030, ונשארים 270. המוזיאון 85 והטברנה 160 עולים 245, ואין עוד פעילות או ארוחה בתקרה. המוזיאון הוא הפעילות היחידה ללא מדרגות ושקטה, שמתאימה למנוחה ולמגבלת 5 מדרגות."
+   }
+  ]
+ },
+ "trace": []
+}

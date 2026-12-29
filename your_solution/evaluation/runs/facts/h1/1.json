@@ -1,0 +1,235 @@
+{
+ "condition": "facts",
+ "scenario": "h1",
+ "run": 1,
+ "outcome": "plan",
+ "finished": "2026-12-29T12:41:52",
+ "seconds": 141,
+ "slept": false,
+ "calls": 1,
+ "input_tokens": 7493,
+ "output_tokens": 32550,
+ "error": null,
+ "plan": {
+  "scenario_id": "h1",
+  "status": "feasible",
+  "destination": "ATH",
+  "traveler_ids": [
+   "maya",
+   "omer",
+   "lior"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-ATH-F1",
+    "date": "2027-05-10",
+    "traveler_ids": [
+     "maya",
+     "omer",
+     "lior"
+    ]
+   },
+   {
+    "transport_id": "T-ATH-R2",
+    "date": "2027-05-14",
+    "traveler_ids": [
+     "maya",
+     "omer",
+     "lior"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-ATH-2",
+    "check_in": "2027-05-10",
+    "check_out": "2027-05-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "omer",
+       "lior"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ATH-1",
+    "check_in": "2027-05-10",
+    "check_out": "2027-05-14",
+    "rooms": [
+     {
+      "room_type": "single",
+      "traveler_ids": [
+       "maya"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-05-10",
+    "items": [
+     {
+      "activity_id": "A-ATH-03",
+      "start": "14:00",
+      "end": "16:30",
+      "traveler_ids": [
+       "maya"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-04",
+      "start": "15:00",
+      "end": "17:00",
+      "traveler_ids": [
+       "omer"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-11",
+    "items": [
+     {
+      "activity_id": "A-ATH-02",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "lior"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-05",
+      "start": "09:00",
+      "end": "14:00",
+      "traveler_ids": [
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-03",
+      "start": "10:00",
+      "end": "12:30",
+      "traveler_ids": [
+       "maya"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-06",
+      "start": "19:00",
+      "end": "20:30",
+      "traveler_ids": [
+       "maya",
+       "omer",
+       "lior"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-12",
+    "items": [
+     {
+      "activity_id": "A-ATH-02",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "maya"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-04",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-10",
+      "start": "18:00",
+      "end": "19:30",
+      "traveler_ids": [
+       "maya",
+       "omer",
+       "lior"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-13",
+    "items": [
+     {
+      "activity_id": "A-ATH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "maya"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-03",
+      "start": "10:00",
+      "end": "12:30",
+      "traveler_ids": [
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-06",
+      "start": "13:00",
+      "end": "14:30",
+      "traveler_ids": [
+       "maya",
+       "omer",
+       "lior"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-14",
+    "items": [
+     {
+      "activity_id": "A-ATH-02",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "maya"
+      ]
+     }
+    ]
+   }
+  ],
+  "documents": [],
+  "budget": {
+   "total": 10320,
+   "by_category": {
+    "transport": 4050,
+    "lodging": 3640,
+    "activities": 2255,
+    "documents": 0,
+    "local_transport": 375
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "lior",
+    "issue": "הרצון במנוחה: חמאם היסטורי וספא (הפעילות היחידה עם ערך מנוחה בקטגוריית relax) לא התאפשר",
+    "decision": "ליאור מקבל את מוזיאון האקרופוליס השקט (0 מדרגות) ביום שלישי, ושאר הימים הוא נח במלון",
+    "reason": "לחמאם יש 9 מדרגות, והמגבלה של ליאור היא 5 מדרגות למקום"
+   },
+   {
+    "traveler_id": "omer",
+    "issue": "ארוחות ביום הראשון (שני) וביום האחרון (שישי) לא תוכננו",
+    "decision": "הארוחות תוכננו רק בימים המלאים (שלישי, רביעי, חמישי), והקבוצה אוכלת יחד בכל אחד מהם",
+    "reason": "ארוחת צהריים לשלושה בטברנה פלאקה עולה 480 ולשניים בשישי 320, ושניהם חורגים מהתקציב הקבוצתי שנשאר (2310 לפעילויות ולארוחות)"
+   }
+  ]
+ },
+ "trace": []
+}

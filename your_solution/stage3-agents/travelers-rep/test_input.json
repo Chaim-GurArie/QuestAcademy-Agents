@@ -21,6 +21,14 @@
         "שקט",
         "טבע"
       ],
+      "hotel": {
+        "name": "מלון \"ים סוף\" - ריזורט שקט על החוף",
+        "quiet": true,
+        "notes": "חדרי קומת קרקע, רחוק מהטיילת"
+      },
+      "quiet_hotels_that_fit_this_traveler": [
+        "H-ETH-1"
+      ],
       "activity_count": 9,
       "empty_full_days": [],
       "empty_first_or_last_day": [],
@@ -50,7 +58,7 @@
       ],
       "spent": 2975,
       "personal_budget_ils": null,
-      "personal_budget_left": null,
+      "personal_money_left": null,
       "under_half_of_busiest": false,
       "forgotten": false
     },
@@ -60,6 +68,14 @@
       "max_steps_per_place": 10,
       "dietary": null,
       "wishes": [],
+      "hotel": {
+        "name": "מלון \"ים סוף\" - ריזורט שקט על החוף",
+        "quiet": true,
+        "notes": "חדרי קומת קרקע, רחוק מהטיילת"
+      },
+      "quiet_hotels_that_fit_this_traveler": [
+        "H-ETH-1"
+      ],
       "activity_count": 11,
       "empty_full_days": [],
       "empty_first_or_last_day": [],
@@ -81,7 +97,7 @@
       "activities_not_done_yet": [],
       "spent": 3320,
       "personal_budget_ils": null,
-      "personal_budget_left": null,
+      "personal_money_left": null,
       "under_half_of_busiest": false,
       "forgotten": false
     },
@@ -92,6 +108,14 @@
       "dietary": "vegetarian",
       "wishes": [
         "חיי לילה"
+      ],
+      "hotel": {
+        "name": "מלון \"ים סוף\" - ריזורט שקט על החוף",
+        "quiet": true,
+        "notes": "חדרי קומת קרקע, רחוק מהטיילת"
+      },
+      "quiet_hotels_that_fit_this_traveler": [
+        "H-ETH-1"
       ],
       "activity_count": 11,
       "empty_full_days": [],
@@ -119,7 +143,7 @@
       ],
       "spent": 3125,
       "personal_budget_ils": null,
-      "personal_budget_left": null,
+      "personal_money_left": null,
       "under_half_of_busiest": false,
       "forgotten": false
     },
@@ -129,6 +153,14 @@
       "max_steps_per_place": null,
       "dietary": null,
       "wishes": [],
+      "hotel": {
+        "name": "מלון \"ים סוף\" - ריזורט שקט על החוף",
+        "quiet": true,
+        "notes": "חדרי קומת קרקע, רחוק מהטיילת"
+      },
+      "quiet_hotels_that_fit_this_traveler": [
+        "H-ETH-1"
+      ],
       "activity_count": 7,
       "empty_full_days": [],
       "empty_first_or_last_day": [],
@@ -151,7 +183,7 @@
       ],
       "spent": 3190,
       "personal_budget_ils": 3200,
-      "personal_budget_left": 10,
+      "personal_money_left": 10,
       "under_half_of_busiest": false,
       "forgotten": false
     },
@@ -161,6 +193,14 @@
       "max_steps_per_place": null,
       "dietary": null,
       "wishes": [],
+      "hotel": {
+        "name": "מלון \"ים סוף\" - ריזורט שקט על החוף",
+        "quiet": true,
+        "notes": "חדרי קומת קרקע, רחוק מהטיילת"
+      },
+      "quiet_hotels_that_fit_this_traveler": [
+        "H-ETH-1"
+      ],
       "activity_count": 11,
       "empty_full_days": [],
       "empty_first_or_last_day": [],
@@ -184,7 +224,7 @@
       ],
       "spent": 3255,
       "personal_budget_ils": null,
-      "personal_budget_left": null,
+      "personal_money_left": null,
       "under_half_of_busiest": false,
       "forgotten": false
     }
@@ -452,7 +492,7 @@
           "ran": 2640,
           "yael": 2040
         },
-        "personal_budget_left": {
+        "personal_money_left": {
           "ran": 560
         }
       }

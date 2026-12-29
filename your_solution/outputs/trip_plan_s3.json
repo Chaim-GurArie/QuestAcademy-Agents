@@ -49,14 +49,21 @@
         {
           "room_type": "double",
           "traveler_ids": [
-            "itai",
-            "ran"
+            "ran",
+            "yael"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "hotel_id": "H-ETH-2",
+      "check_in": "2027-03-21",
+      "check_out": "2027-03-25",
+      "rooms": [
         {
           "room_type": "single",
           "traveler_ids": [
-            "yael"
+            "itai"
           ]
         }
       ]
@@ -95,7 +102,11 @@
           "start": "17:00",
           "end": "19:00",
           "traveler_ids": [
-            "noa"
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
           ]
         },
         {
@@ -104,16 +115,6 @@
           "end": "23:30",
           "traveler_ids": [
             "itai"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-10",
-          "start": "21:00",
-          "end": "23:30",
-          "traveler_ids": [
-            "dana",
-            "ran",
-            "yael"
           ]
         }
       ]
@@ -133,23 +134,30 @@
           ]
         },
         {
+          "activity_id": "A-ETH-08",
+          "start": "10:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "itai"
+          ]
+        },
+        {
           "activity_id": "A-ETH-06",
+          "start": "12:30",
+          "end": "14:00",
+          "traveler_ids": [
+            "itai"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-05",
           "start": "13:30",
           "end": "15:00",
           "traveler_ids": [
             "noa",
             "dana",
-            "itai",
             "ran",
             "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-08",
-          "start": "15:30",
-          "end": "17:30",
-          "traveler_ids": [
-            "itai"
           ]
         },
         {
@@ -170,9 +178,10 @@
           "start": "09:00",
           "end": "11:00",
           "traveler_ids": [
-            "itai",
+            "noa",
             "ran",
-            "yael"
+            "yael",
+            "itai"
           ]
         },
         {
@@ -180,30 +189,26 @@
           "start": "10:00",
           "end": "12:00",
           "traveler_ids": [
-            "noa",
             "dana"
           ]
         },
         {
-          "activity_id": "A-ETH-06",
-          "start": "13:30",
-          "end": "15:00",
+          "activity_id": "A-ETH-09",
+          "start": "12:30",
+          "end": "14:00",
           "traveler_ids": [
             "noa",
             "dana",
-            "itai",
             "ran",
             "yael"
           ]
         },
         {
-          "activity_id": "A-ETH-04",
-          "start": "17:00",
-          "end": "19:00",
+          "activity_id": "A-ETH-06",
+          "start": "12:30",
+          "end": "14:00",
           "traveler_ids": [
-            "dana",
-            "ran",
-            "yael"
+            "itai"
           ]
         },
         {
@@ -224,15 +229,8 @@
           "start": "08:00",
           "end": "13:00",
           "traveler_ids": [
+            "noa",
             "itai"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-01",
-          "start": "09:00",
-          "end": "12:00",
-          "traveler_ids": [
-            "noa"
           ]
         },
         {
@@ -257,19 +255,12 @@
           ]
         },
         {
-          "activity_id": "A-ETH-07",
-          "start": "20:30",
-          "end": "23:30",
-          "traveler_ids": [
-            "dana"
-          ]
-        },
-        {
           "activity_id": "A-ETH-10",
           "start": "21:00",
           "end": "23:30",
           "traveler_ids": [
-            "itai"
+            "itai",
+            "dana"
           ]
         }
       ]
@@ -278,27 +269,13 @@
       "date": "2027-03-25",
       "items": [
         {
-          "activity_id": "A-ETH-02",
-          "start": "08:00",
-          "end": "13:00",
-          "traveler_ids": [
-            "noa"
-          ]
-        },
-        {
           "activity_id": "A-ETH-01",
-          "start": "08:30",
-          "end": "11:30",
-          "traveler_ids": [
-            "itai",
-            "ran"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-03",
           "start": "09:00",
-          "end": "11:00",
+          "end": "12:00",
           "traveler_ids": [
+            "noa",
+            "dana",
+            "ran",
             "yael"
           ]
         },
@@ -307,19 +284,26 @@
           "start": "10:00",
           "end": "12:00",
           "traveler_ids": [
-            "dana"
+            "itai"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-05",
+          "start": "12:30",
+          "end": "14:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "ran",
+            "yael"
           ]
         },
         {
           "activity_id": "A-ETH-06",
-          "start": "13:30",
-          "end": "15:00",
+          "start": "12:30",
+          "end": "14:00",
           "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
+            "itai"
           ]
         }
       ]
@@ -327,27 +311,14 @@
   ],
   "documents": [],
   "budget": {
-    "total": 20220,
+    "total": 20155,
     "by_category": {
       "transport": 2800,
-      "lodging": 9600,
-      "activities": 7820,
+      "lodging": 9200,
+      "activities": 8155,
       "documents": 0,
       "local_transport": 0
     }
   },
-  "tradeoffs": [
-    {
-      "traveler_id": "itai",
-      "issue": "מסעדה צמחונית אחת בלבד, 'הפרדס', וחוזרת כל יום הטיול",
-      "decision": "כל הקבוצה אוכלת יחד ב'הפרדס' בכל יום מלא",
-      "reason": "שתי מסעדות המנות הבשריות ('הנמל' ו'האש') אינן צמחוניות, ו'הפרדס' היא היחידה שמסומנת כמתאימה לצמחונים"
-    },
-    {
-      "traveler_id": "itai",
-      "issue": "אין חיי לילה ביום חמישי",
-      "decision": "ביום חמישי אין פעילות ערב; חיי הלילה מתקיימים בלילות ראשון עד רביעי",
-      "reason": "יום חמישי מסתיים ב-16:00, וברי הלילה נפתחים רק מ-20:30 ומ-21:00"
-    }
-  ]
+  "tradeoffs": []
 }
