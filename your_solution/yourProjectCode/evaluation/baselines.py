@@ -38,8 +38,8 @@ class FullTrip(logistics.Choice, itinerary.Itinerary):
 
 class Answer(Form):
     """The answer of the single agent with facts."""
+    question_for_human: Optional[str] = Field(description="שאלה אחת לנועה על החלופות. null אם אין חלופות. שדה אחד לכל התשובה, לא בתוך טיול")
     trips: list[FullTrip] = Field(description="טיול אחד לכל פריט ב-trips_to_plan, באותו סדר")
-    question_for_human: Optional[str] = Field(description="שאלה אחת לנועה על החלופות. null אם אין חלופות")
 
 
 def run_plain(scenario: dict) -> tuple[Optional[dict], Usage]:
