@@ -1,0 +1,348 @@
+{
+ "condition": "facts_checks",
+ "scenario": "h2",
+ "run": 1,
+ "outcome": "plan",
+ "finished": "2026-12-29T12:51:42",
+ "seconds": 150,
+ "slept": false,
+ "calls": 1,
+ "input_tokens": 8118,
+ "output_tokens": 34975,
+ "error": null,
+ "plan": {
+  "scenario_id": "h2",
+  "status": "feasible",
+  "destination": "ETH",
+  "traveler_ids": [
+   "gil",
+   "tamar",
+   "amit",
+   "shira",
+   "yoni",
+   "roni",
+   "eden"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-ETH-B1",
+    "date": "2027-06-10",
+    "traveler_ids": [
+     "gil",
+     "tamar",
+     "amit",
+     "shira",
+     "yoni",
+     "roni",
+     "eden"
+    ]
+   },
+   {
+    "transport_id": "T-ETH-R2",
+    "date": "2027-06-14",
+    "traveler_ids": [
+     "gil",
+     "tamar",
+     "amit",
+     "shira",
+     "yoni",
+     "roni",
+     "eden"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-ETH-1",
+    "check_in": "2027-06-10",
+    "check_out": "2027-06-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "gil",
+       "shira"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ETH-3",
+    "check_in": "2027-06-10",
+    "check_out": "2027-06-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     },
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "tamar",
+       "yoni"
+      ]
+     },
+     {
+      "room_type": "single",
+      "traveler_ids": [
+       "eden"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-06-10",
+    "items": [
+     {
+      "activity_id": "A-ETH-06",
+      "start": "14:00",
+      "end": "15:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-04",
+      "start": "17:00",
+      "end": "19:00",
+      "traveler_ids": [
+       "gil"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-11",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "yoni"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-03",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-08",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "shira"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "12:30",
+      "end": "14:00",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-12",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "yoni"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni",
+       "shira",
+       "eden"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-13",
+    "items": [
+     {
+      "activity_id": "A-ETH-02",
+      "start": "08:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "tamar"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-03",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "eden",
+       "yoni"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-08",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "gil",
+       "shira"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-14",
+    "items": [
+     {
+      "activity_id": "A-ETH-06",
+      "start": "12:30",
+      "end": "14:00",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     }
+    ]
+   }
+  ],
+  "documents": [],
+  "budget": {
+   "total": 16495,
+   "by_category": {
+    "transport": 2800,
+    "lodging": 7640,
+    "activities": 6055,
+    "documents": 0,
+    "local_transport": 0
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "gil",
+    "issue": "ארוחה ביום שבת (12.6)",
+    "decision": "לא תוכננה ארוחה ביום שבת. ביום שבת מתוכננת שנורקלינג בבוקר.",
+    "reason": "שלוש המסעדות באילת (A-ETH-05, A-ETH-06, A-ETH-09) פתוחות רק ביום א'-ו', ואף אחת מהן לא פתוחה בשבת."
+   },
+   {
+    "traveler_id": "tamar",
+    "issue": "ארוחה צמחונית ביום שבת (12.6)",
+    "decision": "לא תוכננה ארוחה ביום שבת. ביום שבת מתוכננת שנורקלינג בבוקר.",
+    "reason": "המסעדה הצמחונית היחידה (A-ETH-06) סגורה בשבת, ושתי המסעדות האחרות לא פתוחות בשבת כלל."
+   },
+   {
+    "traveler_id": "amit",
+    "issue": "ארוחה ביום שבת (12.6)",
+    "decision": "לא תוכננה ארוחה ביום שבת. ביום שבת מתוכננים בר ומועדון בערב.",
+    "reason": "שלוש המסעדות באילת פתוחות רק ביום א'-ו', ואף אחת מהן לא פתוחה בשבת."
+   },
+   {
+    "traveler_id": "shira",
+    "issue": "ארוחה ביום שבת (12.6)",
+    "decision": "לא תוכננה ארוחה ביום שבת. ביום שבת מתוכנן בר ומועדון בערב (A-ETH-07, 0 מדרגות).",
+    "reason": "שלוש המסעדות באילת פתוחות רק ביום א'-ו', ואף אחת מהן לא פתוחה בשבת."
+   },
+   {
+    "traveler_id": "shira",
+    "issue": "מנוחה ביום שבת (12.6)",
+    "decision": "במקום מנוחה מתוכנן בר ומועדון בערב (A-ETH-07).",
+    "reason": "הספא סגור בשבת, ושנורקלינג (A-ETH-01) עם 8 מדרגות חורג ממגבלת 3 המדרגות של שירה."
+   },
+   {
+    "traveler_id": "yoni",
+    "issue": "ארוחה ביום שבת (12.6)",
+    "decision": "לא תוכננה ארוחה ביום שבת. ביום שבת מתוכננת שנורקלינג בבוקר.",
+    "reason": "שלוש המסעדות באילת פתוחות רק ביום א'-ו', ואף אחת מהן לא פתוחה בשבת."
+   },
+   {
+    "traveler_id": "roni",
+    "issue": "ארוחה צמחונית ביום שבת (12.6)",
+    "decision": "לא תוכננה ארוחה ביום שבת. ביום שבת מתוכנן בר ומועדון בערב.",
+    "reason": "המסעדה הצמחונית היחידה (A-ETH-06) סגורה בשבת, ושתי המסעדות האחרות לא פתוחות בשבת כלל."
+   },
+   {
+    "traveler_id": "eden",
+    "issue": "תרבות ביום שבת (12.6)",
+    "decision": "במקום תרבות מתוכנן בר ומועדון בערב (A-ETH-07).",
+    "reason": "המצפה התת-ימי (A-ETH-03) פתוח רק ביום א'-ו', ולכן אין פעילות תרבות בשבת. התרבות מתוכננת ביום שישי וביום ראשון."
+   },
+   {
+    "traveler_id": "eden",
+    "issue": "ארוחה ביום שבת (12.6)",
+    "decision": "לא תוכננה ארוחה ביום שבת.",
+    "reason": "שלוש המסעדות באילת פתוחות רק ביום א'-ו', ואף אחת מהן לא פתוחה בשבת."
+   }
+  ]
+ },
+ "trace": []
+}

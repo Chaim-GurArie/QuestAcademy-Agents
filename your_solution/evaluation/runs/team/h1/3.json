@@ -1,0 +1,456 @@
+{
+ "condition": "team",
+ "scenario": "h1",
+ "run": 3,
+ "outcome": "plan",
+ "finished": "2026-12-29T12:50:08",
+ "seconds": 328,
+ "slept": false,
+ "calls": 11,
+ "input_tokens": 88971,
+ "output_tokens": 73785,
+ "error": null,
+ "plan": {
+  "scenario_id": "h1",
+  "status": "feasible",
+  "destination": "ATH",
+  "traveler_ids": [
+   "maya",
+   "omer",
+   "lior"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-ATH-F1",
+    "date": "2027-05-10",
+    "traveler_ids": [
+     "maya",
+     "omer",
+     "lior"
+    ]
+   },
+   {
+    "transport_id": "T-ATH-R2",
+    "date": "2027-05-14",
+    "traveler_ids": [
+     "maya",
+     "omer",
+     "lior"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-ATH-2",
+    "check_in": "2027-05-10",
+    "check_out": "2027-05-14",
+    "rooms": [
+     {
+      "room_type": "single",
+      "traveler_ids": [
+       "lior"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ATH-3",
+    "check_in": "2027-05-10",
+    "check_out": "2027-05-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "maya",
+       "omer"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-05-10",
+    "items": [
+     {
+      "activity_id": "A-ATH-01",
+      "start": "10:15",
+      "end": "13:15",
+      "traveler_ids": [
+       "maya"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-05",
+      "start": "10:15",
+      "end": "15:15",
+      "traveler_ids": [
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-10",
+      "start": "18:00",
+      "end": "19:30",
+      "traveler_ids": [
+       "maya",
+       "omer"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-11",
+    "items": [
+     {
+      "activity_id": "A-ATH-02",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "maya",
+       "lior"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-04",
+      "start": "09:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-06",
+      "start": "12:00",
+      "end": "13:30",
+      "traveler_ids": [
+       "maya",
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-03",
+      "start": "14:30",
+      "end": "17:00",
+      "traveler_ids": [
+       "maya"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-12",
+    "items": [
+     {
+      "activity_id": "A-ATH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "maya"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-04",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-06",
+      "start": "12:00",
+      "end": "13:30",
+      "traveler_ids": [
+       "maya",
+       "omer"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-13",
+    "items": [
+     {
+      "activity_id": "A-ATH-05",
+      "start": "09:00",
+      "end": "14:00",
+      "traveler_ids": [
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-03",
+      "start": "10:00",
+      "end": "12:30",
+      "traveler_ids": [
+       "maya"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-06",
+      "start": "14:30",
+      "end": "16:00",
+      "traveler_ids": [
+       "maya",
+       "omer"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-14",
+    "items": [
+     {
+      "activity_id": "A-ATH-06",
+      "start": "12:00",
+      "end": "13:30",
+      "traveler_ids": [
+       "maya",
+       "omer"
+      ]
+     }
+    ]
+   }
+  ],
+  "documents": [],
+  "budget": {
+   "total": 9915,
+   "by_category": {
+    "transport": 4050,
+    "lodging": 2880,
+    "activities": 2610,
+    "documents": 0,
+    "local_transport": 375
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "lior",
+    "issue": "לא נמצאה פעילות מנוחה שמתאימה לכל המגבלות של ליאור",
+    "decision": "שובצה ביום שלישי ביקור שקט במוזיאון האקרופוליס, שאין בו מדרגות, כקרוב ביותר למנוחה",
+    "reason": "האמבט ההיסטורי (140 ש״ח, 9 מדרגות) ורכבל ליקבטוס (60 ש״ח, 8 מדרגות) שניהם שקטים, אבל חורגים ממגבלת 5 המדרגות לכל מקום. לכן נשארו רק מקומות עם עד 5 מדרגות"
+   },
+   {
+    "traveler_id": "lior",
+    "issue": "אין ארוחות לליאור ביום שלישי, רביעי, חמישי ושישי",
+    "decision": "לא שובצה ארוחה לליאור. הקבוצה אוכלת יחד בטברנה, בלי ליאור",
+    "reason": "התקרה האישית של ליאור היא 145 ש״ח בלבד. הטברנה (160) והגג (200) יקרות מהתקרה. הגריל (110) הוא היחיד שמתאים למגבלת המדרגות ולתקרה, אבל אחרי המוזיאון (85) נשארו 60 ש״ח בלבד, ולכן אי אפשר לשלם עליו"
+   },
+   {
+    "traveler_id": "lior",
+    "issue": "ביום רביעי וביום חמישי אין לליאור תוכנית ביום מלא",
+    "decision": "לא שובצה פעילות לליאור בימים רביעי וחמישי",
+    "reason": "כל הפעילויות והארוחות שמתאימות למגבלת המדרגות (עד 5 לכל מקום) ולתקרה האישית של 145 ש״ח נגמרו לאחר ביקור המוזיאון ביום שלישי, והתקרה לא מאפשרת פעילות נוספת"
+   }
+  ]
+ },
+ "trace": [
+  {
+   "step": 1,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "מתחילים: צריך יעד, נסיעות, מלונות וחדרים",
+   "round": 1,
+   "to": "logistics",
+   "time": "2026-12-29T12:44:40"
+  },
+  {
+   "step": 2,
+   "agent": "logistics",
+   "action": "propose",
+   "summary": "אילת (ETH) חסומה כי היא בארץ וצריך יעד בחו\"ל, ולונדון (LON) חורגת מהתקציב הקבוצתי (14255 מול 10000) ומהתקרה האישית של ליאור (5925 מול 3300), ולכן אתונה (ATH) היא היעד החוקי היחיד. ליאור מוגבל ל-5 מדרגות, ולכן הוא חייב לישון ב-H-ATH-2 (3 מדרגות, עם מעלית); מאיה ועומר אינם מוגבלים, ולכן הם נשארים בחדר זוגי זול יותר ב-H-ATH-3 (300 ללילה לחדר זוגי, 1200 ל-4 לילות). הטיסה חזור R2 (19:30) נבחרה כי היא נותנת יותר זמן ביעד מ-R1 (10:30), ועלותה 700 לאדם מול 650; סך הכול הנסיעות והמלונות עולים 6930 מתוך 10000, נשארים 3070 לפעילויות ולארוחות. עלותו האישית של ליאור היא 650+700 טיסות ו-1680 מלון (single), סך 3030, מתחת לתקרה 3300.",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T12:44:58",
+   "seconds": 17.8,
+   "input_tokens": 4486,
+   "output_tokens": 3589
+  },
+  {
+   "step": 3,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "ההזמנות נבחרו. צריך פעילויות וארוחות",
+   "round": 1,
+   "to": "itinerary",
+   "time": "2026-12-29T12:44:58"
+  },
+  {
+   "step": 4,
+   "agent": "itinerary",
+   "action": "propose",
+   "summary": "14 פעילויות וארוחות, 3 פשרות. עלות מלאה: 9915",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T12:46:46",
+   "seconds": 108.8,
+   "input_tokens": 5739,
+   "output_tokens": 25355
+  },
+  {
+   "step": 5,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "תוכנית מלאה. האם היא מותרת?",
+   "round": 1,
+   "to": "rules_checker",
+   "time": "2026-12-29T12:46:46"
+  },
+  {
+   "step": 6,
+   "agent": "rules_checker",
+   "action": "approve",
+   "summary": "ארבע הבדיקות עברו",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T12:46:52",
+   "seconds": 5.7,
+   "input_tokens": 13660,
+   "output_tokens": 491,
+   "tool_calls": [
+    {
+     "tool": "check_budget",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_documents",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_schedule",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_access",
+     "passed": true,
+     "violations": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "התוכנית מותרת. האם היא הוגנת וההסברים נכונים?",
+   "round": 1,
+   "to": "travelers_rep",
+   "time": "2026-12-29T12:46:52"
+  },
+  {
+   "step": 8,
+   "agent": "travelers_rep",
+   "action": "veto",
+   "summary": "maya: ההסבר כותב שנשארו 3070 לפעילויות ולארוחות, אבל התחבורה המקומית (375) לא נכללה. הנכון: נשארו 2695, כמו בנתוני ההסבר עצמו (group_budget_left). תיקון: לתקן את המשפט ל-2695 אחרי הנסיעות, המלונות והתחבורה המקומית (375).; lior: רצון המנוחה לא התקיים: המוזיאון אינו מנוחה, והחמאם (9 מדרגות) והרכבל (8 מדרגות) חורגים ממגבלת 5 המדרגות. בימים 11 עד 14 אין לו ארוחה, ובימים 12 ו-13 אין לו פעילות, כי התקציב האישי נשאר 60 אחרי המוזיאון.",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T12:48:03",
+   "seconds": 70.9,
+   "input_tokens": 11211,
+   "output_tokens": 16356
+  },
+  {
+   "step": 9,
+   "agent": "travel_agent",
+   "action": "revise",
+   "summary": "אל logistics: תקנו את ההסבר של מאיה (maya) בנימוק הלוגיסטי: המשפט שכתוב בו נשארו 3070 לפעילויות ולארוחות אינו נכון, כי לא נכללה בו התחבורה המקומית (375). התיקון: נשארו 2695 אחרי הנסיעות, המלונות והתחבורה המקומית (375), בהתאם ל-group_budget_left בנתוני ההסבר. אין לשנות שום דבר אחר.",
+   "round": 2,
+   "to": "team",
+   "time": "2026-12-29T12:48:08",
+   "seconds": 4.4,
+   "input_tokens": 2400,
+   "output_tokens": 598
+  },
+  {
+   "step": 10,
+   "agent": "logistics",
+   "action": "revise",
+   "summary": "אילת (ETH) חסומה כי היא בארץ וצריך יעד בחו\"ל, ולונדון (LON) חורגת מהתקציב הקבוצתי (14255 מול 10000) ומהתקרה האישית של ליאור (5925 מול 3300), ולכן אתונה (ATH) היא היעד החוקי היחיד. ליאור מוגבל ל-5 מדרגות, ולכן הוא חייב לישון ב-H-ATH-2 (3 מדרגות, עם מעלית); מאיה ועומר אינם מוגבלים, ולכן הם נשארים בחדר זוגי זול יותר ב-H-ATH-3 (300 ללילה לחדר זוגי, 1200 ל-4 לילות). הטיסה חזור R2 (19:30) נבחרה כי היא נותנת יותר זמן ביעד מ-R1 (10:30), ועלותה 700 לאדם מול 650; סך הכול הנסיעות והמלונות עולים 6930 מתוך 10000, נשארו 2695 אחרי הנסיעות, המלונות והתחבורה המקומית (375), לפעילויות ולארוחות. עלותו האישית של ליאור היא 650+700 טיסות ו-1680 מלון (single), סך 3030, מתחת לתקרה 3300.",
+   "round": 2,
+   "to": "travel_agent",
+   "time": "2026-12-29T12:48:18",
+   "seconds": 10.6,
+   "input_tokens": 12443,
+   "output_tokens": 2573
+  },
+  {
+   "step": 11,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "תוכנית מלאה. האם היא מותרת?",
+   "round": 2,
+   "to": "rules_checker",
+   "time": "2026-12-29T12:48:18"
+  },
+  {
+   "step": 12,
+   "agent": "rules_checker",
+   "action": "approve",
+   "summary": "ארבע הבדיקות עברו",
+   "round": 2,
+   "to": "travel_agent",
+   "time": "2026-12-29T12:48:30",
+   "seconds": 11.9,
+   "input_tokens": 27793,
+   "output_tokens": 1316,
+   "tool_calls": [
+    {
+     "tool": "check_budget",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_documents",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_schedule",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_access",
+     "passed": true,
+     "violations": []
+    }
+   ],
+   "corrections": [
+    "אי אפשר להחליט לפני שכל הבדיקות רצו. חסרות: check_budget, check_documents, check_schedule, check_access"
+   ]
+  },
+  {
+   "step": 13,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "התוכנית מותרת. האם היא הוגנת וההסברים נכונים?",
+   "round": 2,
+   "to": "travelers_rep",
+   "time": "2026-12-29T12:48:30"
+  },
+  {
+   "step": 14,
+   "agent": "travelers_rep",
+   "action": "approve",
+   "summary": "lior: הרצון למנוחה לא התקיים: אין פעילות מנוחה שעומדת במגבלת 5 המדרגות, והביקור במוזיאון הוא רק הקרוב ביותר. ימים 12 ו-13 ריקים, אין ארוחה בימים 11–13, והוא נשכח (פעילות אחת בלבד). התקרה האישית של ליאור (145 ש״ח אחרי הטיסות והמלון) לא מאפשרת תוספת, ולכן הבעיה לא ניתנת לתיקון.",
+   "round": 2,
+   "to": "travel_agent",
+   "time": "2026-12-29T12:50:08",
+   "seconds": 97.8,
+   "input_tokens": 11239,
+   "output_tokens": 23507
+  },
+  {
+   "step": 15,
+   "agent": "travel_agent",
+   "action": "approve",
+   "summary": "התוכנית מוכנה, מסבב 2. עלות: 9915",
+   "round": 2,
+   "to": "human",
+   "time": "2026-12-29T12:50:08"
+  }
+ ]
+}

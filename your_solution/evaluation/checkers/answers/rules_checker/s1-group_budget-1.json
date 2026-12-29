@@ -1,0 +1,35 @@
+{
+ "agent": "rules_checker",
+ "base": "s1",
+ "case": "group_budget",
+ "run": 1,
+ "veto": true,
+ "fix_works": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "violations": [
+   {
+    "code": "group_budget",
+    "traveler_id": null,
+    "item_id": null,
+    "actual": 21520,
+    "limit": 21420,
+    "message": "העלות 21520 חורגת מהתקציב הקבוצתי 21420",
+    "suggested_fix": "להחליף את הפעילות A-ETH-09 (מסעדת בשרים \"האש\") ב-A-ETH-05 (מסעדת דגים \"הנמל\") ביום 2027-03-11 בשעה 13:30 עבור נועה, דנה, רן ויעל, כך שהעלות תרד ל-21420 ש\"ח ותעמוד בתקציב הקבוצתי",
+    "change": {
+     "remove": "A-ETH-09",
+     "add": "A-ETH-05",
+     "date": "2027-03-11",
+     "start": "13:30",
+     "traveler_ids": [
+      "noa",
+      "dana",
+      "ran",
+      "yael"
+     ]
+    }
+   }
+  ]
+ }
+}

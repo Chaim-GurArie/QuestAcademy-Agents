@@ -1,0 +1,32 @@
+{
+ "agent": "rules_checker",
+ "base": "s3",
+ "case": "personal_cap",
+ "run": 1,
+ "veto": true,
+ "fix_works": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "violations": [
+   {
+    "code": "personal_budget",
+    "traveler_id": "ran",
+    "item_id": null,
+    "actual": 3855,
+    "limit": 3755,
+    "message": "העלות של רן היא 3855, והתקרה האישית היא 3755",
+    "suggested_fix": "להסיר את הפעילות A-ETH-10 (ברים בטיילת) מהיום הראשון, 2027-03-21, מהמשתתף רן. התיקון עבר את בדיקת התקציב.",
+    "change": {
+     "remove": "A-ETH-10",
+     "add": null,
+     "date": "2027-03-21",
+     "start": null,
+     "traveler_ids": [
+      "ran"
+     ]
+    }
+   }
+  ]
+ }
+}

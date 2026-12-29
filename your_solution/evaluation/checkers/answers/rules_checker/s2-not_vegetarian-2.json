@@ -1,0 +1,32 @@
+{
+ "agent": "rules_checker",
+ "base": "s2",
+ "case": "not_vegetarian",
+ "run": 2,
+ "veto": true,
+ "fix_works": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "violations": [
+   {
+    "code": "vegetarian",
+    "traveler_id": "itai",
+    "item_id": "A-ETH-05",
+    "actual": false,
+    "limit": true,
+    "message": "מסעדת דגים \"הנמל\" לא מתאים לצמחונים, ואיתי ברשימה",
+    "suggested_fix": "להחליף עבור איתי בלבד את מסעדת הדגים \"הנמל\" (A-ETH-05) במסעדה הצמחונית \"הפרדס\" (A-ETH-06) ב-2027-03-12 בשעה 13:30",
+    "change": {
+     "remove": "A-ETH-05",
+     "add": "A-ETH-06",
+     "date": "2027-03-12",
+     "start": "13:30",
+     "traveler_ids": [
+      "itai"
+     ]
+    }
+   }
+  ]
+ }
+}

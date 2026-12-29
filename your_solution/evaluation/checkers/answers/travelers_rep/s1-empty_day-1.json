@@ -1,0 +1,62 @@
+{
+ "agent": "travelers_rep",
+ "base": "s1",
+ "case": "empty_day",
+ "run": 1,
+ "veto": true,
+ "found_fault": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "vetoed_for": [
+   "yael"
+  ],
+  "travelers": [
+   {
+    "traveler_id": "noa",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "dana",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "itai",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "ran",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "yael",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום 9.3 ליעל אין פעילות וגם אין ארוחה, למרות שגם פעילות וגם ארוחה אפשריות באותו יום.",
+    "fixable": true,
+    "suggested_fix": "להוסיף ליעל ביום 9.3 את A-ETH-03 בשעה 09:00-11:00 ואת A-ETH-05 בשעה 12:30-14:00."
+   }
+  ]
+ }
+}

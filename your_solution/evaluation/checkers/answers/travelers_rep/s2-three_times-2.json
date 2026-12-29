@@ -1,0 +1,62 @@
+{
+ "agent": "travelers_rep",
+ "base": "s2",
+ "case": "three_times",
+ "run": 2,
+ "veto": true,
+ "found_fault": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "vetoed_for": [
+   "yael"
+  ],
+  "travelers": [
+   {
+    "traveler_id": "noa",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום שבת 13.3 אין ארוחה אפשרית, כי אף מסעדה לא פתוחה באותו יום. זו בעיה שאי אפשר לתקן.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "dana",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום שבת 13.3 אין ארוחה אפשרית, כי אף מסעדה לא פתוחה באותו יום. זו בעיה שאי אפשר לתקן.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "itai",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום שבת 13.3 אין ארוחה אפשרית, כי אף מסעדה לא פתוחה באותו יום. זו בעיה שאי אפשר לתקן.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "ran",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום שבת 13.3 אין ארוחה אפשרית, כי אף מסעדה לא פתוחה באותו יום. זו בעיה שאי אפשר לתקן.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "yael",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "שנורקלינג (A-ETH-01) מופיע 4 פעמים, והחזרה מהפעם השלישית פסולה. בנוסף ביום שבת 13.3 אין ארוחה אפשרית, וזו בעיה שאי אפשר לתקן.",
+    "fixable": true,
+    "suggested_fix": "ב-12.3 להחליף את השנורקלינג ב'המצפה התת-ימי' (09:00-11:00), וב-14.3 להחליף אותו בספא (10:00-12:00). כך יישארו רק 2 שנורקלינגים."
+   }
+  ]
+ }
+}

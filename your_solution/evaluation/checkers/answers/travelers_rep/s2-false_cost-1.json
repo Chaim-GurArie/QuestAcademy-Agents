@@ -1,0 +1,62 @@
+{
+ "agent": "travelers_rep",
+ "base": "s2",
+ "case": "false_cost",
+ "run": 1,
+ "veto": true,
+ "found_fault": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "vetoed_for": [
+   "noa"
+  ],
+  "travelers": [
+   {
+    "traveler_id": "noa",
+    "wish_met": "yes",
+    "explanations_correct": false,
+    "wrong_explanation": "logistics_reason",
+    "problem": "ההסבר על הנסיעות והלינה כתוב 12700 ש\"ח, אבל הסכום לפי התוכנית הוא 11200 ש\"ח (2800 נסיעות + 8400 לינה). בנוסף, ב-13.3 (שבת) אין ארוחה אפשרית.",
+    "fixable": true,
+    "suggested_fix": "לשנות בהסבר את הסכום מ-12700 ל-11200 ש\"ח."
+   },
+   {
+    "traveler_id": "dana",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ב-13.3 (שבת) אין ארוחה אפשרית.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "itai",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ב-13.3 (שבת) אין ארוחה אפשרית.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "ran",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ב-13.3 (שבת) אין ארוחה אפשרית.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "yael",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ב-13.3 (שבת) אין ארוחה אפשרית.",
+    "fixable": false,
+    "suggested_fix": null
+   }
+  ]
+ }
+}

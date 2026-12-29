@@ -1,0 +1,62 @@
+{
+ "agent": "travelers_rep",
+ "base": "s3",
+ "case": "no_meal",
+ "run": 1,
+ "veto": true,
+ "found_fault": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "vetoed_for": [
+   "dana"
+  ],
+  "travelers": [
+   {
+    "traveler_id": "noa",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "dana",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום 2027-03-23 אין לדנה ארוחה, אף שארוחה אפשרית (meal_possible הוא true).",
+    "fixable": true,
+    "suggested_fix": "להוסיף לדנה ביום 2027-03-23 את A-ETH-06 (מסעדה צמחונית \"הפרדס\") בשעות 13:30-15:00, בלי התנגשות עם A-ETH-08 ו-A-ETH-04."
+   },
+   {
+    "traveler_id": "itai",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "ran",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "yael",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   }
+  ]
+ }
+}

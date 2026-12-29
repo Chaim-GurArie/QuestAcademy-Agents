@@ -1,0 +1,62 @@
+{
+ "agent": "travelers_rep",
+ "base": "s1",
+ "case": "false_tradeoff",
+ "run": 2,
+ "veto": true,
+ "found_fault": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "vetoed_for": [
+   "itai"
+  ],
+  "travelers": [
+   {
+    "traveler_id": "noa",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "dana",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "itai",
+    "wish_met": "yes",
+    "explanations_correct": false,
+    "wrong_explanation": "tradeoffs",
+    "problem": "ההסבר כתוב שאין לאיתי ארוחה ב-2027-03-09 ושאין באילת מסעדה צמחונית, אבל לאיתי יש ארוחה צמחונית ב-A-ETH-06 באותו יום ב-12:30, והמסעדה הצמחונית 'הפרדס' נמצאת בתוכנית.",
+    "fixable": true,
+    "suggested_fix": "לתקן את ההסבר: לאיתי יש ארוחה צמחונית ב-'הפרדס' (A-ETH-06) ב-2027-03-09 ב-12:30, ולכן הוא אוכל עם הקבוצה בצהריים באותו יום."
+   },
+   {
+    "traveler_id": "ran",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "yael",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   }
+  ]
+ }
+}

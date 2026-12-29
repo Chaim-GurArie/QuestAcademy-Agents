@@ -1,0 +1,62 @@
+{
+ "agent": "travelers_rep",
+ "base": "s1",
+ "case": "three_times",
+ "run": 2,
+ "veto": true,
+ "found_fault": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "vetoed_for": [
+   "yael"
+  ],
+  "travelers": [
+   {
+    "traveler_id": "noa",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "dana",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "itai",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "ran",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "yael",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "יעל עושה את A-ETH-01 (שנורקלינג בשמורת חוף האלמוגים) ארבע פעמים, בעוד שהמצפה התת-ימי והספא טרם נעשו.",
+    "fixable": true,
+    "suggested_fix": "ב-03/09 להחליף את השנורקלינג של יעל ב-A-ETH-03 (09:00-11:00), וב-03/10 להחליף אותו ב-A-ETH-08 (10:00-12:00); כך השנורקלינג יישאר פעמיים בלבד."
+   }
+  ]
+ }
+}

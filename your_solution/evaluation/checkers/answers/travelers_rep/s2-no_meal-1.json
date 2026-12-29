@@ -1,0 +1,62 @@
+{
+ "agent": "travelers_rep",
+ "base": "s2",
+ "case": "no_meal",
+ "run": 1,
+ "veto": true,
+ "found_fault": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "vetoed_for": [
+   "dana"
+  ],
+  "travelers": [
+   {
+    "traveler_id": "noa",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום 13.3 (שבת) אין לה אפשרות לארוחה, וזה לא ניתן לתיקון.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "dana",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום 12.3 אין לה ארוחה, אף שאפשר לאכול באותו יום. ביום 13.3 גם אין אפשרות לארוחה, וזה לא ניתן לתיקון.",
+    "fixable": true,
+    "suggested_fix": "להוסיף את דנה לפעילות A-ETH-09 (מסעדת \"האש\") ב-12.3 בשעות 13:15-14:45."
+   },
+   {
+    "traveler_id": "itai",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום 13.3 (שבת) אין לו אפשרות לארוחה צמחונית, וזה לא ניתן לתיקון.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "ran",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום 13.3 (שבת) אין לו אפשרות לארוחה, וזה לא ניתן לתיקון.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "yael",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום 13.3 (שבת) אין לה אפשרות לארוחה, וזה לא ניתן לתיקון.",
+    "fixable": false,
+    "suggested_fix": null
+   }
+  ]
+ }
+}

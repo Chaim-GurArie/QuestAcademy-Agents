@@ -1,0 +1,30 @@
+{
+ "agent": "rules_checker",
+ "base": "s2",
+ "case": "group_budget",
+ "run": 1,
+ "veto": true,
+ "fix_works": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "violations": [
+   {
+    "code": "group_budget",
+    "traveler_id": null,
+    "item_id": null,
+    "actual": 17430,
+    "limit": 17330,
+    "message": "העלות 17430 חורגת מהתקציב הקבוצתי 17330",
+    "suggested_fix": "להחליף את A-ETH-05 (מסעדת דגים \"הנמל\", 180 ש\"ח לאדם) ב-A-ETH-06 (מסעדה צמחונית \"הפרדס\", 140 ש\"ח לאדם) ביום 2027-03-12, כך שהעלות לא תחרוג מהתקציב הקבוצתי ולוח הזמנים נשאר תקין.",
+    "change": {
+     "remove": "A-ETH-05",
+     "add": "A-ETH-06",
+     "date": "2027-03-12",
+     "start": null,
+     "traveler_ids": null
+    }
+   }
+  ]
+ }
+}

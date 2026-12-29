@@ -1,0 +1,62 @@
+{
+ "agent": "travelers_rep",
+ "base": "s3",
+ "case": "false_quiet",
+ "run": 1,
+ "veto": true,
+ "found_fault": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "vetoed_for": [
+   "noa"
+  ],
+  "travelers": [
+   {
+    "traveler_id": "noa",
+    "wish_met": "yes",
+    "explanations_correct": false,
+    "wrong_explanation": "logistics_reason",
+    "problem": "ההסבר כותב שמלון \"ים סוף\" לא שקט ולכן הרצון של נועה לא התקיים. בפועל המלון מסומן כשקט, ולכן הרצון לשקט התקיים, וגם הרצון לטבע מתקיים בשנורקלינג ובג'יפים.",
+    "fixable": true,
+    "suggested_fix": "לתקן את ההסבר: מלון \"ים סוף\" שקט, ולכן הרצון של נועה לשקט והטבע התקיימו."
+   },
+   {
+    "traveler_id": "dana",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "itai",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "ran",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "yael",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   }
+  ]
+ }
+}

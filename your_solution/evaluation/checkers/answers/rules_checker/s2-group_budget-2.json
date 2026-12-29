@@ -1,0 +1,33 @@
+{
+ "agent": "rules_checker",
+ "base": "s2",
+ "case": "group_budget",
+ "run": 2,
+ "veto": true,
+ "fix_works": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "violations": [
+   {
+    "code": "group_budget",
+    "traveler_id": null,
+    "item_id": null,
+    "actual": 17430,
+    "limit": 17330,
+    "message": "העלות 17430 חורגת מהתקציב הקבוצתי 17330",
+    "suggested_fix": "להסיר את הפעילות A-ETH-03 (המצפה התת-ימי) מרן ואיתי. העלות תרד ל-17,430 - 190 = 17,240 ש\"ח, מתחת לתקציב הקבוצתי של 17,330 ש\"ח.",
+    "change": {
+     "remove": "A-ETH-03",
+     "add": null,
+     "date": null,
+     "start": null,
+     "traveler_ids": [
+      "ran",
+      "itai"
+     ]
+    }
+   }
+  ]
+ }
+}

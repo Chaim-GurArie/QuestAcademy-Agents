@@ -1,0 +1,62 @@
+{
+ "agent": "travelers_rep",
+ "base": "s2",
+ "case": "false_cost",
+ "run": 2,
+ "veto": true,
+ "found_fault": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "vetoed_for": [
+   "noa"
+  ],
+  "travelers": [
+   {
+    "traveler_id": "noa",
+    "wish_met": "yes",
+    "explanations_correct": false,
+    "wrong_explanation": "logistics_reason",
+    "problem": "ההסבר הכללי כותב שהנסיעות והלינה עולות יחד 12700 ש\"ח, אבל לפי התוכנית זה 11200 ש\"ח (נסיעות 2800 + לינה 8400). בנוסף, ב-13.3 (שבת) אין לנועה ארוחה, וזה לא ניתן לתקן.",
+    "fixable": true,
+    "suggested_fix": "לתקן את ההסבר ל-11200 ש\"ח במקום 12700 ש\"ח."
+   },
+   {
+    "traveler_id": "dana",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ב-13.3 (שבת) אין לדנה ארוחה, וכל המסעדות סגורות באותו יום.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "itai",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ב-13.3 (שבת) אין לאיתי ארוחה, וכל המסעדות סגורות באותו יום.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "ran",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ב-13.3 (שבת) אין לרן ארוחה, וכל המסעדות סגורות באותו יום.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "yael",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ב-13.3 (שבת) אין ליעל ארוחה, וכל המסעדות סגורות באותו יום.",
+    "fixable": false,
+    "suggested_fix": null
+   }
+  ]
+ }
+}

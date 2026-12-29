@@ -1,0 +1,32 @@
+{
+ "agent": "rules_checker",
+ "base": "s3",
+ "case": "group_budget",
+ "run": 1,
+ "veto": true,
+ "fix_works": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "violations": [
+   {
+    "code": "group_budget",
+    "traveler_id": null,
+    "item_id": null,
+    "actual": 20220,
+    "limit": 20120,
+    "message": "העלות 20220 חורגת מהתקציב הקבוצתי 20120",
+    "suggested_fix": "להסיר את הפעילות A-ETH-04 (שייט שקיעה) של נועה ביום 2027-03-21, והתקציב הקבוצתי יעמוד על 20120 ₪",
+    "change": {
+     "remove": "A-ETH-04",
+     "add": null,
+     "date": "2027-03-21",
+     "start": null,
+     "traveler_ids": [
+      "noa"
+     ]
+    }
+   }
+  ]
+ }
+}

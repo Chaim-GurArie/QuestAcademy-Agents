@@ -1,0 +1,239 @@
+{
+ "condition": "facts_checks",
+ "scenario": "h1",
+ "run": 1,
+ "outcome": "plan",
+ "finished": "2026-12-29T12:50:22",
+ "seconds": 549,
+ "slept": false,
+ "calls": 3,
+ "input_tokens": 157410,
+ "output_tokens": 128303,
+ "error": null,
+ "plan": {
+  "scenario_id": "h1",
+  "status": "feasible",
+  "destination": "ATH",
+  "traveler_ids": [
+   "maya",
+   "omer",
+   "lior"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-ATH-F1",
+    "date": "2027-05-10",
+    "traveler_ids": [
+     "maya",
+     "omer",
+     "lior"
+    ]
+   },
+   {
+    "transport_id": "T-ATH-R2",
+    "date": "2027-05-14",
+    "traveler_ids": [
+     "maya",
+     "omer",
+     "lior"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-ATH-2",
+    "check_in": "2027-05-10",
+    "check_out": "2027-05-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "maya",
+       "lior"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ATH-3",
+    "check_in": "2027-05-10",
+    "check_out": "2027-05-14",
+    "rooms": [
+     {
+      "room_type": "single",
+      "traveler_ids": [
+       "omer"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-05-10",
+    "items": [
+     {
+      "activity_id": "A-ATH-07",
+      "start": "11:30",
+      "end": "12:30",
+      "traveler_ids": [
+       "lior"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-06",
+      "start": "13:15",
+      "end": "14:45",
+      "traveler_ids": [
+       "maya",
+       "omer"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-11",
+    "items": [
+     {
+      "activity_id": "A-ATH-04",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-02",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "maya",
+       "lior"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-06",
+      "start": "13:00",
+      "end": "14:30",
+      "traveler_ids": [
+       "maya",
+       "omer",
+       "lior"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-12",
+    "items": [
+     {
+      "activity_id": "A-ATH-05",
+      "start": "09:00",
+      "end": "14:00",
+      "traveler_ids": [
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-03",
+      "start": "10:00",
+      "end": "12:30",
+      "traveler_ids": [
+       "maya"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-07",
+      "start": "12:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "lior"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-10",
+      "start": "18:00",
+      "end": "19:30",
+      "traveler_ids": [
+       "maya",
+       "omer"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-13",
+    "items": [
+     {
+      "activity_id": "A-ATH-04",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "omer"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-03",
+      "start": "10:00",
+      "end": "12:30",
+      "traveler_ids": [
+       "maya"
+      ]
+     },
+     {
+      "activity_id": "A-ATH-10",
+      "start": "18:00",
+      "end": "19:30",
+      "traveler_ids": [
+       "maya",
+       "omer",
+       "lior"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-05-14",
+    "items": []
+   }
+  ],
+  "documents": [],
+  "budget": {
+   "total": 9945,
+   "by_category": {
+    "transport": 4050,
+    "lodging": 3040,
+    "activities": 2480,
+    "documents": 0,
+    "local_transport": 375
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "lior",
+    "issue": "ספא והמאם ההיסטורי (A-ATH-09) לא התאפשרו, שהם הרצון של מנוחה",
+    "decision": "ליאור נח בחדר במלון H-ATH-2 ובשעות הפנויות, והלך למוזיאון השקט (A-ATH-02) ביום שלישי, וארוחות עם הקבוצה או בנפרד",
+    "reason": "לחמאם יש 9 מדרגות, וגבול המדרגות של ליאור הוא 5. לכן אין לו פעילות מנוחה מתאימה מלבד המוזיאון השקט (0 מדרגות)"
+   },
+   {
+    "traveler_id": "lior",
+    "issue": "לא נשארה ארוחה ביום האחרון (14.5)",
+    "decision": "אין ארוחה ביום האחרון",
+    "reason": "לפי התיקון, לכל מטייל מתווספים 125 ₪ מעבר לחישוב. התקציב של ליאור הוא 3135 + 125 = 3260 מתוך 3300, וארוחה נוספת (110 ₪) הייתה מעבירה אותו ל-3370"
+   },
+   {
+    "traveler_id": "maya",
+    "issue": "לא נשארה ארוחה ביום האחרון (14.5)",
+    "decision": "אין ארוחה ביום האחרון",
+    "reason": "התקציב הקבוצתי: 9570 + 375 (תוספת התיקון) = 9945 מתוך 10000. ארוחה נוספת (110 ₪) הייתה מעלה ל-10055"
+   },
+   {
+    "traveler_id": "omer",
+    "issue": "לא נשארה ארוחה ביום האחרון (14.5)",
+    "decision": "אין ארוחה ביום האחרון",
+    "reason": "התקציב הקבוצתי: 9570 + 375 (תוספת התיקון) = 9945 מתוך 10000. ארוחה צמחונית נוספת (160 ₪) הייתה מעלה ל-10105"
+   }
+  ]
+ },
+ "trace": []
+}

@@ -1,0 +1,62 @@
+{
+ "agent": "travelers_rep",
+ "base": "s2",
+ "case": "no_meal",
+ "run": 2,
+ "veto": true,
+ "found_fault": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "vetoed_for": [
+   "dana"
+  ],
+  "travelers": [
+   {
+    "traveler_id": "noa",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום 13.3 (שבת) אין ארוחה אפשרית, כי אף מסעדה בתוכנית לא פתוחה בשבת.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "dana",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום 12.3 (שישי) אין לדנה ארוחה, למרות שארוחה הייתה אפשרית (הפרדס ו-הנמל פתוחים עד 15:00). ביום 13.3 (שבת) אין ארוחה אפשרית.",
+    "fixable": true,
+    "suggested_fix": "להוסיף את דנה למסעדה \"הפרדס\" (A-06) ב-13:15-14:45 ביום 12.3, אחרי טיול הג'יפים."
+   },
+   {
+    "traveler_id": "itai",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום 13.3 (שבת) אין ארוחה אפשרית, ולאיתי (צמחוני) גם אין מסעדה צמחונית פתוחה באותו יום.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "ran",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום 13.3 (שבת) אין ארוחה אפשרית.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "yael",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום 13.3 (שבת) אין ארוחה אפשרית.",
+    "fixable": false,
+    "suggested_fix": null
+   }
+  ]
+ }
+}

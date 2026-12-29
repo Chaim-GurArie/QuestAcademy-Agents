@@ -1,0 +1,62 @@
+{
+ "agent": "travelers_rep",
+ "base": "s2",
+ "case": "empty_day",
+ "run": 1,
+ "veto": true,
+ "found_fault": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "vetoed_for": [
+   "yael"
+  ],
+  "travelers": [
+   {
+    "traveler_id": "noa",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ב-13 במרץ (שבת) אין ארוחה אפשרית, כי המסעדות בתוכנית סגורות בשבת.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "dana",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ב-13 במרץ (שבת) אין ארוחה אפשרית, כי המסעדות בתוכנית סגורות בשבת.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "itai",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ב-13 במרץ (שבת) אין ארוחה אפשרית, כי המסעדות בתוכנית סגורות בשבת.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "ran",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ב-13 במרץ (שבת) אין ארוחה אפשרית, כי המסעדות בתוכנית סגורות בשבת.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "yael",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ב-12 במרץ יעל לא משויכת לאף פעילות ואין לה ארוחה, למרות שאפשר לקבוע משהו באותו יום.",
+    "fixable": true,
+    "suggested_fix": "להוסיף ליעל ב-12 במרץ את מסעדה צמחונית \"הפרדס\" בשעה 12:30-14:00, כי ביום שישי היא פתוחה בין 12:00 ל-15:00."
+   }
+  ]
+ }
+}

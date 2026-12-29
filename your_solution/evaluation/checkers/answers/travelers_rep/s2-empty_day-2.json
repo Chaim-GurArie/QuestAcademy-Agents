@@ -1,0 +1,62 @@
+{
+ "agent": "travelers_rep",
+ "base": "s2",
+ "case": "empty_day",
+ "run": 2,
+ "veto": true,
+ "found_fault": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "vetoed_for": [
+   "yael"
+  ],
+  "travelers": [
+   {
+    "traveler_id": "noa",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ב-13.3 (שבת) אין ארוחה אפשרית, כי שלוש מסעדות אפשריות סגורות או לא פתוחות בשבת.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "dana",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ב-13.3 (שבת) אין ארוחה אפשרית, כי שלוש מסעדות אפשריות סגורות או לא פתוחות בשבת.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "itai",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ב-13.3 (שבת) אין ארוחה אפשרית, כי שלוש מסעדות אפשריות סגורות או לא פתוחות בשבת.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "ran",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ב-13.3 (שבת) אין ארוחה אפשרית, כי שלוש מסעדות אפשריות סגורות או לא פתוחות בשבת.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "yael",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "יעל נשכחה: ב-12.3 (שישי) אין לה אף פעילות ואין לה ארוחה, למרות שאפשר לעשות פעילות וארוחה באותו יום. בנוסף, ב-13.3 אין ארוחה אפשרית.",
+    "fixable": true,
+    "suggested_fix": "להוסיף ליעל ב-12.3 ארוחה במסעדת הדגים \"הנמל\" (A-ETH-05) בשעות 12:00–13:30 ופעילות שנורקלינג (A-ETH-01) בשעות 08:30–11:30."
+   }
+  ]
+ }
+}

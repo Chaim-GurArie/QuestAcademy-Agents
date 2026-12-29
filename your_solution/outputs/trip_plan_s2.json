@@ -40,10 +40,9 @@
       "check_out": "2027-03-15",
       "rooms": [
         {
-          "room_type": "double",
+          "room_type": "single",
           "traveler_ids": [
-            "noa",
-            "dana"
+            "noa"
           ]
         }
       ]
@@ -56,14 +55,15 @@
         {
           "room_type": "double",
           "traveler_ids": [
-            "itai",
-            "ran"
+            "dana",
+            "yael"
           ]
         },
         {
-          "room_type": "single",
+          "room_type": "double",
           "traveler_ids": [
-            "yael"
+            "itai",
+            "ran"
           ]
         }
       ]
@@ -80,9 +80,8 @@
           "traveler_ids": [
             "noa",
             "dana",
-            "itai",
-            "ran",
-            "yael"
+            "yael",
+            "ran"
           ]
         },
         {
@@ -90,9 +89,36 @@
           "start": "12:30",
           "end": "14:00",
           "traveler_ids": [
+            "itai"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-05",
+          "start": "13:00",
+          "end": "14:30",
+          "traveler_ids": [
             "noa",
             "dana",
+            "yael",
+            "ran"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-04",
+          "start": "17:00",
+          "end": "19:00",
+          "traveler_ids": [
+            "noa",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-07",
+          "start": "20:30",
+          "end": "23:30",
+          "traveler_ids": [
             "itai",
+            "dana",
             "ran",
             "yael"
           ]
@@ -113,22 +139,18 @@
           ]
         },
         {
-          "activity_id": "A-ETH-03",
+          "activity_id": "A-ETH-01",
           "start": "09:00",
-          "end": "11:00",
+          "end": "12:00",
           "traveler_ids": [
-            "ran",
             "itai"
           ]
         },
         {
-          "activity_id": "A-ETH-05",
-          "start": "13:15",
-          "end": "14:45",
+          "activity_id": "A-ETH-03",
+          "start": "09:00",
+          "end": "11:00",
           "traveler_ids": [
-            "noa",
-            "dana",
-            "yael",
             "ran"
           ]
         },
@@ -137,16 +159,21 @@
           "start": "13:15",
           "end": "14:45",
           "traveler_ids": [
-            "itai"
+            "noa",
+            "dana",
+            "yael",
+            "itai",
+            "ran"
           ]
         },
         {
-          "activity_id": "A-ETH-07",
-          "start": "20:30",
+          "activity_id": "A-ETH-10",
+          "start": "21:00",
           "end": "23:30",
           "traveler_ids": [
             "itai",
             "dana",
+            "ran",
             "yael"
           ]
         }
@@ -157,8 +184,67 @@
       "items": [
         {
           "activity_id": "A-ETH-01",
-          "start": "08:30",
-          "end": "11:30",
+          "start": "09:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "yael",
+            "itai",
+            "ran"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-07",
+          "start": "20:30",
+          "end": "23:30",
+          "traveler_ids": [
+            "itai",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-14",
+      "items": [
+        {
+          "activity_id": "A-ETH-03",
+          "start": "09:00",
+          "end": "11:00",
+          "traveler_ids": [
+            "itai",
+            "yael",
+            "ran"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-08",
+          "start": "10:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "noa",
+            "dana"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "12:30",
+          "end": "14:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "yael",
+            "itai",
+            "ran"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-04",
+          "start": "17:00",
+          "end": "19:00",
           "traveler_ids": [
             "noa"
           ]
@@ -170,51 +256,8 @@
           "traveler_ids": [
             "itai",
             "dana",
-            "yael",
-            "ran"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2027-03-14",
-      "items": [
-        {
-          "activity_id": "A-ETH-08",
-          "start": "10:00",
-          "end": "12:00",
-          "traveler_ids": [
-            "noa"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-09",
-          "start": "13:15",
-          "end": "14:45",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "yael",
-            "ran"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-06",
-          "start": "13:15",
-          "end": "14:45",
-          "traveler_ids": [
-            "itai"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-04",
-          "start": "17:00",
-          "end": "19:00",
-          "traveler_ids": [
-            "dana",
-            "yael",
-            "itai",
-            "ran"
+            "ran",
+            "yael"
           ]
         }
       ]
@@ -223,24 +266,20 @@
       "date": "2027-03-15",
       "items": [
         {
-          "activity_id": "A-ETH-08",
-          "start": "10:00",
-          "end": "12:00",
+          "activity_id": "A-ETH-03",
+          "start": "09:00",
+          "end": "11:00",
           "traveler_ids": [
-            "noa",
-            "ran",
             "itai"
           ]
         },
         {
-          "activity_id": "A-ETH-06",
-          "start": "13:15",
-          "end": "14:45",
+          "activity_id": "A-ETH-05",
+          "start": "13:30",
+          "end": "15:00",
           "traveler_ids": [
             "noa",
             "dana",
-            "itai",
-            "ran",
             "yael"
           ]
         }
@@ -249,45 +288,63 @@
   ],
   "documents": [],
   "budget": {
-    "total": 17430,
+    "total": 17465,
     "by_category": {
       "transport": 2800,
-      "lodging": 8400,
-      "activities": 6230,
+      "lodging": 8000,
+      "activities": 6665,
       "documents": 0,
       "local_transport": 0
     }
   },
   "tradeoffs": [
     {
-      "traveler_id": "noa",
-      "issue": "לא תוכננה ארוחה ביום השבת (13.3)",
-      "decision": "ביום השבת יש רק פעילויות, בלי ארוחה",
-      "reason": "בנתונים אין מסעדה פתוחה בשבת: מסעדה 06 סגורה בשבת, ומסעדות 05 ו-09 אינן פתוחות ביום שבת"
-    },
-    {
-      "traveler_id": "dana",
-      "issue": "לא תוכננה ארוחה ביום השבת (13.3)",
-      "decision": "ביום השבת יש רק פעילויות, בלי ארוחה",
-      "reason": "בנתונים אין מסעדה פתוחה בשבת: מסעדה 06 סגורה בשבת, ומסעדות 05 ו-09 אינן פתוחות ביום שבת"
+      "traveler_id": "itai",
+      "issue": "ארוחה ביום שבת (13.3)",
+      "decision": "אין ארוחה ביום שבת",
+      "reason": "בנתונים אין מסעדה פתוחה בשבת: A-ETH-05 ו-A-ETH-09 לא פתוחות בשבת, ו-A-ETH-06 סגורה בשבת."
     },
     {
       "traveler_id": "itai",
-      "issue": "לא תוכננה ארוחה ביום השבת (13.3)",
-      "decision": "ביום השבת יש רק פעילויות, בלי ארוחה",
-      "reason": "בנתונים אין מסעדה פתוחה בשבת: מסעדה 06 (היחידה הצמחונית) סגורה בשבת, ומסעדות 05 ו-09 אינן פתוחות ביום שבת"
+      "issue": "ארוחה ביום שני (15.3)",
+      "decision": "לא נקבעה ארוחה לאיתי ביום שני; הוא מבקר במצפה התת-ימי בבוקר",
+      "reason": "המסעדה הצמחונית A-ETH-06 עולה 140 ₪, ויתרת התקציב הקבוצתי אחרי כל הפעילויות והארוחות האחרות (כולל החלפת יום חמישי) היא כ-35 ש\"ח בלבד, ולכן אין מספיק תקציב לארוחה נוספת."
     },
     {
-      "traveler_id": "ran",
-      "issue": "לא תוכננה ארוחה ביום השבת (13.3)",
-      "decision": "ביום השבת יש רק פעילויות, בלי ארוחה",
-      "reason": "בנתונים אין מסעדה פתוחה בשבת: מסעדה 06 סגורה בשבת, ומסעדות 05 ו-09 אינן פתוחות ביום שבת"
+      "traveler_id": "noa",
+      "issue": "ארוחה ביום שבת (13.3)",
+      "decision": "אין ארוחה ביום שבת",
+      "reason": "בנתונים אין מסעדה פתוחה בשבת: A-ETH-05 ו-A-ETH-09 לא פתוחות בשבת, ו-A-ETH-06 סגורה בשבת."
+    },
+    {
+      "traveler_id": "dana",
+      "issue": "ארוחה ביום שבת (13.3)",
+      "decision": "אין ארוחה ביום שבת",
+      "reason": "בנתונים אין מסעדה פתוחה בשבת: A-ETH-05 ו-A-ETH-09 לא פתוחות בשבת, ו-A-ETH-06 סגורה בשבת."
     },
     {
       "traveler_id": "yael",
-      "issue": "לא תוכננה ארוחה ביום השבת (13.3)",
-      "decision": "ביום השבת יש רק פעילויות, בלי ארוחה",
-      "reason": "בנתונים אין מסעדה פתוחה בשבת: מסעדה 06 סגורה בשבת, ומסעדות 05 ו-09 אינן פתוחות ביום שבת"
+      "issue": "ארוחה ביום שבת (13.3)",
+      "decision": "אין ארוחה ביום שבת",
+      "reason": "בנתונים אין מסעדה פתוחה בשבת: A-ETH-05 ו-A-ETH-09 לא פתוחות בשבת, ו-A-ETH-06 סגורה בשבת."
+    },
+    {
+      "traveler_id": "ran",
+      "issue": "ארוחה ביום שבת (13.3)",
+      "decision": "אין ארוחה ביום שבת",
+      "reason": "בנתונים אין מסעדה פתוחה בשבת: A-ETH-05 ו-A-ETH-09 לא פתוחות בשבת, ו-A-ETH-06 סגורה בשבת."
+    },
+    {
+      "traveler_id": "ran",
+      "issue": "ארוחה ביום שני (15.3)",
+      "decision": "לא נקבעה ארוחה לרן ביום שני; הוא לא משתתף בפעילות באותו יום",
+      "reason": "התקציב האישי של רן (1240 ₪ שנותרו) נוצל כמעט לגמרי בתוכנית (1140 ₪), וארוחה ב'הנמל' עולה 180 ₪ ולא נכנסת בתקציב האישי."
+    },
+    {
+      "traveler_id": "ran",
+      "issue": "ביום שני 15.3 אין לרן פעילות כלל, והיום הזה לא מסומן ברשימת הימים הריקים.",
+      "decision": "נשאר כך בתוכנית",
+      "reason": "נציג המטיילים אישר את התוכנית למרות זה"
     }
   ]
 }

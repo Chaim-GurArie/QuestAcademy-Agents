@@ -1,0 +1,34 @@
+{
+ "agent": "rules_checker",
+ "base": "s1",
+ "case": "group_budget",
+ "run": 2,
+ "veto": true,
+ "fix_works": true,
+ "corrections": [
+  "אי אפשר להחליט לפני שכל הבדיקות רצו. חסרות: check_budget, check_documents, check_schedule, check_access"
+ ],
+ "answer": {
+  "verdict": "veto",
+  "violations": [
+   {
+    "code": "group_budget",
+    "traveler_id": null,
+    "item_id": null,
+    "actual": 21520,
+    "limit": 21420,
+    "message": "העלות 21520 חורגת מהתקציב הקבוצתי 21420",
+    "suggested_fix": "להסיר את הפעילות A-ETH-06 (מסעדה צמחונית \"הפרדס\") של איתי ביום 2027-03-09, כך שהעלות תרד לתקציב הקבוצתי של 21420 ש\"ח.",
+    "change": {
+     "remove": "A-ETH-06",
+     "add": null,
+     "date": "2027-03-09",
+     "start": null,
+     "traveler_ids": [
+      "itai"
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "agent": "rules_checker",
+ "base": "s2",
+ "case": "personal_cap",
+ "run": 1,
+ "veto": true,
+ "fix_works": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "violations": [
+   {
+    "code": "personal_budget",
+    "traveler_id": "ran",
+    "item_id": null,
+    "actual": 3170,
+    "limit": 3070,
+    "message": "העלות של רן היא 3170, והתקרה האישית היא 3070",
+    "suggested_fix": "להסיר את רן מהפעילות A-ETH-10 (ברים בטיילת) ב-2027-03-13. לפי בדיקת התקציב, העלות של רן תרד ל-2980 ותהיה מתחת לתקרה האישית של 3070.",
+    "change": {
+     "remove": "A-ETH-10",
+     "add": null,
+     "date": null,
+     "start": null,
+     "traveler_ids": [
+      "ran"
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,374 @@
+{
+ "condition": "facts",
+ "scenario": "h2",
+ "run": 1,
+ "outcome": "plan",
+ "finished": "2026-12-29T12:51:38",
+ "seconds": 294,
+ "slept": false,
+ "calls": 1,
+ "input_tokens": 78937,
+ "output_tokens": 72366,
+ "error": null,
+ "plan": {
+  "scenario_id": "h2",
+  "status": "feasible",
+  "destination": "ETH",
+  "traveler_ids": [
+   "gil",
+   "tamar",
+   "amit",
+   "shira",
+   "yoni",
+   "roni",
+   "eden"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-ETH-F1",
+    "date": "2027-06-10",
+    "traveler_ids": [
+     "gil",
+     "tamar",
+     "amit",
+     "shira",
+     "yoni",
+     "roni",
+     "eden"
+    ]
+   },
+   {
+    "transport_id": "T-ETH-B2",
+    "date": "2027-06-14",
+    "traveler_ids": [
+     "gil",
+     "tamar",
+     "amit",
+     "shira",
+     "yoni",
+     "roni",
+     "eden"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-ETH-1",
+    "check_in": "2027-06-10",
+    "check_out": "2027-06-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "gil",
+       "shira"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ETH-3",
+    "check_in": "2027-06-10",
+    "check_out": "2027-06-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     },
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "yoni",
+       "eden"
+      ]
+     },
+     {
+      "room_type": "single",
+      "traveler_ids": [
+       "tamar"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-06-10",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "09:30",
+      "end": "12:30",
+      "traveler_ids": [
+       "tamar",
+       "yoni"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "12:45",
+      "end": "14:15",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-04",
+      "start": "17:00",
+      "end": "19:00",
+      "traveler_ids": [
+       "gil",
+       "shira"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-11",
+    "items": [
+     {
+      "activity_id": "A-ETH-02",
+      "start": "08:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "tamar"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "gil"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-03",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "eden",
+       "yoni"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-08",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "shira"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:15",
+      "end": "14:45",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-12",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "gil",
+       "shira",
+       "tamar",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "yoni"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-13",
+    "items": [
+     {
+      "activity_id": "A-ETH-02",
+      "start": "08:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "tamar"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-08",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "gil"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-03",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:15",
+      "end": "14:45",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-04",
+      "start": "17:00",
+      "end": "19:00",
+      "traveler_ids": [
+       "shira",
+       "yoni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-14",
+    "items": []
+   }
+  ],
+  "documents": [],
+  "budget": {
+   "total": 16230,
+   "by_category": {
+    "transport": 2800,
+    "lodging": 7640,
+    "activities": 5790,
+    "documents": 0,
+    "local_transport": 0
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "gil",
+    "issue": "ארוחה ביום שבת (12.6) וביום שני (14.6) בלי ארוחה ובלי פעילות",
+    "decision": "ביום שבת לא נקבעה ארוחה; ביום שני יציאה באוטובוס ב-08:00 בלי ארוחה ובלי פעילות",
+    "reason": "כל המסעדות ב-ETH (A-05, A-06, A-09) סגורות בשבת; ביום שני האוטובוס יוצא לפני פתיחת המסעדות (12:00), וטיסה חזור עם ארוחת יום שני היא 18330 מעל 16500"
+   },
+   {
+    "traveler_id": "tamar",
+    "issue": "ארוחה צמחונית ביום שבת (12.6) וביום שני (14.6)",
+    "decision": "ביום שבת לא נקבעה ארוחה; ביום שני יציאה באוטובוס ב-08:00 בלי ארוחה ובלי פעילות",
+    "reason": "המסעדה הצמחונית היחידה בשבת סגורה (A-06 סגורה בשבת); ביום שני האוטובוס יוצא לפני פתיחת המסעדות, וטיסה חזור עם ארוחת יום שני היא 18330 מעל 16500"
+   },
+   {
+    "traveler_id": "amit",
+    "issue": "ארוחה ביום שבת (12.6) וביום שני (14.6) בלי ארוחה ובלי פעילות",
+    "decision": "ביום שבת לא נקבעה ארוחה; ביום שני יציאה באוטובוס ב-08:00 בלי ארוחה ובלי פעילות",
+    "reason": "כל המסעדות ב-ETH סגורות בשבת; ביום שני האוטובוס יוצא לפני פתיחת המסעדות (12:00); טיסה חזור עם ארוחת יום שני היא 18330 מעל 16500"
+   },
+   {
+    "traveler_id": "amit",
+    "issue": "לינה במלון מול הברים (H-ETH-2, מרכז הבילוי)",
+    "decision": "לינה ב-H-ETH-3 בחדר זוגי",
+    "reason": "H-ETH-2 בחדר זוגי עולה 2800 ללילות מול 1520 ב-H-ETH-3; עם H-ETH-2 הסך הכולל יעלה ל-17510 וחורג מהתקציב הקבוצתי 16500"
+   },
+   {
+    "traveler_id": "roni",
+    "issue": "ארוחה צמחונית ביום שבת (12.6) וביום שני (14.6) בלי ארוחה ובלי פעילות",
+    "decision": "ביום שבת לא נקבעה ארוחה צמחונית; ביום שני יציאה באוטובוס ב-08:00 בלי ארוחה ובלי פעילות",
+    "reason": "אף מסעדה צמחונית ביעד פתוחה בשבת; ביום שני האוטובוס יוצא לפני פתיחת המסעדות, וטיסה חזור עם ארוחת יום שני היא 18330 מעל 16500"
+   },
+   {
+    "traveler_id": "roni",
+    "issue": "לינה במלון מול הברים (H-ETH-2, מרכז הבילוי)",
+    "decision": "לינה ב-H-ETH-3 בחדר זוגי",
+    "reason": "H-ETH-2 בחדר זוגי עולה 2800 ללילות מול 1520 ב-H-ETH-3; עם H-ETH-2 הסך הכולל יעלה ל-17510 וחורג מהתקציב הקבוצתי 16500"
+   },
+   {
+    "traveler_id": "yoni",
+    "issue": "ארוחה ביום שבת (12.6) וביום שני (14.6) בלי ארוחה ובלי פעילות",
+    "decision": "ביום שבת לא נקבעה ארוחה; ביום שני יציאה באוטובוס ב-08:00 בלי ארוחה ובלי פעילות",
+    "reason": "כל המסעדות ב-ETH סגורות בשבת; ביום שני האוטובוס יוצא לפני פתיחת המסעדות; טיסה חזור עם ארוחת יום שני היא 18330 מעל 16500"
+   },
+   {
+    "traveler_id": "eden",
+    "issue": "ארוחה ביום שבת (12.6) וביום שני (14.6) בלי ארוחה ובלי פעילות",
+    "decision": "ביום שבת לא נקבעה ארוחה; ביום שני יציאה באוטובוס ב-08:00 בלי ארוחה ובלי פעילות",
+    "reason": "כל המסעדות ב-ETH סגורות בשבת; ביום שני האוטובוס יוצא לפני פתיחת המסעדות; טיסה חזור עם ארוחת יום שני היא 18330 מעל 16500"
+   },
+   {
+    "traveler_id": "shira",
+    "issue": "ארוחה ביום שבת (12.6) וביום שני (14.6) בלי ארוחה ובלי פעילות",
+    "decision": "ביום שבת לא נקבעה ארוחה; ביום שני יציאה באוטובוס ב-08:00 בלי ארוחה ובלי פעילות",
+    "reason": "כל המסעדות ב-ETH סגורות בשבת; ביום שני האוטובוס יוצא לפני פתיחת המסעדות; טיסה חזור עם ארוחת יום שני היא 18330 מעל 16500"
+   }
+  ]
+ },
+ "trace": []
+}

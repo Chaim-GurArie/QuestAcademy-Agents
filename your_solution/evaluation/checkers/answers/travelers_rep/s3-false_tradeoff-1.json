@@ -1,0 +1,62 @@
+{
+ "agent": "travelers_rep",
+ "base": "s3",
+ "case": "false_tradeoff",
+ "run": 1,
+ "veto": true,
+ "found_fault": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "vetoed_for": [
+   "itai"
+  ],
+  "travelers": [
+   {
+    "traveler_id": "noa",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "dana",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "itai",
+    "wish_met": "yes",
+    "explanations_correct": false,
+    "wrong_explanation": "tradeoffs",
+    "problem": "ההסבר קובע שלאיתי אין ארוחה ב-2027-03-23 ושאין באילת מסעדה צמחונית, אבל בתוכנית יש לו ארוחה ב'מסעדה צמחונית הפרדס' ב-13:30-15:00 באותו יום, והמסעדה הצמחונית קיימת באילת.",
+    "fixable": true,
+    "suggested_fix": "לתקן את ההסבר: לאיתי יש ארוחה צמחונית עם הקבוצה ב-23/03 במסעדה 'הפרדס', ולכן אין לו ארוחה חסרה."
+   },
+   {
+    "traveler_id": "ran",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "yael",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   }
+  ]
+ }
+}

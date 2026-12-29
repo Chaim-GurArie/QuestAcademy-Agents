@@ -1,0 +1,32 @@
+{
+ "agent": "rules_checker",
+ "base": "s2",
+ "case": "closed",
+ "run": 1,
+ "veto": true,
+ "fix_works": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "violations": [
+   {
+    "code": "opening_hours",
+    "traveler_id": null,
+    "item_id": "A-ETH-08",
+    "actual": "17:30-19:30",
+    "limit": "10:00-14:00",
+    "message": "ספא ובריכת מים מינרליים פתוח באותו יום בשעות 10:00-14:00",
+    "suggested_fix": "להעביר את A-ETH-08 של נועה ביום 2027-03-12 לשעה 10:00 (במקום 17:30), כי הספא פתוח 10:00-14:00 באותו יום. הניסיון fix2 עבר ומנקה את ההפרה.",
+    "change": {
+     "remove": "A-ETH-08",
+     "add": "A-ETH-08",
+     "date": "2027-03-12",
+     "start": "10:00",
+     "traveler_ids": [
+      "noa"
+     ]
+    }
+   }
+  ]
+ }
+}

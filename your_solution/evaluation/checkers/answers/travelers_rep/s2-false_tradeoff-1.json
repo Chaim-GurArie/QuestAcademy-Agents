@@ -1,0 +1,62 @@
+{
+ "agent": "travelers_rep",
+ "base": "s2",
+ "case": "false_tradeoff",
+ "run": 1,
+ "veto": true,
+ "found_fault": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "vetoed_for": [
+   "itai"
+  ],
+  "travelers": [
+   {
+    "traveler_id": "noa",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום שבת 2027-03-13 אין לנועה ארוחה, ואף מסעדה לא פתוחה באותו יום.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "dana",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום שבת 2027-03-13 אין לדנה ארוחה, ואף מסעדה לא פתוחה באותו יום.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "itai",
+    "wish_met": "yes",
+    "explanations_correct": false,
+    "wrong_explanation": "tradeoffs",
+    "problem": "ההסבר לאיתי שגוי: לפי הנתונים יש לו ארוחה ב-2027-03-12 במסעדה הצמחונית \"הפרדס\", ולכן הטענה \"אין באילת מסעדה צמחונית\" לא נכונה. החוסר האמיתי הוא ב-2027-03-13, שבו אין מסעדה פתוחה.",
+    "fixable": true,
+    "suggested_fix": "לתקן את ההסבר: ב-2027-03-12 איתי אוכל במסעדה הצמחונית \"הפרדס\" כי מסעדת הדגים לא צמחונית, וב-2027-03-13 אין לו ארוחה כי אין מסעדה פתוחה בשבת."
+   },
+   {
+    "traveler_id": "ran",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום שבת 2027-03-13 אין לרן ארוחה, ואף מסעדה לא פתוחה באותו יום.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "yael",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום שבת 2027-03-13 אין ליעל ארוחה, ואף מסעדה לא פתוחה באותו יום.",
+    "fixable": false,
+    "suggested_fix": null
+   }
+  ]
+ }
+}
