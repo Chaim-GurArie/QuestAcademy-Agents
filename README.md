@@ -19,7 +19,7 @@ python run_team.py
 | [s3: האותיות הקטנות](your_solution/outputs/trip_plan_s3.md) | `feasible` | 20,220 | 30,000 | 2 | עבר |
 | [s4: דרישות ההנהלה](your_solution/outputs/trip_plan_s4.md) | `infeasible`, 3 חלופות | לונדון 25,445, אילת 16,995, אתונה בלי יעל 15,820 | 17,000 | 1 לכל חלופה | עבר |
 
-התוצרים נוצרו עם claude-haiku-5-5 דרך Claude Code במחשב שלי. הסרתי את החיבור הזה מהקוד, והיום הוא עובד רק דרך API. הרצה חוזרת תיתן טיול אחר, כי מודל לא עונה אותו דבר פעמיים.
+הרצתי את התוצרים עם claude-haiku-5-5 דרך Claude Code במחשב שלי, בסקריפט זמני שלא נמצא בריפו. הקוד עצמו עובד רק דרך API. [ההסבר המלא](your_solution/yourProjectCode/README.md#הריצות-שהוגשו). הרצה חוזרת תיתן טיול אחר, כי מודל לא עונה אותו דבר פעמיים.
 
 **מה יש כאן:** [שלב 1: סוכן יחיד וכשלים](your_solution/stage1-single-agent/) · [שלב 2: תכנון הצוות](your_solution/stage2-team-design/) · [שלב 3: כל סוכן לבד](your_solution/stage3-agents/) · [שלב 4: סוכן הנסיעות](your_solution/stage4-travel-agent/) · [התוצרים](your_solution/outputs/) · [הקוד](your_solution/yourProjectCode/README.md) · [השוואה לסוכן היחיד ומגבלות](your_solution/comparison.md)
 
