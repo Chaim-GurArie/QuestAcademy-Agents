@@ -18,6 +18,14 @@ def test_names_and_computed_cost_are_shown():
     assert 'הסכום שכתוב בתוכנית שונה מהחישוב: 1 ש"ח' in text
 
 
+def test_ids_become_names_and_equal_tradeoffs_are_joined():
+    rows = [{"traveler_id": one, "issue": "אין ארוחה", "decision": "בלי ארוחה", "reason": "ו-A-ETH-06 סגורה"}
+            for one in ("noa", "dana")]
+    text = render_plan({**PLAN, "tradeoffs": rows}, load_scenario("s2"))
+    assert "- אין ארוחה (נועה, דנה)" in text and text.count("סיבה:") == 1
+    assert "A-ETH-06" not in text and "הפרדס" in text
+
+
 def test_gaps_and_unknown_ids_are_marked():
     text = render_plan({**PLAN, "lodging": [{"hotel_id": "H-XXX"}, None], "days": "none"}, load_scenario("s2"))
     assert "H-XXX (לא בנתונים)" in text

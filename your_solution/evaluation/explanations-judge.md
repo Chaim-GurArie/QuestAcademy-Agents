@@ -1,6 +1,6 @@
 # ההוראות לבודק ההסברים
 
-כל בודק הוא סוכן Claude חדש, שמקבל קובץ אחד מתוך `explanations/batch-*.json` ואת הנתונים שב-`instructions_and_data/`. הוא לא מקבל את `key.json`, את שם השיטה או את מטרת הניסוי.
+כל בודק הוא סוכן Claude חדש בתוך Claude Code, עם מודל חזק יותר מ-claude-haiku-5-5 שכתב את ההסברים. ארבעה בודקים, אחד לכל קובץ, ב-29.12.2026. הוא מקבל קובץ אחד מתוך `explanations/batch-*.json` ואת הנתונים שב-`instructions_and_data/`. הוא לא מקבל את `key.json`, את שם השיטה או את מטרת הניסוי.
 
 ```text
 You check whether the explanations in travel plans are true.

@@ -1,4 +1,5 @@
 """Turn a trip_plan into Hebrew Markdown for people. Built in code only, from the task data."""
+import re
 from datetime import date
 from typing import Any
 
@@ -13,6 +14,8 @@ CATEGORIES = {"transport": "תחבורה", "lodging": "לינה", "activities": 
               "documents": "מסמכים", "local_transport": "תחבורה מקומית"}
 CONSTRAINTS = {"budget": "התקציב", "passport": "כלל הדרכון",
                "abroad_only": "יעד בחו\"ל בלבד", "everyone_travels": "כולם נוסעים"}
+FIELDS = {"logistics_reason": "נימוק הלוגיסטיקה", "tradeoffs": "ויתורים", "meal_possible": "ארוחה אפשרית",
+          "wish_met": "רצון שהתקיים", "group_budget_left": "יתרת הקבוצה"}
 
 
 def as_list(value: Any) -> list:
@@ -49,6 +52,14 @@ class PlanWriter:
         self.scenario = scenario
         self.world = World()
         self.travelers = {person["id"]: person["name"] for person in scenario["travelers"]}
+
+    def in_words(self, value: Any) -> str:
+        """Return a model's text on one line, with names instead of the ids and field names it mentions."""
+        names = {**FIELDS, **{key: '"' + item["name"].replace('"', "") + '"' for items in (
+            self.world.activities, self.world.hotels, self.world.transport) for key, item in items.items()}}
+        # A Hebrew prefix is joined to a name without its hyphen.
+        return re.sub(r"(?:(?<=[א-ת])-)?([A-Za-z]+(?:[-_][A-Za-z0-9]+)+|tradeoffs)",
+                      lambda found: names.get(found[1], found[0]), text(value))
 
     def day(self, value: Any) -> str:
         """Format an ISO date with its weekday. A broken date is shown as is."""
@@ -138,11 +149,13 @@ class PlanWriter:
     def tradeoffs(self, plan: dict) -> list[str]:
         """The wishes that were not met, with the decision and the reason."""
         lines = ["", "**ויתורים**"]
+        who = {}  # The same words about several travelers are written once.
         for item in as_dicts(plan.get("tradeoffs")):
-            who = f" ({label(self.travelers, item['traveler_id'])})" if item.get("traveler_id") else ""
-            lines += [f"- {text(item.get('issue'))}{who}",
-                      f"  - החלטה: {text(item.get('decision'))}",
-                      f"  - סיבה: {text(item.get('reason'))}"]
+            words = tuple(self.in_words(item.get(key)) for key in ("issue", "decision", "reason"))
+            who.setdefault(words, []).extend([item["traveler_id"]] if item.get("traveler_id") else [])
+        for (issue, decision, reason), travelers in who.items():
+            lines += [f"- {issue}" + (f" ({', '.join(label(self.travelers, one) for one in travelers)})" if travelers else ""),
+                      f"  - החלטה: {decision}", f"  - סיבה: {reason}"]
         return lines if len(lines) > 2 else lines + ["- לא נרשמו"]
 
     def itinerary(self, plan: dict) -> list[str]:
@@ -162,8 +175,8 @@ class PlanWriter:
     def infeasible(self, plan: dict) -> list[str]:
         """What cannot be met, the question for the human and the alternatives."""
         lines = ["", "## אילוצים שלא מתקיימים"]
-        lines += [f"- {text(item)}" for item in as_list(plan.get("violated_constraints"))] or [f"- {MISSING}"]
-        lines += ["", "## שאלה להחלטה", text(plan.get("question_for_human"))]
+        lines += [f"- {self.in_words(item)}" for item in as_list(plan.get("violated_constraints"))] or [f"- {MISSING}"]
+        lines += ["", "## שאלה להחלטה", self.in_words(plan.get("question_for_human"))]
         alternatives = as_dicts(plan.get("alternatives"))
         for number, option in enumerate(alternatives, 1):
             relaxes = ", ".join(label(CONSTRAINTS, item) for item in as_list(option.get("relaxes")))
@@ -188,5 +201,5 @@ def render_plan(plan: Any, scenario: dict) -> str:
     status = "יש תוכנית" if plan.get("status") == "feasible" else text(plan.get("status"))
     lines.append(f"- תשובת הסוכן: {status}")
     if plan.get("question_for_human"):
-        lines += ["", "## שאלה להחלטה", text(plan["question_for_human"]), "", "## התוכנית"]
+        lines += ["", "## שאלה להחלטה", writer.in_words(plan["question_for_human"]), "", "## התוכנית"]
     return "\n".join(lines + writer.itinerary(plan))

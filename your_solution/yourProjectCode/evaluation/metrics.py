@@ -17,7 +17,8 @@ NAMES = {"single": "1. סוכן יחיד, כמו שהוגש", "facts": "2. סו�
          "facts_checks": "3. סוכן יחיד, דף עובדות ובדיקות קוד", "team": "4. הצוות"}
 WISHES = {"טבע": "nature", "חיי לילה": "nightlife", "תרבות": "culture", "מנוחה": "relax"}  # quiet is about the hotel
 QUALITY = {"errors": "שגיאות בבודק הרשמי", "status_wrong": "סטטוס לא נכון", "empty_days": "ימים מלאים בלי כלום",
-           "missed_meals": "ימים מלאים בלי ארוחה אפשרית", "missed_edge_meals": "יום ראשון או אחרון בלי ארוחה אפשרית",
+           "missed_meals": "ימים מלאים בלי ארוחה אפשרית", "no_meal_days": "ימים מלאים בלי ארוחה, מכל סיבה",
+           "missed_edge_meals": "יום ראשון או אחרון בלי ארוחה אפשרית",
            "last_day_unused": "מטיילים בלי תוכנית ביום האחרון", "repeats": "פעילויות שחזרו אצל אותו מטייל",
            "wishes_unmet": "רצונות שלא התקיימו"}
 PRICE = {"cost": "עלות הטיול (ש\"ח)", "calls": "קריאות למודל", "input_tokens": "טוקנים בקלט",
@@ -39,6 +40,7 @@ def measure_trip(plan: dict, scenario: dict, relaxes: list) -> Counter:
     return Counter(
         empty_days=sum(len(row["empty_full_days"]) for row in facts),
         missed_meals=sum(day["meal_possible"] for row in facts for day in row["full_days_without_meal"]),
+        no_meal_days=sum(len(row["full_days_without_meal"]) for row in facts),
         missed_edge_meals=sum(len(row["first_or_last_day_without_meal"]) for row in facts),
         last_day_unused=len(scenario["travelers"]) - len(active),
         repeats=sum(count > 1 for count in done.values()), wishes_unmet=unmet,
