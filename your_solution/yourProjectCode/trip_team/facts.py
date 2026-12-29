@@ -66,6 +66,13 @@ def shown(person: dict, fields: list[str]) -> dict:
     return {"max_steps_per_place" if key == "max_steps" else key: person[key] for key in fields}
 
 
+def hotel_of(plan: dict, one: str) -> dict:
+    """Return what matters for a wish about the traveler's hotel: its name, if it is quiet, and its notes."""
+    hotel = next(World().hotels[stay["hotel_id"]] for stay in plan["lodging"]
+                 for room in stay["rooms"] if one in room["traveler_ids"])
+    return {key: hotel[key] for key in ("name", "quiet", "notes")}
+
+
 def splits(people: list[str], most: int) -> Iterator[list[tuple]]:
     """Yield every way to split the people into rooms of up to most people."""
     if not people:

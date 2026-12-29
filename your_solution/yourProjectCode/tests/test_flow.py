@@ -1,5 +1,6 @@
 """Tests of the whole team with a fake model: the order, the rounds, the final gate and the outputs."""
 import json
+from datetime import date, timedelta
 
 import pytest
 
@@ -8,14 +9,14 @@ from conftest import ALL, APPROVE, CHECK_ALL, edit, made_up, person, step
 from trip_team import llm
 from trip_team.agents.rules_checker import NO_FIX
 from trip_team.agents.travel_agent import route_veto
-from trip_team.flow import Job, Team, TeamError, Version, final_gate, fixes_work_together
+from trip_team.flow import Job, Team, TeamError, Version, final_gate, finish, fixes_work_together
 from trip_team.official import validate, validate_trace
 from trip_team.readable import render_plan
 from trip_team.trace import Trace
 from trip_team.world import load_scenario
 
 CLEAN = [CHECK_ALL, APPROVE]
-VEGETARIAN, MEAT = "A-ETH-06", "A-ETH-09"
+VEGETARIAN, MEAT, FREE = "A-ETH-06", "A-ETH-09", "A-LON-04"
 
 
 def room(hotel: str, *guests: str) -> dict:
@@ -229,17 +230,25 @@ def test_a_problem_that_cannot_be_fixed_is_a_tradeoff(model):
 
 # No legal plan
 
-def alternative(rooms: list, city: str, *days: tuple) -> list:
-    return [bookings(rooms, city), visits(*days), *CLEAN]
+def meals(food: str, going: list = ALL, first: str = "2027-03-08") -> dict:
+    """Return an itinerary with one shared meal on each of the three full days."""
+    day = date.fromisoformat(first)
+    return visits(*[(str(day + timedelta(days=number)), food, "13:00", going) for number in range(3)])
 
 
-LONDON = alternative([room("H-LON-1", "noa"), room("H-LON-1", "dana", "yael"), room("H-LON-3", "itai", "ran")], "LON",
-                     ("2027-03-08", "A-LON-05", "13:00", ALL))
-EILAT = alternative(ROOMS, "ETH", ("2027-03-08", VEGETARIAN, "13:00", ALL))
+def alternative(rooms: list, city: str, food: str, going: list = ALL, first: str = "2027-03-08") -> list:
+    """Return the answers of one alternative that every checker approves."""
+    happy = tuple(one for one in ("noa", "itai") if one in going)
+    return [bookings(rooms, city), meals(food, going, first), *CLEAN, review(going, wishes=happy)]
+
+
+LONDON_ROOMS = [room("H-LON-1", "noa"), room("H-LON-1", "dana", "yael"), room("H-LON-3", "itai", "ran")]
+LONDON = alternative(LONDON_ROOMS, "LON", FREE)  # Three meals would put Ran over his cap.
+EILAT = alternative(ROOMS, "ETH", VEGETARIAN)
 WITHOUT_YAEL = [one for one in ALL if one != "yael"]
-ATHENS = alternative([room("H-ATH-2", one) for one in WITHOUT_YAEL], "ATH",
-                     ("2027-03-08", "A-ATH-06", "13:00", WITHOUT_YAEL))
-QUESTION = {"question_for_human": "לחרוג מהתקציב בלונדון, להישאר באילת או לנסוע לאתונה בלי יעל?"}
+ATHENS_ROOMS = [room("H-ATH-2", one) for one in WITHOUT_YAEL]
+ATHENS = alternative(ATHENS_ROOMS, "ATH", "A-ATH-06", WITHOUT_YAEL)
+QUESTION = {"question_for_human": "לחרוג מהתקציב בלונדון (נועה, דנה, איתי, רן), להישאר באילת או לנסוע לאתונה בלי יעל?"}
 
 
 def test_an_infeasible_scenario_ends_with_a_question(model):
@@ -251,7 +260,7 @@ def test_an_infeasible_scenario_ends_with_a_question(model):
         ("LON", ["budget"]), ("ETH", ["abroad_only"]), ("ATH", ["everyone_travels"])]
     assert "yael" not in plan["alternatives"][2]["traveler_ids"]
     assert events[-1]["action"] == "escalate" and events[-1]["summary"] == QUESTION["question_for_human"]
-    assert "travelers_rep" not in {event["agent"] for event in events}
+    assert answers(events).count(("travelers_rep", "approve", 1)) == 3
 
 
 def test_an_alternative_that_fails_does_not_lose_the_others(model):
@@ -264,9 +273,35 @@ def test_an_alternative_that_fails_does_not_lose_the_others(model):
     assert any("503 overloaded" in str(event.get("technical_failures")) for event in events)
 
 
+def test_an_unmet_wish_in_an_alternative_is_a_tradeoff_and_reaches_the_question(model):
+    noisy = {"wish_met": "no", "problem": "המלון של נועה לא שקט", "fixable": False}
+    athens = [*ATHENS[:-1], review(WITHOUT_YAEL, noa=noisy)]
+    prompts = model(*LONDON, *EILAT, *athens, QUESTION)
+    plan, _ = run(load_scenario("s4"))
+    assert [row["issue"] for row in plan["alternatives"][2]["tradeoffs"]] == [noisy["problem"]]
+    asked = json.loads(prompts[-1])["alternatives"]
+    assert asked[2]["travelers_lose"] == {"נועה": [f"רצון שלא התקיים: {noisy['problem']}"]}
+    assert asked[0]["travelers_lose"]["רן"] == ["3 ימים מלאים בלי ארוחה"]
+
+
+def test_a_day_on_which_no_meal_is_possible_is_a_tradeoff():
+    facts = [{"id": "ran", "full_days_without_meal": [{"date": "2027-03-08", "meal_possible": False},
+                                                      {"date": "2027-03-09", "meal_possible": True}]}]
+    version = Version(1, {}, {}, {"tradeoffs": []}, [], review(["ran"], wishes=()), [], facts=facts)
+    [row] = finish(version)["tradeoffs"]
+    assert row["traveler_id"] == "ran" and "2027-03-08" in row["issue"] and "2027-03-09" not in row["issue"]
+
+
+def test_an_alternative_is_fixed_after_a_veto_of_the_representative(model):
+    london = [*LONDON[:-1], review(noa=BORED), order("itinerary"), *LONDON[1:]]
+    model(*london, *EILAT, *ATHENS, QUESTION)
+    _, events = run(load_scenario("s4"))
+    assert ("travelers_rep", "veto", 1) in answers(events) and ("travelers_rep", "approve", 2) in answers(events)
+
+
 def test_a_fix_of_an_alternative_knows_what_it_gives_up(model):
-    failed = [LONDON[0], visits(("2027-03-08", "A-LON-99", "13:00", ALL))]
-    failed[1]["activities"][0].update(activity_id="A-LON-05", start="03:00")
+    failed = [LONDON[0], meals(FREE)]
+    failed[1]["activities"][0]["start"] = "03:00"
     prompts = model(*failed, CHECK_ALL, TRY, veto(1), order("itinerary"), *LONDON[1:], *EILAT, *ATHENS, QUESTION)
     run(load_scenario("s4"))
     assert "שמוותרת על האילוץ" in prompts[5] and "שמוותרת על האילוץ" in json.loads(prompts[6])["veto_instruction"]
@@ -274,9 +309,9 @@ def test_a_fix_of_an_alternative_knows_what_it_gives_up(model):
 
 def test_three_failed_rounds_end_with_alternatives(model):
     failed = [week(MEAT), CHECK_ALL, TRY, veto(3)]
-    eilat = alternative(ROOMS, "ETH", ("2027-03-22", VEGETARIAN, "13:00", ALL))
-    london = [LONDON[0], visits(("2027-03-22", "A-LON-05", "13:00", ALL)), *CLEAN]
-    athens = [ATHENS[0], visits(("2027-03-22", "A-ATH-06", "13:00", WITHOUT_YAEL)), *CLEAN]
+    eilat = alternative(ROOMS, "ETH", VEGETARIAN, first="2027-03-22")
+    london = alternative(LONDON_ROOMS, "LON", FREE, first="2027-03-22")
+    athens = alternative(ATHENS_ROOMS, "ATH", "A-ATH-06", WITHOUT_YAEL, first="2027-03-22")
     model(bookings(ROOMS), *failed, order("itinerary"), *failed, order("itinerary"), *failed, *eilat, *london, *athens, QUESTION)
     plan, events = run(S3)
     assert plan["status"] == "infeasible"
@@ -284,8 +319,8 @@ def test_three_failed_rounds_end_with_alternatives(model):
     assert max(event["round"] for event in events) == 3
 
 
-ONE_ALTERNATIVE = [bookings([room("H-ATH-2", "p2")], "ATH"), visits(("2027-04-05", "A-ATH-06", "13:00", ["p2"])),
-                   *CLEAN]
+ONE_ALTERNATIVE = [bookings([room("H-ATH-2", "p2")], "ATH"), meals("A-ATH-06", ["p2"], "2027-04-05"),
+                   *CLEAN, review(["p2"])]
 
 
 def test_too_few_alternatives_is_an_error(model):
@@ -387,6 +422,7 @@ def test_the_command_writes_the_plan_the_trace_and_the_log(model, folders):
         "trace_s3.json", "trip_plan_s3.json", "trip_plan_s3.md"]
     row = json.loads((folders / "runs/s3/runs.jsonl").read_text(encoding="utf-8"))
     assert row["success"] and row["input_tokens"] == 50
+    assert (row["provider"], row["model"]) == ("fake", "fake-model")  # The model that answered, not the one in .env.
     assert len((folders / "runs/s3/events.jsonl").read_text(encoding="utf-8").splitlines()) > 5
 
 

@@ -9,8 +9,10 @@ from trip_team.world import REPO
 ORDER = {"send_to": "itinerary", "instruction": "להחליף את A-ETH-05 במסעדה צמחונית"}
 TO_LOGISTICS = {"send_to": "logistics", "instruction": "לתקן את הנימוק"}
 FALSE_REASON = {"wrong_explanation": "logistics_reason"}
-ALTERNATIVES = [{"number": 1, "destination": "לונדון", "stays_home": [], "over_personal_cap_by": {"רן": 510}, "total": 21305},
-                {"number": 2, "destination": "אתונה", "stays_home": ["יעל"], "over_personal_cap_by": {}, "total": 9000}]
+ALTERNATIVES = [{"number": 1, "destination": "לונדון", "stays_home": [], "over_personal_cap_by": {"רן": 510},
+                 "travelers_lose": {}, "total": 21305},
+                {"number": 2, "destination": "אתונה", "stays_home": ["יעל"], "over_personal_cap_by": {},
+                 "travelers_lose": {}, "total": 9000}]
 QUESTION = {"question_for_human": "לונדון ב-21,305, עם חריגה של רן, או אתונה בלי יעל ב-9,000?"}
 
 

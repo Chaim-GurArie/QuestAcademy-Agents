@@ -11,7 +11,7 @@ from pydantic import Field
 from ..checks import apply_change, check_structure
 from ..checks.plan_reader import PlanReader, to_clock
 from ..checks.rules import hotel_time, open_hours
-from ..facts import shown
+from ..facts import hotel_of, shown
 from ..official import compute_cost
 from ..world import World
 from .base import AGENTS, Form, Result, WrongStep, run_agent
@@ -73,7 +73,9 @@ def build_input(bookings: dict, scenario: dict, previous: Optional[dict] = None,
     for person in scenario["travelers"]:
         cap = person["personal_budget_ils"]
         left = None if cap is None else cap - cost["per_traveler"][person["id"]]
-        travelers.append({**shown(person, TRAVELER_FIELDS), "personal_budget_left": left})
+        travelers.append({**shown(person, TRAVELER_FIELDS), "personal_budget_ils": cap,
+                          "personal_money_left_after_bookings": left,
+                          "hotel": hotel_of(bookings, person["id"])})
     given = {
         "destination": bookings["destination"],
         "days": free_days(bookings, scenario),

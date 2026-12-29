@@ -5,6 +5,7 @@ explanations, and suggests the fixes.
 """
 from collections import Counter
 from datetime import date
+from math import inf
 from typing import Iterable, Literal, Optional
 
 from pydantic import Field
@@ -12,7 +13,7 @@ from pydantic import Field
 from ..checks import check_access
 from ..checks.plan_reader import PlanReader, to_clock, to_minutes
 from ..checks.rules import FIXED_DEPARTURE, check_hours, open_hours
-from ..facts import destination_facts, running_transport, shown
+from ..facts import destination_facts, hotel_of, running_transport, shown
 from ..official import compute_cost
 from ..world import World
 from .base import AGENTS, ROUNDS, Form, Result, WrongStep, run_agent
@@ -26,7 +27,7 @@ MANY_TIMES = 3  # doing an activity this many times is a repetition
 class Row(Form):
     """What the model says about one traveler."""
     traveler_id: str
-    wish_met: Literal["yes", "no", "not_relevant"] = Field(description="not_relevant רק למי שאין לו רצונות")
+    wish_met: Literal["yes", "no", "not_relevant"] = Field(description="yes רק אם כל הרצונות שלו התקיימו. not_relevant רק למי שאין לו רצונות")
     explanations_correct: bool = Field(
         description="האם כל ההסברים שנוגעים למטייל נכונים. טעות בהסבר כללי נרשמת אצל המטייל הראשון ברשימה")
     wrong_explanation: Optional[Literal["logistics_reason", "tradeoffs"]] = Field(
@@ -43,10 +44,11 @@ class Review(Form):
     travelers: list[Row] = Field(description="שורה אחת לכל מטייל")
 
 
-def traveler_facts(plan: dict, scenario: dict) -> list[dict]:
+def traveler_facts(plan: dict, scenario: dict, relaxes: Iterable[str] = ()) -> list[dict]:
     """Count what each traveler gets.
 
     Something is possible on a day if it is open, suits the traveler and fits the money that is left.
+    relaxes lists the rules that an alternative gives up. Without the group budget, only the cap limits.
     first_or_last_day_without_meal has only days on which a meal was possible.
     forgotten means a full day with no plan although something was possible, or fewer than half of
     the activities of the busiest traveler.
@@ -69,8 +71,8 @@ def traveler_facts(plan: dict, scenario: dict) -> list[dict]:
     def affordable(person: dict, day: date) -> list[dict]:
         """Return the possible activities that also fit the money that is left."""
         cap = person["personal_budget_ils"]
-        left = scenario["group_budget_ils"] - cost["total"]
-        if cap is not None:
+        left = inf if "budget" in relaxes else scenario["group_budget_ils"] - cost["total"]
+        if cap is not None and "personal_budget" not in relaxes:
             left = min(left, cap - spent[person["id"]])
         return [item for item in possible(person, day) if item["price_pp"] <= left]
 
@@ -90,6 +92,7 @@ def traveler_facts(plan: dict, scenario: dict) -> list[dict]:
         cap = person["personal_budget_ils"]
         rows.append({
             **shown(person, TRAVELER_FIELDS),
+            "hotel": hotel_of(plan, one),
             "activity_count": len(mine),
             "empty_full_days": [{"date": str(day), "something_possible": bool(affordable(person, day))}
                                 for day in empty],
@@ -104,7 +107,7 @@ def traveler_facts(plan: dict, scenario: dict) -> list[dict]:
             "activities_not_done_yet": sorted(options - set(fun)),
             "spent": spent[one],
             "personal_budget_ils": cap,
-            "personal_budget_left": None if cap is None else cap - spent[one],
+            "personal_money_left": None if cap is None else cap - spent[one],
         })
     busiest = max(row["activity_count"] for row in rows)
     for row in rows:
@@ -130,15 +133,17 @@ def money_before(plan: dict, scenario: dict) -> dict:
     spent = {person["id"]: cost["per_traveler"][person["id"]] for person in scenario["travelers"]}
     return {"total": cost["total"], "group_budget_left": scenario["group_budget_ils"] - cost["total"],
             "spent": spent,
-            "personal_budget_left": {person["id"]: person["personal_budget_ils"] - spent[person["id"]]
+            "personal_money_left": {person["id"]: person["personal_budget_ils"] - spent[person["id"]]
                                      for person in scenario["travelers"] if person["personal_budget_ils"] is not None}}
 
 
-def build_input(plan: dict, scenario: dict, reason: str, round_number: int, relaxes: Iterable[str] = ()) -> dict:
+def build_input(plan: dict, scenario: dict, reason: str, round_number: int, relaxes: Iterable[str] = (),
+                note: Optional[str] = None) -> dict:
     """Return the plan, its explanations and the facts to compare them with.
 
     The logistics agent wrote its reason before the activities were chosen, so its sums are given too.
     Passport problems are included only if an explanation mentions a passport.
+    note says what an alternative gives up.
     """
     world = World()
     allowed = scenario["destinations_allowed"]
@@ -151,9 +156,10 @@ def build_input(plan: dict, scenario: dict, reason: str, round_number: int, rela
         row["blocked_by"] = [rule["message"] for rule in row["blocked_by"] if passports or rule["code"] != "passport"]
     return {
         "round": round_number,
+        **({"alternative": note} if note else {}),
         "group_budget_ils": scenario["group_budget_ils"],
         "budget": plan["budget"],
-        "travelers": traveler_facts(plan, scenario),
+        "travelers": traveler_facts(plan, scenario, relaxes),
         "plan": {key: plan[key] for key in ("destination", "transport", "lodging", "days")},
         "explanations": explanations,
         "destination_facts": facts,
@@ -164,12 +170,13 @@ def build_input(plan: dict, scenario: dict, reason: str, round_number: int, rela
     }
 
 
-def review_plan(plan: dict, scenario: dict, reason: str, round_number: int, relaxes: Iterable[str] = ()) -> Result:
+def review_plan(plan: dict, scenario: dict, reason: str, round_number: int, relaxes: Iterable[str] = (),
+                note: Optional[str] = None) -> Result:
     """Run the agent on a full plan that the rules checker approved.
 
     reason is the logistics agent's explanation. Raises LLMError if there is no valid answer.
     """
-    given = build_input(plan, scenario, reason, round_number, relaxes)
+    given = build_input(plan, scenario, reason, round_number, relaxes, note)
 
     def handle(review: Review) -> tuple[dict, None]:
         check_rows(review.travelers, given["travelers"])

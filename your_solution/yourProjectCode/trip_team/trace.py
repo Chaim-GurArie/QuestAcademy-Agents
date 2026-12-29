@@ -29,6 +29,7 @@ class Trace:
         self.events = []
         self.round = 1
         self.usage = []
+        self.answered_by = {}  # (provider, model) of every answer, in order
 
     def add(self, agent: str, to: str, action: str, summary: str, **extra: Any) -> None:
         """Add one event with the current time and round."""
@@ -51,6 +52,7 @@ class Trace:
                      **self.numbers(start, error.usage), technical_failures=self.lines([*error.failures, str(error)]))
             raise
         self.usage.append(result.usage)
+        self.answered_by[result.provider, result.model] = True
         self.add(agent, to, *describe(result.output), **self.numbers(start, result.usage),
                  tool_calls=[brief(call) for call in result.tool_calls], corrections=self.lines(result.corrections), technical_failures=self.lines(result.failures))
         return result.output

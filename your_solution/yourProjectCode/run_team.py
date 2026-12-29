@@ -34,7 +34,8 @@ def run_scenario(scenario: dict) -> bool:
         traceback.print_exc()
         problem = f"Unexpected {type(error).__name__}: {error}"
     target = Target.from_env("PRIMARY")
-    run = save_run(RUNS / name, target.provider_name, target.model, plan,
+    providers, models = zip(*(trace.answered_by or [(target.provider_name, target.model)]))
+    run = save_run(RUNS / name, ", ".join(dict.fromkeys(providers)), ", ".join(dict.fromkeys(models)), plan,
                    validator_errors=None if plan is None else validate(plan, scenario),
                    technical_error=problem, usage=Usage.total(trace.usage), events=trace.events)
     seconds = round(time.monotonic() - start)

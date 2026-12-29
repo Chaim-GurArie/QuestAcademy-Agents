@@ -75,7 +75,7 @@ def test_the_money_that_is_left():
     given = build_input(bookings(), load_scenario("s2"))
     # Flights 2,800 and lodging 9,600 of 17,500. Ran: 560 + 1,800 of 3,200.
     assert given["group_budget_left"] == 5100
-    assert {row["id"]: row["personal_budget_left"] for row in given["travelers"]} == {
+    assert {row["id"]: row["personal_money_left_after_bookings"] for row in given["travelers"]} == {
         "noa": None, "dana": None, "itai": None, "ran": 840, "yael": None}
 
 

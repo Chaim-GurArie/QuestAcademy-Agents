@@ -31,7 +31,8 @@ class Orders(Form):
 
 class Question(Form):
     """What the human has to decide between the alternatives."""
-    question_for_human: str = Field(description="שאלה אחת, שמסבירה על מה מוותרים בכל חלופה ומי נשאר בבית")
+    question_for_human: str = Field(description="שאלה אחת, שמסבירה על מה מוותרים בכל חלופה, מי נשאר בבית "
+                                                "ומה מפסיד כל מטייל לפי travelers_lose")
 
 
 class DisputeQuestion(Form):
@@ -82,9 +83,11 @@ def ask_human(problems: list[str], alternatives: list[dict], trip: dict) -> Resu
     def handle(question: Question) -> tuple[dict, None]:
         text = question.question_for_human
         missing = {name for row in alternatives
-                   for name in (row["destination"], *row["stays_home"], *row["over_personal_cap_by"]) if name not in text}
+                   for name in (row["destination"], *row["stays_home"], *row["over_personal_cap_by"],
+                                *row["travelers_lose"]) if name not in text}
         if missing:
-            raise WrongStep(f"השאלה צריכה להזכיר כל חלופה: היעד, מי נשאר בבית ומי חורג מהתקרה האישית. "
+            raise WrongStep(f"השאלה צריכה להזכיר כל חלופה: היעד, מי נשאר בבית, מי חורג מהתקרה האישית "
+                            f"ומה מפסיד כל מטייל שמופיע ב-travelers_lose. "
                             f"חסר: {', '.join(sorted(missing))}")
         check_question(text, given)
         return question.model_dump(), None

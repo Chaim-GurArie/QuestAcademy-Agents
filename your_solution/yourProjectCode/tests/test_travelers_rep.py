@@ -45,7 +45,7 @@ def test_facts_of_each_traveler():
     assert (first["activity_count"], second["activity_count"]) == (4, 3)
     assert first["done_three_times_or_more_except_meals"] == {}
     assert first["full_days_without_meal"] == [{"date": "2027-04-05", "meal_possible": True}]
-    assert first["personal_budget_left"] == 9000 - first["spent"] and second["personal_budget_left"] is None
+    assert first["personal_money_left"] == 9000 - first["spent"] and second["personal_money_left"] is None
     assert "A-ATH-03" in first["activities_not_done_yet"] and "A-ATH-04" not in first["activities_not_done_yet"]
     assert not first["forgotten"] and not second["forgotten"]
 
@@ -210,4 +210,4 @@ def test_the_sums_of_the_logistics_reason_are_from_before_the_activities():
         "money_before_activities_were_chosen"]
     assert money["total"] == compute_cost({**plan, "days": []}, SCENARIO)["total"]
     assert money["group_budget_left"] == 17500 - money["total"]
-    assert money["personal_budget_left"] == {"ran": 3200 - money["spent"]["ran"]}
+    assert money["personal_money_left"] == {"ran": 3200 - money["spent"]["ran"]}

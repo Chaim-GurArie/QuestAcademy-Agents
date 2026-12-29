@@ -51,6 +51,7 @@ def build_input(scenario: dict, facts: list[dict], previous: Optional[dict] = No
         "travelers": [shown(person, TRAVELER_FIELDS) for person in scenario["travelers"]],
         "destination_facts": facts,
         "transport": {city: running_transport(scenario, city) for city in legal},
+        "not_shown_to_you": left_out(scenario),
         "hotels": [hotel for hotel in World().hotels.values() if hotel["city"] in legal],
     }
     if previous:
@@ -58,6 +59,15 @@ def build_input(scenario: dict, facts: list[dict], previous: Optional[dict] = No
     elif instruction:
         given["instruction"] = instruction
     return given
+
+
+def left_out(scenario: dict) -> str:
+    """Say which options the code did not give the agent, so that it does not call one the only option."""
+    text = ("יש עוד נסיעות. הקוד הסיר כל נסיעה שיש לידה נסיעה אחרת שלא יקרה ממנה, "
+            "לא מקצרת את הזמן ביעד, וטובה ממנה באחד מהשניים")
+    if len(scenario["destinations_allowed"]) == 1:
+        text += ". יש עוד יעדים, והם נבדקים בחלופות אחרות"
+    return text
 
 
 def choose_bookings(scenario: dict, relaxes: Iterable[str] = (), previous: Optional[dict] = None,

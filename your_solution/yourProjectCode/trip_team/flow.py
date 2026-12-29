@@ -50,6 +50,7 @@ class Version:
     review: Optional[dict]
     forgotten: list[str]
     stopped: bool = False
+    facts: list[dict] = field(default_factory=list)  # what the code counted for each traveler
 
     @property
     def accepted(self) -> bool:
@@ -189,21 +190,20 @@ class Team:
             "itinerary", lambda: itinerary.choose_activities(plan, job.scenario, previous, instruction), describe)
 
     def check(self, job: Job, bookings: dict, activities: dict) -> Version:
-        """Ask the rules checker, and then the travelers' representative if the plan is legal.
-
-        An alternative is checked for rules only.
-        """
+        """Ask the rules checker, and then the travelers' representative if the plan is legal."""
         plan = itinerary.build_plan(logistics.build_plan(bookings, job.scenario), activities, job.scenario)
-        number, review, forgotten = self.trace.round, None, []
+        number, review, facts = self.trace.round, None, []
         self.send("rules_checker", "propose", "תוכנית מלאה. האם היא מותרת?")
         rules = self.trace.call("rules_checker", lambda: check_rules(plan, self.scenario, job.relaxes), describe_rules)
-        if not rules["violations"] and not job.relaxes:
+        if not rules["violations"]:
             self.send("travelers_rep", "propose", "התוכנית מותרת. האם היא הוגנת וההסברים נכונים?")
             review = self.trace.call(
-                "travelers_rep", lambda: travelers_rep.review_plan(plan, job.scenario, bookings["reason"], number),
+                "travelers_rep", lambda: travelers_rep.review_plan(plan, job.scenario, bookings["reason"], number,
+                                                                  job.relaxes, job.note),
                 describe_review)
-            forgotten = [row["id"] for row in travelers_rep.traveler_facts(plan, job.scenario) if row["forgotten"]]
-        return Version(number, bookings, activities, plan, rules["violations"], review, forgotten)
+            facts = travelers_rep.traveler_facts(plan, job.scenario, job.relaxes)
+        return Version(number, bookings, activities, plan, rules["violations"], review,
+                       [row["id"] for row in facts if row["forgotten"]], facts=facts)
 
     # The human decides
 
@@ -238,7 +238,7 @@ class Team:
                     continue
                 if not best.violations:
                     plan = finish(best)
-                    built.append({**option, "plan": {**plan, "relaxes": official(option["relaxes"]),
+                    built.append({**option, "losses": losses(best), "plan": {**plan, "relaxes": official(option["relaxes"]),
                                                      "tradeoffs": plan["tradeoffs"] + self.over_caps(plan)}})
             if len(built) == MOST_ALTERNATIVES:
                 break
@@ -294,7 +294,8 @@ def describe_option(number: int, option: dict, scenario: dict) -> dict:
             "stays_home": [names[one] for one in option["left_out"]],
             "total": cost["total"], "group_budget": scenario["group_budget_ils"],
             "over_group_budget_by": max(0, cost["total"] - scenario["group_budget_ils"]),
-            "over_personal_cap_by": over}
+            "over_personal_cap_by": over,
+            "travelers_lose": option["losses"]}
 
 
 def fixes_work_together(version: Version, job: Job) -> Optional[bool]:
@@ -312,15 +313,40 @@ def fixes_work_together(version: Version, job: Job) -> Optional[bool]:
     return not broken_rules(plan, job.scenario, job.relaxes)
 
 
+def losses(version: Version) -> dict[str, list[str]]:
+    """Return what each traveler loses in a plan, by name. Travelers who lose nothing are left out."""
+    unmet = {row["traveler_id"]: row["problem"] for row in version.review["travelers"] if row["wish_met"] == "no"}
+    found = {}
+    for row in version.facts:
+        lines = [f"רצון שלא התקיים: {unmet[row['id']]}"] if row["id"] in unmet else []
+        for key, text in (("full_days_without_meal", "בלי ארוחה"), ("empty_full_days", "בלי שום תוכנית")):
+            if row[key]:
+                lines.append(f"{len(row[key])} ימים מלאים {text}")
+        if lines:
+            found[row["name"]] = lines
+    return found
+
+
 def finish(version: Version) -> dict:
-    """Return the plan, with every problem that was not solved written as a tradeoff."""
+    """Return the plan, with every problem that was not solved written as a tradeoff.
+
+    A full day on which no meal was possible is added by the code if nobody wrote about that traveler.
+    """
     explained = {row["traveler_id"] for row in version.plan["tradeoffs"]}
     rows = version.review["travelers"] if version.review else []
     added = [{"traveler_id": row["traveler_id"], "issue": row["problem"],
               "decision": "הטעות היא בנימוק של הלוגיסטיקה ביומן הריצה, והתוכנית עצמה לא השתנתה"
               if row["wrong_explanation"] == "logistics_reason" else "נשאר כך בתוכנית",
               "reason": unsolved_reason(version) if row["fixable"] else "אי אפשר לתקן את זה עם האפשרויות הקיימות"}
-             for row in rows if row["problem"] and (row["fixable"] or row["traveler_id"] not in explained)]
+             for row in rows if row["problem"] and (
+                 row["fixable"] or row["wish_met"] == "no" or row["traveler_id"] not in explained)]
+    explained |= {row["traveler_id"] for row in added}
+    for row in version.facts:
+        days = [day["date"] for day in row["full_days_without_meal"] if not day["meal_possible"]]
+        if days and row["id"] not in explained:
+            added.append({"traveler_id": row["id"], "issue": f"אין ארוחה בתאריכים {', '.join(days)}",
+                          "decision": "נשאר כך בתוכנית",
+                          "reason": "אין באותם ימים מסעדה פתוחה שמתאימה למטייל ולכסף שנשאר"})
     return {**version.plan, "tradeoffs": version.plan["tradeoffs"] + added}
 
 
