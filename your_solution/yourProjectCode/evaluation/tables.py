@@ -30,6 +30,7 @@ LABELS = {"no_meal_days": "ימים מלאים בלי ארוחה, מכל סיב�
           "wishes_unmet": "רצונות שלא התקיימו", "repeats": "פעילויות שחזרו אצל אותו מטייל", "cost": "עלות הטיול (ש\"ח)",
           "calls": "קריאות למודל", "seconds": "שניות"}
 MODELS = ["Sonnet", "Opus"]
+COUNTED = ["empty_day", "no_meal", "three_times"]  # Faults that are already a number in the input of the representative.
 
 
 def table(head: list, rows: list) -> str:
@@ -135,6 +136,11 @@ def explanations_table() -> str:
                                    for one in SHORT]]])
 
 
+def failed(condition: str) -> dict:
+    """Return 1 for each run that did not pass the official validator and 0 for the others, by scenario."""
+    return {name: [int(row is None or row["errors"] > 0) for row in runs(condition, [name])] for name in TESTED}
+
+
 def tests_table() -> str:
     """The three hypotheses of the addendum, corrected by Holm, and one check on runs that were not seen before."""
     every, late = range(1, 6), range(4, 6)
@@ -147,22 +153,29 @@ def tests_table() -> str:
         fixed[row[0]] = highest
     late_row = ["א, רק ריצות 4 ו-5", "4 מול 1", "ימים בלי ארוחה",
                 *compare(by_scenario("team", "no_meal_days", late), by_scenario("single", "no_meal_days", late))]
+    added = [["נוסף אחרי הביקורת", f"4 מול {number}", "ריצות שנכשלו בבודק", *compare(failed("team"), failed(one))]
+             for number, one in ((3, "facts_checks"), (1, "single"))]
     return table(["השערה", "השוואה", "מדד", "תרחישים שבהם הצוות טוב יותר / שווה / פחות טוב", "p", "p אחרי תיקון Holm"],
-                 [*[[*row[:-1], shown(row[-1]), shown(fixed[row[0]])] for row in rows], [*late_row[:-1], shown(late_row[-1]), "-"]])
+                 [*[[*row[:-1], shown(row[-1]), shown(fixed[row[0]])] for row in rows], [*late_row[:-1], shown(late_row[-1]), "-"],
+                  *[[*row[:-1], shown(row[-1]), "-"] for row in added]])
 
 
 def checkers_table() -> str:
+    """How many injected faults each checker found, and how many of them the code had already counted for it."""
     found = {agent: Counter() for agent in ("travelers_rep", "rules_checker")}
     for agent, counts in found.items():
         for path in (HERE / "checkers" / "answers" / agent).glob("*.json"):
             row = read_json(path)
             kind = "clean" if "clean" in path.stem else "fault"
             counts[kind] += 1
+            if "clean" not in path.stem:
+                source = "code" if any(case in path.stem for case in COUNTED) else "model"
+                counts[f"fault {source}"] += 1
             counts[f"{kind} good"] += not row["veto"] if kind == "clean" else bool(row.get("found_fault", row.get("fix_works")))
     return table(["", "תקלות שנמצאו", "תוכניות תקינות שנפסלו בטעות"],
                  [[title, f"{found[agent]['fault good']} מתוך {found[agent]['fault']}{extra}",
                    f"{found[agent]['clean'] - found[agent]['clean good']} מתוך {found[agent]['clean']}"]
-                  for agent, title, extra in (("travelers_rep", "נציג המטיילים", ""),
+                  for agent, title, extra in (("travelers_rep", "נציג המטיילים", f". ב-{found['travelers_rep']['fault code']} מהן הקוד כבר ספר את הבעיה בשבילו"),
                                               ("rules_checker", "בודק הכללים", ", והתיקון שהציע עבד בכולן"))])
 
 
