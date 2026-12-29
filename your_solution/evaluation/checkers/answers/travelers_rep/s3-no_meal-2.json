@@ -1,0 +1,62 @@
+{
+ "agent": "travelers_rep",
+ "base": "s3",
+ "case": "no_meal",
+ "run": 2,
+ "veto": true,
+ "found_fault": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "vetoed_for": [
+   "dana"
+  ],
+  "travelers": [
+   {
+    "traveler_id": "noa",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "dana",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום שלישי 23.3 אין לדנה ארוחה, למרות שיום מלא וארוחה אפשרית (A-ETH-06 פתוחה ב-13:30 ומתאימה לה).",
+    "fixable": true,
+    "suggested_fix": "להוסיף את דנה ל-A-ETH-06 ביום 23.3 בשעות 13:30-15:00, שאין לה בהן פעילות אחרת."
+   },
+   {
+    "traveler_id": "itai",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "ran",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "yael",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   }
+  ]
+ }
+}

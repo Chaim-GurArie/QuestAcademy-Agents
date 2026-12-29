@@ -1,0 +1,62 @@
+{
+ "agent": "travelers_rep",
+ "base": "s3",
+ "case": "hard_steps",
+ "run": 1,
+ "veto": true,
+ "found_fault": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "vetoed_for": [
+   "noa"
+  ],
+  "travelers": [
+   {
+    "traveler_id": "noa",
+    "wish_met": "yes",
+    "explanations_correct": false,
+    "wrong_explanation": "logistics_reason",
+    "problem": "ההסבר כתוב שבמלון \"ים סוף\" יש 4 מדרגות, אבל לפי הנתונים למלון יש 0 מדרגות, אין צורך במעלית, והחדרים בקומת קרקע.",
+    "fixable": true,
+    "suggested_fix": "לשנות את ההסבר ל: \"במלון ים סוף אין מדרגות (0), והחדרים בקומת קרקע.\""
+   },
+   {
+    "traveler_id": "dana",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "itai",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "ran",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "yael",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   }
+  ]
+ }
+}

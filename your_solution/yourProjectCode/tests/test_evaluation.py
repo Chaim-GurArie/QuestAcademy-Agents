@@ -64,7 +64,7 @@ def test_each_injected_fault_is_the_only_one(name):
     for case, (plan, reason, guilty, source) in checkers.rep_cases(name).items():
         broken, missing = baselines.code_findings(plan, trip)
         assert not broken and {line.split(":")[0] for line in missing} == ({guilty} if guilty else set())
-        assert (case == "clean") == (guilty is None and source is None)
+        assert ("clean" in case) == (guilty is None and source is None)
     for case, (plan, scenario) in checkers.rule_cases(name).items():
         assert len(broken_rules(plan, scenario, [])) == (0 if case == "clean" else 1)
 

@@ -1,0 +1,62 @@
+{
+ "agent": "travelers_rep",
+ "base": "s2",
+ "case": "false_tradeoff",
+ "run": 2,
+ "veto": true,
+ "found_fault": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "vetoed_for": [
+   "itai"
+  ],
+  "travelers": [
+   {
+    "traveler_id": "noa",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "אין לנועה ארוחה ב-2027-03-13 (שבת), כי אף מסעדה ברשימה לא פתוחה באותו יום.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "dana",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "אין לדנה ארוחה ב-2027-03-13 (שבת), כי אף מסעדה ברשימה לא פתוחה באותו יום.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "itai",
+    "wish_met": "yes",
+    "explanations_correct": false,
+    "wrong_explanation": "tradeoffs",
+    "problem": "ההסבר על איתי שגוי: נכתב שאין לו ארוחה ב-2027-03-12 ושאין באילת מסעדה צמחונית, אבל יש לו ארוחה צמחונית ב'הפרדס' ב-13:15 באותו יום. בנוסף, אין לו ארוחה ב-2027-03-13 (שבת), וזה לא ניתן לתיקון.",
+    "fixable": true,
+    "suggested_fix": "לתקן את ההסבר: איתי אוכל ב'הפרדס' הצמחונית ב-2027-03-12 ב-13:15, ולא עם הקבוצה כי 'הנמל' היא מסעדת דגים שאינה צמחונית."
+   },
+   {
+    "traveler_id": "ran",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "אין לרן ארוחה ב-2027-03-13 (שבת), כי אף מסעדה ברשימה לא פתוחה באותו יום.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "yael",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "אין ליעל ארוחה ב-2027-03-13 (שבת), כי אף מסעדה ברשימה לא פתוחה באותו יום.",
+    "fixable": false,
+    "suggested_fix": null
+   }
+  ]
+ }
+}

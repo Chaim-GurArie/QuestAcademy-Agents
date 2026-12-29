@@ -1,0 +1,304 @@
+{
+ "condition": "facts",
+ "scenario": "h3",
+ "run": 1,
+ "outcome": "plan",
+ "finished": "2026-12-29T12:55:38",
+ "seconds": 122,
+ "slept": false,
+ "calls": 1,
+ "input_tokens": 7414,
+ "output_tokens": 28919,
+ "error": null,
+ "plan": {
+  "scenario_id": "h3",
+  "status": "feasible",
+  "destination": "LON",
+  "traveler_ids": [
+   "neta",
+   "barak",
+   "hila",
+   "ofer"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-LON-F1",
+    "date": "2027-04-11",
+    "traveler_ids": [
+     "neta",
+     "barak",
+     "hila",
+     "ofer"
+    ]
+   },
+   {
+    "transport_id": "T-LON-R2",
+    "date": "2027-04-15",
+    "traveler_ids": [
+     "neta",
+     "barak",
+     "hila",
+     "ofer"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-LON-2",
+    "check_in": "2027-04-11",
+    "check_out": "2027-04-15",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "neta",
+       "barak"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-LON-3",
+    "check_in": "2027-04-11",
+    "check_out": "2027-04-15",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "hila",
+       "ofer"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-04-11",
+    "items": [
+     {
+      "activity_id": "A-LON-05",
+      "start": "12:00",
+      "end": "13:30",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-04",
+      "start": "14:00",
+      "end": "17:00",
+      "traveler_ids": [
+       "neta",
+       "hila",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-08",
+      "start": "20:00",
+      "end": "22:30",
+      "traveler_ids": [
+       "barak"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-12",
+    "items": [
+     {
+      "activity_id": "A-LON-01",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "neta"
+      ]
+     },
+     {
+      "activity_id": "A-LON-02",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "hila"
+      ]
+     },
+     {
+      "activity_id": "A-LON-09",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-10",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "barak"
+      ]
+     },
+     {
+      "activity_id": "A-LON-06",
+      "start": "19:00",
+      "end": "20:30",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-05",
+      "start": "19:00",
+      "end": "20:30",
+      "traveler_ids": [
+       "hila"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-13",
+    "items": [
+     {
+      "activity_id": "A-LON-02",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "neta"
+      ]
+     },
+     {
+      "activity_id": "A-LON-04",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "hila",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-01",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "barak"
+      ]
+     },
+     {
+      "activity_id": "A-LON-06",
+      "start": "19:00",
+      "end": "20:30",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-05",
+      "start": "19:00",
+      "end": "20:30",
+      "traveler_ids": [
+       "hila"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-14",
+    "items": [
+     {
+      "activity_id": "A-LON-01",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "neta",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-02",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "hila"
+      ]
+     },
+     {
+      "activity_id": "A-LON-10",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "barak"
+      ]
+     },
+     {
+      "activity_id": "A-LON-05",
+      "start": "17:30",
+      "end": "19:00",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-07",
+      "start": "19:30",
+      "end": "22:30",
+      "traveler_ids": [
+       "barak"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-15",
+    "items": []
+   }
+  ],
+  "documents": [
+   {
+    "doc_id": "DOC-UK-ETA",
+    "traveler_ids": [
+     "neta",
+     "barak",
+     "hila",
+     "ofer"
+    ]
+   }
+  ],
+  "budget": {
+   "total": 21625,
+   "by_category": {
+    "transport": 11200,
+    "lodging": 5080,
+    "activities": 3645,
+    "documents": 300,
+    "local_transport": 1400
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "hila",
+    "issue": "ארוחות משותפות עם הקבוצה ביום שני וביום שלישי",
+    "decision": "הילה אכלה במסעדה הודית צמחונית לבד, והשאר אכלו בסטייקהאוס",
+    "reason": "הסטייקהאוס בפאב אינו צמחוני (vegetarian_ok=false), ולכן הילה לא יכלה לאכול בו"
+   },
+   {
+    "traveler_id": "ofer",
+    "issue": "לינה במלון שקט (H-LON-2) עם נטע, כדי לנוח",
+    "decision": "עופר ישן ב-H-LON-3 עם הילה, במלון לא שקט ליד כביש ראשי",
+    "reason": "תקרה אישית 4900: טיסה 2800 + חלקו בחדר H-LON-2 1500 + ארוחות ופעילות 810 = 5110, מעל התקרה; ב-H-LON-3 הסכום 4650"
+   }
+  ]
+ },
+ "trace": []
+}

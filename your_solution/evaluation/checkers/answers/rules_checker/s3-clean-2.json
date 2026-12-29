@@ -1,0 +1,13 @@
+{
+ "agent": "rules_checker",
+ "base": "s3",
+ "case": "clean",
+ "run": 2,
+ "veto": false,
+ "fix_works": null,
+ "corrections": [],
+ "answer": {
+  "verdict": "approve",
+  "violations": []
+ }
+}

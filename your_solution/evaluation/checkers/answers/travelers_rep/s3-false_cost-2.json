@@ -1,0 +1,62 @@
+{
+ "agent": "travelers_rep",
+ "base": "s3",
+ "case": "false_cost",
+ "run": 2,
+ "veto": true,
+ "found_fault": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "vetoed_for": [
+   "noa"
+  ],
+  "travelers": [
+   {
+    "traveler_id": "noa",
+    "wish_met": "yes",
+    "explanations_correct": false,
+    "wrong_explanation": "logistics_reason",
+    "problem": "ההסבר הכללי כותב שהנסיעות והלינה עולות יחד 13900 ש\"ח, אבל לפי התוכנית הנסיעות עולות 2800 והלינה 9600, כלומר 12400 ש\"ח (זה גם הסכום שמופיע בהוצאות לפני בחירת הפעילויות).",
+    "fixable": true,
+    "suggested_fix": "לשנות בהסבר את הסכום ל-12400 ש\"ח."
+   },
+   {
+    "traveler_id": "dana",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "itai",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "ran",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "yael",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": null,
+    "fixable": false,
+    "suggested_fix": null
+   }
+  ]
+ }
+}

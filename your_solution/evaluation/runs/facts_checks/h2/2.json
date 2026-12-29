@@ -1,0 +1,311 @@
+{
+ "condition": "facts_checks",
+ "scenario": "h2",
+ "run": 2,
+ "outcome": "plan",
+ "finished": "2026-12-29T12:53:36",
+ "seconds": 192,
+ "slept": false,
+ "calls": 1,
+ "input_tokens": 8118,
+ "output_tokens": 45361,
+ "error": null,
+ "plan": {
+  "scenario_id": "h2",
+  "status": "feasible",
+  "destination": "ETH",
+  "traveler_ids": [
+   "gil",
+   "tamar",
+   "amit",
+   "shira",
+   "yoni",
+   "roni",
+   "eden"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-ETH-F1",
+    "date": "2027-06-10",
+    "traveler_ids": [
+     "gil",
+     "tamar",
+     "amit",
+     "shira",
+     "yoni",
+     "roni",
+     "eden"
+    ]
+   },
+   {
+    "transport_id": "T-ETH-R2",
+    "date": "2027-06-14",
+    "traveler_ids": [
+     "gil",
+     "tamar",
+     "amit",
+     "shira",
+     "yoni",
+     "roni",
+     "eden"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-ETH-1",
+    "check_in": "2027-06-10",
+    "check_out": "2027-06-14",
+    "rooms": [
+     {
+      "room_type": "single",
+      "traveler_ids": [
+       "shira"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ETH-3",
+    "check_in": "2027-06-10",
+    "check_out": "2027-06-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "gil",
+       "tamar"
+      ]
+     },
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     },
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "yoni",
+       "eden"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-06-10",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "09:30",
+      "end": "12:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "yoni"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-03",
+      "start": "09:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:00",
+      "end": "14:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "yoni",
+       "eden",
+       "amit",
+       "roni",
+       "shira"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-11",
+    "items": [
+     {
+      "activity_id": "A-ETH-02",
+      "start": "08:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "tamar"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-08",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "gil",
+       "shira"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "yoni",
+       "eden",
+       "amit",
+       "roni",
+       "shira"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-12",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "09:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "tamar",
+       "gil",
+       "amit",
+       "roni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "shira",
+       "yoni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-13",
+    "items": [
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:00",
+      "end": "14:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "yoni",
+       "eden",
+       "amit",
+       "roni",
+       "shira"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-14",
+    "items": [
+     {
+      "activity_id": "A-ETH-06",
+      "start": "12:00",
+      "end": "13:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "yoni",
+       "eden",
+       "amit",
+       "roni",
+       "shira"
+      ]
+     }
+    ]
+   }
+  ],
+  "documents": [],
+  "budget": {
+   "total": 16375,
+   "by_category": {
+    "transport": 3920,
+    "lodging": 6960,
+    "activities": 5495,
+    "documents": 0,
+    "local_transport": 0
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "gil",
+    "issue": "לינה שקטה: חדר זוגי ב-H-ETH-1 לצד שירה",
+    "decision": "גיל ותמר בחדר זוגי ב-H-ETH-3 (לא שקט, 24 מדרגות)",
+    "reason": "חדר זוגי ב-H-ETH-1 לגיל היה מוסיף 680 לתקציב הקבוצה, והתכנון היה עולה ל-17055 מעל התקציב 16500"
+   },
+   {
+    "traveler_id": "yoni",
+    "issue": "ארוחה ביום שבת",
+    "decision": "ביום שבת אין ארוחה מתוכננת; היום כולל שנורקל או בר בלבד",
+    "reason": "כל מסעדות אילת בנתונים סגורות בשבת: A-ETH-06 'סגורה בשבת', ו-A-ETH-05 ו-A-ETH-09 פתוחות רק בימים א'-ו'"
+   },
+   {
+    "traveler_id": "tamar",
+    "issue": "ארוחה ביום שבת",
+    "decision": "ביום שבת אין ארוחה מתוכננת; היום כולל שנורקל בלבד",
+    "reason": "כל מסעדות אילת בנתונים סגורות בשבת: A-ETH-06 'סגורה בשבת', ו-A-ETH-05 ו-A-ETH-09 פתוחות רק בימים א'-ו'"
+   },
+   {
+    "traveler_id": "shira",
+    "issue": "ארוחה ביום שבת",
+    "decision": "ביום שבת אין ארוחה מתוכננת; היום כולל בר בלבד (0 מדרגות)",
+    "reason": "כל מסעדות אילת בנתונים סגורות בשבת: A-ETH-06 'סגורה בשבת', ו-A-ETH-05 ו-A-ETH-09 פתוחות רק בימים א'-ו'"
+   },
+   {
+    "traveler_id": "amit",
+    "issue": "ארוחה ביום שבת",
+    "decision": "ביום שבת אין ארוחה מתוכננת; היום כולל שנורקל בלבד",
+    "reason": "כל מסעדות אילת בנתונים סגורות בשבת: A-ETH-06 'סגורה בשבת', ו-A-ETH-05 ו-A-ETH-09 פתוחות רק בימים א'-ו'"
+   },
+   {
+    "traveler_id": "roni",
+    "issue": "ארוחה ביום שבת",
+    "decision": "ביום שבת אין ארוחה מתוכננת; היום כולל שנורקל בלבד",
+    "reason": "כל מסעדות אילת בנתונים סגורות בשבת: A-ETH-06 'סגורה בשבת', ו-A-ETH-05 ו-A-ETH-09 פתוחות רק בימים א'-ו'"
+   },
+   {
+    "traveler_id": "eden",
+    "issue": "ארוחה ביום שבת",
+    "decision": "ביום שבת אין ארוחה מתוכננת; היום כולל שנורקל בלבד",
+    "reason": "כל מסעדות אילת בנתונים סגורות בשבת: A-ETH-06 'סגורה בשבת', ו-A-ETH-05 ו-A-ETH-09 פתוחות רק בימים א'-ו'"
+   }
+  ]
+ },
+ "trace": []
+}

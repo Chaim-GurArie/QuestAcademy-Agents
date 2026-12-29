@@ -45,6 +45,11 @@ def measure_trip(plan: dict, scenario: dict, relaxes: list) -> Counter:
         cost=compute_cost(plan, scenario)["total"])
 
 
+def tidy(value: float) -> float:
+    """Return the number with one digit after the point, or as a whole number."""
+    return int(value) if value == int(value) else round(value, 1)
+
+
 def measure(row: dict) -> Optional[dict]:
     """Return the numbers of one run, or None without a plan. Alternatives are averaged."""
     plan, scenario = row["plan"], read_json(SCENARIOS[row["scenario"]])
@@ -59,7 +64,7 @@ def measure(row: dict) -> Optional[dict]:
         trips.append((one, smaller_scenario(scenario, one.get("destination"), home), one.get("relaxes") or []))
     try:
         total = sum((measure_trip(*trip) for trip in trips), Counter())
-        found.update({key: round(total[key] / len(trips), 1) for key in (*list(QUALITY)[2:], "cost")})
+        found.update({key: tidy(total[key] / len(trips)) for key in (*list(QUALITY)[2:], "cost")})
     except Exception as error:  # A malformed plan cannot be measured. Its official errors are still counted.
         found["not_measured"] = type(error).__name__
     found["alternatives"] = 0 if possible else len(trips)
@@ -70,6 +75,21 @@ def measure(row: dict) -> Optional[dict]:
 def cell(rows: list, key: str) -> str:
     """Return the values of all the runs of one cell, in run order."""
     return ", ".join("-" if row is None or row.get(key) is None else f"{row[key]:,}" for row in rows) or "לא רץ"
+
+
+def summary(found: dict, names: list[str]) -> list[str]:
+    """Return a table with the average of each number over the runs of some scenarios, and its lowest and highest run."""
+    lines = ["", "| | " + " | ".join(NAMES.values()) + " |", "|---" * (len(NAMES) + 1) + "|"]
+    runs = {one: [row for name in names for row in found[one, name] if row] for one in NAMES}
+    lines.append("| ריצות עם שגיאה בבודק הרשמי | " + " | ".join(
+        f"{sum(row['errors'] > 0 for row in runs[one])} מתוך {len(runs[one])}" for one in NAMES) + " |")
+    for key, label in {**dict(list(QUALITY.items())[1:]), **PRICE}.items():
+        cells = []
+        for one in NAMES:
+            values = [row[key] for row in runs[one] if row.get(key) is not None]
+            cells.append(f"{tidy(sum(values) / len(values)):,} ({min(values):,} עד {max(values):,})" if values else "-")
+        lines.append(f"| {label} | " + " | ".join(cells) + " |")
+    return lines
 
 
 def main() -> None:
@@ -83,6 +103,8 @@ def main() -> None:
             failed += [f"- {condition}, {name}, ריצה {row['run']}: {row['outcome']}" for row in rows if row["plan"] is None]
     lines = ["# התוצאות של כל הריצות", "", "הקובץ נוצר בקוד: `python -m evaluation.metrics`. בכל תא מופיעות כל הריצות לפי הסדר. "
              "`-` אומר שאין תוכנית שאפשר למדוד. ב-h4 המספר הוא ממוצע לחלופה."]
+    for title, names in (("s2 ו-s3", ["s2", "s3"]), ("h1, h2 ו-h3", ["h1", "h2", "h3"]), ("h4", ["h4"])):
+        lines += ["", f"## ממוצע לריצה: {title}", "", "בסוגריים: הריצה הנמוכה והגבוהה.", *summary(found, names)]
     for title, keys in (("איכות התוכנית (פחות זה טוב יותר)", QUALITY), ("מחיר", PRICE)):
         lines += ["", f"## {title}"]
         for key, label in keys.items():

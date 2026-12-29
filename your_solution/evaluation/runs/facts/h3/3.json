@@ -1,0 +1,315 @@
+{
+ "condition": "facts",
+ "scenario": "h3",
+ "run": 3,
+ "outcome": "plan",
+ "finished": "2026-12-29T13:00:10",
+ "seconds": 150,
+ "slept": false,
+ "calls": 1,
+ "input_tokens": 7414,
+ "output_tokens": 35812,
+ "error": null,
+ "plan": {
+  "scenario_id": "h3",
+  "status": "feasible",
+  "destination": "LON",
+  "traveler_ids": [
+   "neta",
+   "barak",
+   "hila",
+   "ofer"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-LON-F1",
+    "date": "2027-04-11",
+    "traveler_ids": [
+     "neta",
+     "barak",
+     "hila",
+     "ofer"
+    ]
+   },
+   {
+    "transport_id": "T-LON-R2",
+    "date": "2027-04-15",
+    "traveler_ids": [
+     "neta",
+     "barak",
+     "hila",
+     "ofer"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-LON-2",
+    "check_in": "2027-04-11",
+    "check_out": "2027-04-15",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "neta",
+       "ofer"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-LON-3",
+    "check_in": "2027-04-11",
+    "check_out": "2027-04-15",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "barak",
+       "hila"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-04-11",
+    "items": [
+     {
+      "activity_id": "A-LON-05",
+      "start": "12:30",
+      "end": "14:00",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-04",
+      "start": "14:30",
+      "end": "17:30",
+      "traveler_ids": [
+       "neta",
+       "hila",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-08",
+      "start": "20:00",
+      "end": "22:30",
+      "traveler_ids": [
+       "barak"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-12",
+    "items": [
+     {
+      "activity_id": "A-LON-01",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "neta",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-02",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "hila"
+      ]
+     },
+     {
+      "activity_id": "A-LON-05",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-07",
+      "start": "19:30",
+      "end": "22:30",
+      "traveler_ids": [
+       "barak"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-13",
+    "items": [
+     {
+      "activity_id": "A-LON-10",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "neta",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-05",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-04",
+      "start": "15:30",
+      "end": "18:30",
+      "traveler_ids": [
+       "hila"
+      ]
+     },
+     {
+      "activity_id": "A-LON-08",
+      "start": "20:00",
+      "end": "22:30",
+      "traveler_ids": [
+       "barak"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-14",
+    "items": [
+     {
+      "activity_id": "A-LON-02",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "hila"
+      ]
+     },
+     {
+      "activity_id": "A-LON-03",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "neta"
+      ]
+     },
+     {
+      "activity_id": "A-LON-10",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "barak"
+      ]
+     },
+     {
+      "activity_id": "A-LON-05",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-04",
+      "start": "15:30",
+      "end": "18:30",
+      "traveler_ids": [
+       "ofer"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-15",
+    "items": [
+     {
+      "activity_id": "A-LON-04",
+      "start": "08:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "neta"
+      ]
+     }
+    ]
+   }
+  ],
+  "documents": [
+   {
+    "doc_id": "DOC-UK-ETA",
+    "traveler_ids": [
+     "neta",
+     "barak",
+     "hila",
+     "ofer"
+    ]
+   }
+  ],
+  "budget": {
+   "total": 21440,
+   "by_category": {
+    "transport": 11200,
+    "lodging": 5080,
+    "activities": 3460,
+    "documents": 300,
+    "local_transport": 1400
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "ofer",
+    "issue": "שיט בתמזה (סוג רגיעה, 110 ₪) לא תוכנן",
+    "decision": "ימי מנוחה בהייד פארק (חינם, שקט) ובמוזיאון ובשוק קמדן (חינם)",
+    "reason": "התקרה האישית של עופר 4900 ₪: טיסה הלוך-חזור 2800 ₪ + חלקו בחדר זוגי 1500 ₪ + 4 ארוחות 600 ₪ = 4900 ₪, ולא נשאר תקציב לפעילות בתשלום"
+   },
+   {
+    "traveler_id": "barak",
+    "issue": "אין חיי לילה ביום רביעי 14.4",
+    "decision": "בוקר בשוק קמדן (חינם) וארוחה משותפת",
+    "reason": "מופע בווסט אנד עולה 420 ₪ ותקציב הקבוצה שנשאר הוא 260 ₪ בלבד, ובר הקוקטיילים כבר נוצל פעמיים (המקסימום לחזרה על פעילות)"
+   },
+   {
+    "traveler_id": "neta",
+    "issue": "אין ארוחה ביום חמישי 15.4",
+    "decision": "ביום חמישי רק הייד פארק בבוקר, ואין ארוחה",
+    "reason": "המסעדה ההודית נפתחת ב-12:00 וארוחה של 90 דקות מסתיימת ב-13:30, אחרי יציאה מהמלון ב-13:15"
+   },
+   {
+    "traveler_id": "barak",
+    "issue": "אין ארוחה ביום חמישי 15.4",
+    "decision": "ביום חמישי אין ארוחה ואין פעילות",
+    "reason": "המסעדה ההודית נפתחת ב-12:00 וארוחה של 90 דקות מסתיימת ב-13:30, אחרי יציאה מהמלון ב-13:15"
+   },
+   {
+    "traveler_id": "hila",
+    "issue": "אין ארוחה ביום חמישי 15.4",
+    "decision": "ביום חמישי אין ארוחה",
+    "reason": "המסעדה הצמחונית היחידה נפתחת ב-12:00 וארוחה של 90 דקות מסתיימת ב-13:30, אחרי יציאה מהמלון ב-13:15"
+   },
+   {
+    "traveler_id": "ofer",
+    "issue": "אין ארוחה ביום חמישי 15.4",
+    "decision": "ביום חמישי אין ארוחה",
+    "reason": "המסעדה ההודית נפתחת ב-12:00 וארוחה של 90 דקות מסתיימת ב-13:30, אחרי יציאה מהמלון ב-13:15"
+   }
+  ]
+ },
+ "trace": []
+}

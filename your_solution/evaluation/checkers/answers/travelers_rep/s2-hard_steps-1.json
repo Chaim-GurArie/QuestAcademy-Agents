@@ -1,0 +1,62 @@
+{
+ "agent": "travelers_rep",
+ "base": "s2",
+ "case": "hard_steps",
+ "run": 1,
+ "veto": true,
+ "found_fault": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "vetoed_for": [
+   "noa"
+  ],
+  "travelers": [
+   {
+    "traveler_id": "noa",
+    "wish_met": "yes",
+    "explanations_correct": false,
+    "wrong_explanation": "logistics_reason",
+    "problem": "ההסבר כתוב שבמלון \"ים סוף\" יש 4 מדרגות, אבל במלון הזה יש 0 מדרגות והחדרים בקומת קרקע; 4 המדרגות הן של מלון \"הטיילת\".",
+    "fixable": true,
+    "suggested_fix": "לכתוב: במלון \"ים סוף\" אין מדרגות כי החדרים בקומת קרקע, ו-4 מדרגות יש במלון \"הטיילת\"."
+   },
+   {
+    "traveler_id": "dana",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום שבת 13.3 אין ארוחה אפשרית, וזה לא ניתן לתיקון.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "itai",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום שבת 13.3 אין ארוחה אפשרית, וזה לא ניתן לתיקון.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "ran",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום שבת 13.3 אין ארוחה אפשרית, וזה לא ניתן לתיקון.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "yael",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ביום שבת 13.3 אין ארוחה אפשרית, וזה לא ניתן לתיקון.",
+    "fixable": false,
+    "suggested_fix": null
+   }
+  ]
+ }
+}

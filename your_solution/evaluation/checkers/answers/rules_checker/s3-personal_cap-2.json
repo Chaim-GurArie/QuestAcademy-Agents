@@ -1,0 +1,32 @@
+{
+ "agent": "rules_checker",
+ "base": "s3",
+ "case": "personal_cap",
+ "run": 2,
+ "veto": true,
+ "fix_works": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "violations": [
+   {
+    "code": "personal_budget",
+    "traveler_id": "ran",
+    "item_id": null,
+    "actual": 3855,
+    "limit": 3755,
+    "message": "העלות של רן היא 3855, והתקרה האישית היא 3755",
+    "suggested_fix": "להחליף לרן את A-ETH-08 (ספא, 2027-03-24) ב-A-ETH-01 (שנורקלינג) בשעה 10:00, כך שהעלות שלו יורדת מתחת לתקרה האישית של 3755",
+    "change": {
+     "remove": "A-ETH-08",
+     "add": "A-ETH-01",
+     "date": "2027-03-24",
+     "start": "10:00",
+     "traveler_ids": [
+      "ran"
+     ]
+    }
+   }
+  ]
+ }
+}

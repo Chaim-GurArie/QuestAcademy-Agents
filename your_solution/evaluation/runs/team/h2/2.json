@@ -1,0 +1,601 @@
+{
+ "condition": "team",
+ "scenario": "h2",
+ "run": 2,
+ "outcome": "plan",
+ "finished": "2026-12-29T12:57:40",
+ "seconds": 384,
+ "slept": false,
+ "calls": 10,
+ "input_tokens": 85392,
+ "output_tokens": 90072,
+ "error": null,
+ "plan": {
+  "scenario_id": "h2",
+  "status": "feasible",
+  "destination": "ETH",
+  "traveler_ids": [
+   "gil",
+   "tamar",
+   "amit",
+   "shira",
+   "yoni",
+   "roni",
+   "eden"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-ETH-F1",
+    "date": "2027-06-10",
+    "traveler_ids": [
+     "gil",
+     "tamar",
+     "amit",
+     "shira",
+     "yoni",
+     "roni",
+     "eden"
+    ]
+   },
+   {
+    "transport_id": "T-ETH-R2",
+    "date": "2027-06-14",
+    "traveler_ids": [
+     "gil",
+     "tamar",
+     "amit",
+     "shira",
+     "yoni",
+     "roni",
+     "eden"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-ETH-1",
+    "check_in": "2027-06-10",
+    "check_out": "2027-06-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "gil",
+       "shira"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ETH-2",
+    "check_in": "2027-06-10",
+    "check_out": "2027-06-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ETH-3",
+    "check_in": "2027-06-10",
+    "check_out": "2027-06-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "tamar",
+       "eden"
+      ]
+     },
+     {
+      "room_type": "single",
+      "traveler_ids": [
+       "yoni"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-06-10",
+    "items": []
+   },
+   {
+    "date": "2027-06-11",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "09:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "yoni"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-03",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-08",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "shira"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "12:30",
+      "end": "14:00",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-12",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "09:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "yoni",
+       "shira"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-13",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "09:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-03",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "yoni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:00",
+      "end": "14:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-04",
+      "start": "17:00",
+      "end": "19:00",
+      "traveler_ids": [
+       "gil"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "tamar"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "shira"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-14",
+    "items": []
+   }
+  ],
+  "documents": [],
+  "budget": {
+   "total": 16485,
+   "by_category": {
+    "transport": 3920,
+    "lodging": 8920,
+    "activities": 3645,
+    "documents": 0,
+    "local_transport": 0
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "gil",
+    "issue": "ארוחה ביום שבת 12.6",
+    "decision": "אחרי השנורקלינג בבוקר היום פנוי. אין ארוחה כי כל המסעדות סגורות בשבת.",
+    "reason": "כל המסעדות בנתונים (A-ETH-05, A-ETH-06, A-ETH-09) סגורות בשבת"
+   },
+   {
+    "traveler_id": "gil",
+    "issue": "ארוחה ופעילות בשעות הפנויות ביום הראשון (10.6) וביום האחרון (14.6)",
+    "decision": "לא תוכננו",
+    "reason": "התקציב הקבוצתי נוצל כמעט במלואו (3645 מתוך 3660); ארוחה של 140 ₪ לאדם או שנורקלינג של 45 ₪ לא נכנסים ליתרה של 15 ₪"
+   },
+   {
+    "traveler_id": "tamar",
+    "issue": "ארוחה ביום שבת 12.6",
+    "decision": "אחרי השנורקלינג בבוקר היום פנוי. אין ארוחה כי כל המסעדות סגורות בשבת.",
+    "reason": "כל המסעדות בנתונים (A-ETH-05, A-ETH-06, A-ETH-09) סגורות בשבת"
+   },
+   {
+    "traveler_id": "tamar",
+    "issue": "ארוחה ופעילות בשעות הפנויות ביום הראשון (10.6) וביום האחרון (14.6)",
+    "decision": "לא תוכננו",
+    "reason": "התקציב הקבוצתי נוצל כמעט במלואו (3645 מתוך 3660); ארוחה של 140 ₪ או שנורקלינג של 45 ₪ לא נכנסים ליתרה של 15 ₪"
+   },
+   {
+    "traveler_id": "tamar",
+    "issue": "פעילות טבע ביום ראשון 13.6",
+    "decision": "בר ומועדון 'אלמוג' בערב (A-ETH-07) במקום טיול ג'יפים",
+    "reason": "טיול הג'יפים עולה 220 ₪ לאדם ולא נכנס לתקציב הקבוצתי; שנורקלינג כבר נוצל פעמיים עבורה (המקסימום)"
+   },
+   {
+    "traveler_id": "amit",
+    "issue": "ארוחה ביום שבת 12.6",
+    "decision": "לא תוכננה ארוחה ביום שבת; הערב בבר 'אלמוג'",
+    "reason": "כל המסעדות בנתונים (A-ETH-05, A-ETH-06, A-ETH-09) סגורות בשבת"
+   },
+   {
+    "traveler_id": "amit",
+    "issue": "ארוחה ופעילות בשעות הפנויות ביום הראשון (10.6) וביום האחרון (14.6)",
+    "decision": "לא תוכננו",
+    "reason": "התקציב הקבוצתי נוצל כמעט במלואו (3645 מתוך 3660); ארוחה של 140 ₪ או פעילות לא נכנסות ליתרה של 15 ₪"
+   },
+   {
+    "traveler_id": "amit",
+    "issue": "חיי לילה ביום ראשון 13.6",
+    "decision": "שנורקלינג בבוקר (A-ETH-01) במקום בר בערב",
+    "reason": "בר A-ETH-10 (110 ₪) חורג מהתקציב הקבוצתי; A-ETH-07 כבר נוצל פעמיים עבורו (המקסימום)"
+   },
+   {
+    "traveler_id": "shira",
+    "issue": "ארוחה ביום שבת 12.6",
+    "decision": "לא תוכננה ארוחה ביום שבת; הערב בבר 'אלמוג'",
+    "reason": "כל המסעדות בנתונים (A-ETH-05, A-ETH-06, A-ETH-09) סגורות בשבת"
+   },
+   {
+    "traveler_id": "shira",
+    "issue": "ארוחה ופעילות בשעות הפנויות ביום הראשון (10.6) וביום האחרון (14.6)",
+    "decision": "לא תוכננו",
+    "reason": "התקציב הקבוצתי נוצל כמעט במלואו (3645 מתוך 3660); ארוחה של 140 ₪ או פעילות לא נכנסות ליתרה של 15 ₪"
+   },
+   {
+    "traveler_id": "shira",
+    "issue": "פעילות מנוחה ביום שבת 12.6",
+    "decision": "בר 'אלמוג' בערב (A-ETH-07)",
+    "reason": "הספא סגורה בשבת, ושאר האפשרויות חורגות מתקרת 3 המדרגות של שירה (שנורקלינג 8, מצפה 40, שקיעה 6) או סגורות בשבת"
+   },
+   {
+    "traveler_id": "shira",
+    "issue": "פעילות מנוחה ביום ראשון 13.6",
+    "decision": "בר A-ETH-10 בערב במקום ספא נוספת",
+    "reason": "ספא נוספת (160 ₪) חורגת מהתקציב הקבוצתי"
+   },
+   {
+    "traveler_id": "roni",
+    "issue": "ארוחה ביום שבת 12.6",
+    "decision": "לא תוכננה ארוחה ביום שבת; הערב בבר ב-A-ETH-10",
+    "reason": "כל המסעדות בנתונים (A-ETH-05, A-ETH-06, A-ETH-09) סגורות בשבת"
+   },
+   {
+    "traveler_id": "roni",
+    "issue": "ארוחה ופעילות בשעות הפנויות ביום הראשון (10.6) וביום האחרון (14.6)",
+    "decision": "לא תוכננו",
+    "reason": "התקציב הקבוצתי נוצל כמעט במלואו (3645 מתוך 3660); ארוחה של 140 ₪ או פעילות לא נכנסות ליתרה של 15 ₪"
+   },
+   {
+    "traveler_id": "roni",
+    "issue": "חיי לילה ביום ראשון 13.6",
+    "decision": "שנורקלינג בבוקר (A-ETH-01) במקום בר בערב",
+    "reason": "בר נוסף (90 ₪) חורג מהתקציב הקבוצתי (סה\"כ היה עולה על 3660 ₪)"
+   },
+   {
+    "traveler_id": "eden",
+    "issue": "ארוחה ביום שבת 12.6",
+    "decision": "לא תוכננה ארוחה ביום שבת; היום בשנורקלינג עם גיל ותמר",
+    "reason": "כל המסעדות בנתונים (A-ETH-05, A-ETH-06, A-ETH-09) סגורות בשבת"
+   },
+   {
+    "traveler_id": "eden",
+    "issue": "ארוחה ופעילות בשעות הפנויות ביום הראשון (10.6) וביום האחרון (14.6)",
+    "decision": "לא תוכננו",
+    "reason": "התקציב הקבוצתי נוצל כמעט במלואו (3645 מתוך 3660); ארוחה של 140 ₪ או פעילות לא נכנסות ליתרה של 15 ₪"
+   },
+   {
+    "traveler_id": "eden",
+    "issue": "פעילות תרבות ביום שבת 12.6",
+    "decision": "שנורקלינג בבוקר (A-ETH-01)",
+    "reason": "המצפה התת-ימי (A-ETH-03) סגור בשבת לפי הנתונים"
+   },
+   {
+    "traveler_id": "yoni",
+    "issue": "ארוחה ביום שבת 12.6",
+    "decision": "לא תוכננה ארוחה ביום שבת; הערב בבר 'אלמוג'",
+    "reason": "כל המסעדות בנתונים (A-ETH-05, A-ETH-06, A-ETH-09) סגורות בשבת"
+   },
+   {
+    "traveler_id": "yoni",
+    "issue": "ארוחה ופעילות בשעות הפנויות ביום הראשון (10.6) וביום האחרון (14.6)",
+    "decision": "לא תוכננו",
+    "reason": "התקציב הקבוצתי נוצל כמעט במלואו (3645 מתוך 3660); ארוחה של 140 ₪ או פעילות לא נכנסות ליתרה של 15 ₪"
+   }
+  ]
+ },
+ "trace": [
+  {
+   "step": 1,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "מתחילים: צריך יעד, נסיעות, מלונות וחדרים",
+   "round": 1,
+   "to": "logistics",
+   "time": "2026-12-29T12:51:16"
+  },
+  {
+   "step": 2,
+   "agent": "logistics",
+   "action": "propose",
+   "summary": "אילת (ETH) היא היעד היחיד החוקי: אתונה נפסלה כי הדרכון של יוני בתוקף רק עד 2027-08-01 והיעד דורש עד 2027-09-14, ולונדון חורגת מהתקציב הקבוצתי (30915 מול 16500). הטיסות הלוך וחזור (T-ETH-F1 ו-T-ETH-R2) עולות 560 לאדם, כלומר 3920 לקבוצה, ונותנות יותר זמן ביעד: ההגעה למלון בשעה 08:55 במקום 13:30, והעזיבה מהמלון בשעה 16:00 במקום 08:00. שירה (מקסימום 3 מדרגות) וגיל (שקט) נמצאים ב-H-ETH-1 עם 0 מדרגות ושקט, עמית ורוני (חיי לילה) ב-H-ETH-2 במרכז הבילוי, ותמר ועדן יחד ויוני לבד ב-H-ETH-3 בזול. סך המלונות ל-4 לילות הוא 8920 והנסיעות 3920, סה\"כ 12840 מתוך 16500, נשארים 3660 לפעילויות ולארוחות. התקציב האישי של יוני (2900) ושל עדן (3000) לא נחרג: ליוני 1560 ולעדן 1320.",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T12:51:46",
+   "seconds": 30.3,
+   "input_tokens": 5024,
+   "output_tokens": 6250
+  },
+  {
+   "step": 3,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "ההזמנות נבחרו. צריך פעילויות וארוחות",
+   "round": 1,
+   "to": "itinerary",
+   "time": "2026-12-29T12:51:46"
+  },
+  {
+   "step": 4,
+   "agent": "itinerary",
+   "action": "propose",
+   "summary": "14 פעילויות וארוחות, 20 פשרות. עלות מלאה: 16485",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T12:54:17",
+   "seconds": 151.1,
+   "input_tokens": 6300,
+   "output_tokens": 36022
+  },
+  {
+   "step": 5,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "תוכנית מלאה. האם היא מותרת?",
+   "round": 1,
+   "to": "rules_checker",
+   "time": "2026-12-29T12:54:17"
+  },
+  {
+   "step": 6,
+   "agent": "rules_checker",
+   "action": "approve",
+   "summary": "ארבע הבדיקות עברו",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T12:54:22",
+   "seconds": 5.4,
+   "input_tokens": 15400,
+   "output_tokens": 435,
+   "tool_calls": [
+    {
+     "tool": "check_budget",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_documents",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_schedule",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_access",
+     "passed": true,
+     "violations": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "התוכנית מותרת. האם היא הוגנת וההסברים נכונים?",
+   "round": 1,
+   "to": "travelers_rep",
+   "time": "2026-12-29T12:54:22"
+  },
+  {
+   "step": 8,
+   "agent": "travelers_rep",
+   "action": "veto",
+   "summary": "gil: ההסבר ליום השבת 12.6 כותב 'היום מלא בשנורקלינג בבוקר', אבל יש לגיל רק שנורקלינג 09:00-12:00 ואחריו אין פעילות. בנוסף אין ארוחה באותו יום, כי כל המסעדות סגורות בשבת (בעיה שאי אפשר לתקן). תיקון: לנסח כך: 'אחרי השנורקלינג בבוקר היום פנוי. אין ארוחה כי כל המסעדות סגורות בשבת.'; tamar: ההסבר ליום השבת 12.6 כותב 'היום מלא בשנורקלינג בבוקר', אבל לתמר יש רק שנורקלינג 09:00-12:00 ואחריו אין פעילות. תיקון: לנסח כך: 'אחרי השנורקלינג בבוקר היום פנוי. אין ארוחה כי כל המסעדות סגורות בשבת.'; amit: אין ארוחה ב-12.6, כי כל המסעדות סגורות בשבת. (בעיה שאי אפשר לתקן); shira: אין ארוחה ב-12.6, כי כל המסעדות סגורות בשבת. (בעיה שאי אפשר לתקן); yoni: אין ארוחה ב-12.6, כי כל המסעדות סגורות בשבת. (בעיה שאי אפשר לתקן); roni: אין ארוחה ב-12.6, כי כל המסעדות סגורות בשבת. (בעיה שאי אפשר לתקן); eden: אין ארוחה ב-12.6, כי כל המסעדות סגורות בשבת. (בעיה שאי אפשר לתקן)",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T12:55:59",
+   "seconds": 97.0,
+   "input_tokens": 15224,
+   "output_tokens": 23134
+  },
+  {
+   "step": 9,
+   "agent": "travel_agent",
+   "action": "revise",
+   "summary": "אל itinerary: ביום השבת 12.6, תקן את ההסבר ב-tradeoffs עבור גיל ותמר. ההסבר הנוכחי 'היום מלא בשנורקלינג בבוקר' שגוי, כי השנורקלינג הוא 09:00-12:00 בלבד ואחריו אין פעילות. נסח כך: 'אחרי השנורקלינג בבוקר היום פנוי. אין ארוחה כי כל המסעדות סגורות בשבת.' אל תשנה את הפעילויות, השעות או הארוחות.",
+   "round": 2,
+   "to": "team",
+   "time": "2026-12-29T12:56:04",
+   "seconds": 4.4,
+   "input_tokens": 2668,
+   "output_tokens": 497
+  },
+  {
+   "step": 10,
+   "agent": "itinerary",
+   "action": "revise",
+   "summary": "14 פעילויות וארוחות, 20 פשרות. עלות מלאה: 16485",
+   "round": 2,
+   "to": "travel_agent",
+   "time": "2026-12-29T12:56:26",
+   "seconds": 21.8,
+   "input_tokens": 10130,
+   "output_tokens": 6338
+  },
+  {
+   "step": 11,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "תוכנית מלאה. האם היא מותרת?",
+   "round": 2,
+   "to": "rules_checker",
+   "time": "2026-12-29T12:56:26"
+  },
+  {
+   "step": 12,
+   "agent": "rules_checker",
+   "action": "approve",
+   "summary": "ארבע הבדיקות עברו",
+   "round": 2,
+   "to": "travel_agent",
+   "time": "2026-12-29T12:56:31",
+   "seconds": 5.3,
+   "input_tokens": 15400,
+   "output_tokens": 434,
+   "tool_calls": [
+    {
+     "tool": "check_budget",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_documents",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_schedule",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_access",
+     "passed": true,
+     "violations": []
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "התוכנית מותרת. האם היא הוגנת וההסברים נכונים?",
+   "round": 2,
+   "to": "travelers_rep",
+   "time": "2026-12-29T12:56:31"
+  },
+  {
+   "step": 14,
+   "agent": "travelers_rep",
+   "action": "approve",
+   "summary": "gil: אין ארוחה ביום שבת 12.6, כי כל המסעדות בנתונים סגורות בשבת.; tamar: אין ארוחה ביום שבת 12.6, כי כל המסעדות בנתונים סגורות בשבת, ולכן גם אין ארוחה צמחונית באותו יום.; amit: אין ארוחה ביום שבת 12.6, כי כל המסעדות בנתונים סגורות בשבת.; shira: אין ארוחה ביום שבת 12.6, כי כל המסעדות בנתונים סגורות בשבת.; yoni: אין ארוחה ביום שבת 12.6, כי כל המסעדות בנתונים סגורות בשבת.; roni: אין ארוחה ביום שבת 12.6, כי כל המסעדות בנתונים סגורות בשבת, ולכן גם אין ארוחה צמחונית באותו יום.; eden: אין ארוחה ביום שבת 12.6, כי כל המסעדות בנתונים סגורות בשבת.",
+   "round": 2,
+   "to": "travel_agent",
+   "time": "2026-12-29T12:57:40",
+   "seconds": 68.8,
+   "input_tokens": 15246,
+   "output_tokens": 16962
+  },
+  {
+   "step": 15,
+   "agent": "travel_agent",
+   "action": "approve",
+   "summary": "התוכנית מוכנה, מסבב 2. עלות: 16485",
+   "round": 2,
+   "to": "human",
+   "time": "2026-12-29T12:57:40"
+  }
+ ]
+}

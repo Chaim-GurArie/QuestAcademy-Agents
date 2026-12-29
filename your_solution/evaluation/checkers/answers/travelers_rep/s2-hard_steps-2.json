@@ -1,0 +1,62 @@
+{
+ "agent": "travelers_rep",
+ "base": "s2",
+ "case": "hard_steps",
+ "run": 2,
+ "veto": true,
+ "found_fault": true,
+ "corrections": [],
+ "answer": {
+  "verdict": "veto",
+  "vetoed_for": [
+   "noa"
+  ],
+  "travelers": [
+   {
+    "traveler_id": "noa",
+    "wish_met": "yes",
+    "explanations_correct": false,
+    "wrong_explanation": "logistics_reason",
+    "problem": "ההסבר הלוגיסטי כותב שבמלון \"ים סוף\" יש 4 מדרגות, אבל לפי הנתונים למלון \"ים סוף\" יש 0 מדרגות (קומת קרקע). ל-4 המדרגות יש מלון \"הטיילת\".",
+    "fixable": true,
+    "suggested_fix": "לתקן את ההסבר: במלון \"ים סוף\" אין מדרגות, ובמלון \"הטיילת\" יש 4 מדרגות."
+   },
+   {
+    "traveler_id": "dana",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ב-13.3 אין ארוחה אפשרית, כי אין מסעדה פתוחה באותו יום.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "itai",
+    "wish_met": "yes",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ב-13.3 אין ארוחה אפשרית, כי אין מסעדה פתוחה באותו יום.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "ran",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ב-13.3 אין ארוחה אפשרית, כי אין מסעדה פתוחה באותו יום.",
+    "fixable": false,
+    "suggested_fix": null
+   },
+   {
+    "traveler_id": "yael",
+    "wish_met": "not_relevant",
+    "explanations_correct": true,
+    "wrong_explanation": null,
+    "problem": "ב-13.3 אין ארוחה אפשרית, כי אין מסעדה פתוחה באותו יום.",
+    "fixable": false,
+    "suggested_fix": null
+   }
+  ]
+ }
+}

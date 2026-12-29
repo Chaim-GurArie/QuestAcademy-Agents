@@ -1,0 +1,195 @@
+{
+ "condition": "single",
+ "scenario": "h2",
+ "run": 3,
+ "outcome": "plan",
+ "finished": "2026-12-29T12:52:40",
+ "seconds": 72,
+ "slept": false,
+ "calls": 1,
+ "input_tokens": 48618,
+ "output_tokens": 16185,
+ "error": null,
+ "plan": {
+  "scenario_id": "h2",
+  "status": "feasible",
+  "destination": "ETH",
+  "transport": [
+   {
+    "transport_id": "T-ETH-B1",
+    "date": "2027-06-10",
+    "traveler_ids": [
+     "gil",
+     "tamar",
+     "amit",
+     "shira",
+     "yoni",
+     "roni",
+     "eden"
+    ]
+   },
+   {
+    "transport_id": "T-ETH-B2",
+    "date": "2027-06-14",
+    "traveler_ids": [
+     "gil",
+     "tamar",
+     "amit",
+     "shira",
+     "yoni",
+     "roni",
+     "eden"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-ETH-1",
+    "check_in": "2027-06-10",
+    "check_out": "2027-06-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "gil",
+       "shira"
+      ]
+     },
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     },
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "yoni",
+       "eden"
+      ]
+     },
+     {
+      "room_type": "single",
+      "traveler_ids": [
+       "tamar"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-06-10",
+    "items": [
+     {
+      "activity_id": "A-ETH-08",
+      "start": "14:00",
+      "end": "16:00",
+      "traveler_ids": [
+       "shira"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-11",
+    "items": [
+     {
+      "activity_id": "A-ETH-06",
+      "start": "12:00",
+      "end": "13:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-12",
+    "items": [
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-13",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-14",
+    "items": []
+   }
+  ],
+  "documents": [],
+  "budget": {
+   "total": 16470,
+   "by_category": {
+    "lodging": 13200,
+    "transport": 1680,
+    "activities": 1590,
+    "documents": 0
+   }
+  },
+  "tradeoffs": [
+   {
+    "issue": "תחבורה: טיסה לכיוון אחד או אוטובוס בשני הכיוונים",
+    "decision": "אוטובוס הלוך וחזור (T-ETH-B1 ו-T-ETH-B2)",
+    "reason": "טיסה בשני הכיוונים עולה 3,920 ₪ וחורגת מתקציב של 16,500 ₪ יחד עם הלינה המינימלית (13,200 ₪). האוטובוס הוא האפשרות היחידה שנכנסת לתקציב."
+   },
+   {
+    "issue": "לינה: אין אפשרות חדר זוגי לכל 7 המטיילים",
+    "decision": "H-ETH-1 עם 3 חדרים זוגיים וחדר יחיד",
+    "reason": "7 מטיילים דורשים לפחות 4 חדרים (חדר זוגי מכיל 2 לכל היותר). שירה מוגבלת ל-3 מדרגות, ולכן רק H-ETH-1 (0 מדרגות, שקט) מתאים לה באילת."
+   },
+   {
+    "issue": "שירה לא יכולה לעלות על יותר מ-3 מדרגות",
+    "decision": "שירה לא משתתפת בשנורקלינג (8 מדרגות). היא מבלה בספא בחמישי (0 מדרגות, שקט)",
+    "reason": "מתאים למגבלת המדרגות ולבקשתה למנוחה, ונשאר בתקציב."
+   },
+   {
+    "issue": "צמחוניות (תמר ורוני)",
+    "decision": "כל הארוחות הכלולות בתוכנית הן במסעדה צמחונית \"הפרדס\" (A-ETH-06)",
+    "reason": "המסעדה מסומנת vegetarian_ok=true והיא מתאימה לכולם. המסעדות האחרות באילת לא צמחוניות."
+   },
+   {
+    "issue": "תקציבים אישיים של יוני (2,900 ₪) ועדן (3,000 ₪)",
+    "decision": "יוני ועדן חולקים חדר זוגי, והפעילויות שלהם מוגבלות",
+    "reason": "חלוקת החדר (1,800 ₪ לכל אחד), האוטובוסים (240 ₪) והפעילויות (2,225 ₪ לכל אחד) נשארים בתוך התקציבים האישיים."
+   },
+   {
+    "issue": "ATH ו-LON נפסלו",
+    "decision": "נבחרה אילת (ETH)",
+    "reason": "באתונה, הדרכון של יוני פג ב-1 באוגוסט 2027, פחות מ-3 חודשים אחרי היציאה, ולכן הוא לא עומד בדרישת שנגן. בנוסף, עלות הטיסות והלינה (כ-17,500 ₪) חורגת מהתקציב. בלונדון, הטיסות לבד (כ-18,900 ₪ הלוך וחזור) חורגות מהתקציב, בנוסף ל-ETA של 75 ₪ לכל מטייל."
+   }
+  ]
+ },
+ "trace": []
+}

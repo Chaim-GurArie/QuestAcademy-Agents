@@ -1,0 +1,362 @@
+{
+ "condition": "facts",
+ "scenario": "h2",
+ "run": 2,
+ "outcome": "plan",
+ "finished": "2026-12-29T12:53:32",
+ "seconds": 190,
+ "slept": false,
+ "calls": 1,
+ "input_tokens": 8118,
+ "output_tokens": 45311,
+ "error": null,
+ "plan": {
+  "scenario_id": "h2",
+  "status": "feasible",
+  "destination": "ETH",
+  "traveler_ids": [
+   "gil",
+   "tamar",
+   "amit",
+   "shira",
+   "yoni",
+   "roni",
+   "eden"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-ETH-B1",
+    "date": "2027-06-10",
+    "traveler_ids": [
+     "gil",
+     "tamar",
+     "amit",
+     "shira",
+     "yoni",
+     "roni",
+     "eden"
+    ]
+   },
+   {
+    "transport_id": "T-ETH-R2",
+    "date": "2027-06-14",
+    "traveler_ids": [
+     "gil",
+     "tamar",
+     "amit",
+     "shira",
+     "yoni",
+     "roni",
+     "eden"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-ETH-1",
+    "check_in": "2027-06-10",
+    "check_out": "2027-06-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "shira",
+       "gil"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ETH-3",
+    "check_in": "2027-06-10",
+    "check_out": "2027-06-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     },
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "yoni",
+       "eden"
+      ]
+     },
+     {
+      "room_type": "single",
+      "traveler_ids": [
+       "tamar"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-06-10",
+    "items": [
+     {
+      "activity_id": "A-ETH-06",
+      "start": "18:00",
+      "end": "19:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-11",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "yoni"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-03",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "12:00",
+      "end": "13:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-04",
+      "start": "17:00",
+      "end": "19:00",
+      "traveler_ids": [
+       "gil",
+       "shira"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-12",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "gil",
+       "shira",
+       "tamar",
+       "yoni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-13",
+    "items": [
+     {
+      "activity_id": "A-ETH-02",
+      "start": "08:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "tamar"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-03",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "eden",
+       "yoni"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-04",
+      "start": "17:00",
+      "end": "19:00",
+      "traveler_ids": [
+       "gil",
+       "shira"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-14",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "shira",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "12:00",
+      "end": "13:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     }
+    ]
+   }
+  ],
+  "documents": [],
+  "budget": {
+   "total": 16375,
+   "by_category": {
+    "transport": 2800,
+    "lodging": 7640,
+    "activities": 5935,
+    "documents": 0,
+    "local_transport": 0
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "tamar",
+    "issue": "אין ארוחה צמחונית ביום שבת (12.6)",
+    "decision": "ביום שבת אין ארוחה לאף אחד",
+    "reason": "המסעדה הצמחונית A-ETH-06 סגורה בשבת, ושתי המסעדות האחרות (A-ETH-05, A-ETH-09) גם הן לא פתוחות בשבת ואינן צמחוניות"
+   },
+   {
+    "traveler_id": "roni",
+    "issue": "אין ארוחה צמחונית ביום שבת (12.6)",
+    "decision": "ביום שבת אין ארוחה לאף אחד",
+    "reason": "המסעדה הצמחונית A-ETH-06 סגורה בשבת, ושתי המסעדות האחרות (A-ETH-05, A-ETH-09) גם הן לא פתוחות בשבת ואינן צמחוניות"
+   },
+   {
+    "traveler_id": "amit",
+    "issue": "אין ארוחה ביום שבת (12.6)",
+    "decision": "ביום שבת אין ארוחה לאף אחד",
+    "reason": "כל מסעדות היעד סגורות בשבת לפי הנתונים"
+   },
+   {
+    "traveler_id": "amit",
+    "issue": "אין מועדון או ברים ביום חמישי בלילה (10.6)",
+    "decision": "ביום חמישי אין פעילות ערב לעמית ולרוני, והם מקבלים חיי לילה ביום שישי, שבת וראשון",
+    "reason": "הוספת ברים הטיילת ביום חמישי (220 ש\"ח לשניים) הייתה מעלה את הסך ל-16595, מעל התקציב הקבוצתי 16500"
+   },
+   {
+    "traveler_id": "roni",
+    "issue": "אין מועדון או ברים ביום חמישי בלילה (10.6)",
+    "decision": "ביום חמישי אין פעילות ערב לעמית ולרוני, והם מקבלים חיי לילה ביום שישי, שבת וראשון",
+    "reason": "הוספת ברים הטיילת ביום חמישי (220 ש\"ח לשניים) הייתה מעלה את הסך ל-16595, מעל התקציב הקבוצתי 16500"
+   },
+   {
+    "traveler_id": "roni",
+    "issue": "אין ארוחה צמחונית ביום שבת (12.6)",
+    "decision": "ביום שבת אין ארוחה לאף אחד",
+    "reason": "המסעדה הצמחונית A-ETH-06 סגורה בשבת, ושתי המסעדות האחרות אינן פתוחות בשבת ואינן צמחוניות"
+   },
+   {
+    "traveler_id": "shira",
+    "issue": "אין פעילות מנוחה ביום שבת (12.6)",
+    "decision": "ביום שבת שירה בשנורקלינג בשעה 08:30, שקטה, עם 0 מדרגות בהתאם לאתר",
+    "reason": "הספא ושייט השקיעה אינם פתוחים בשבת לפי הנתונים"
+   },
+   {
+    "traveler_id": "shira",
+    "issue": "אין ארוחה ביום שבת (12.6)",
+    "decision": "ביום שבת אין ארוחה לאף אחד",
+    "reason": "כל מסעדות היעד סגורות בשבת לפי הנתונים"
+   },
+   {
+    "traveler_id": "gil",
+    "issue": "אין ארוחה ביום שבת (12.6)",
+    "decision": "ביום שבת אין ארוחה לאף אחד",
+    "reason": "כל מסעדות היעד סגורות בשבת לפי הנתונים"
+   },
+   {
+    "traveler_id": "yoni",
+    "issue": "אין ארוחה ביום שבת (12.6)",
+    "decision": "ביום שבת אין ארוחה לאף אחד",
+    "reason": "כל מסעדות היעד סגורות בשבת לפי הנתונים"
+   },
+   {
+    "traveler_id": "eden",
+    "issue": "אין ארוחה ביום שבת (12.6)",
+    "decision": "ביום שבת אין ארוחה לאף אחד",
+    "reason": "כל מסעדות היעד סגורות בשבת לפי הנתונים"
+   }
+  ]
+ },
+ "trace": []
+}
