@@ -1,0 +1,360 @@
+{
+ "condition": "facts_checks",
+ "scenario": "s2",
+ "run": 1,
+ "outcome": "plan",
+ "finished": "2026-12-29T12:15:52",
+ "seconds": 201,
+ "slept": false,
+ "calls": 1,
+ "input_tokens": 170892,
+ "output_tokens": 49105,
+ "error": null,
+ "plan": {
+  "scenario_id": "s2",
+  "status": "feasible",
+  "destination": "ETH",
+  "traveler_ids": [
+   "noa",
+   "dana",
+   "itai",
+   "ran",
+   "yael"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-ETH-F1",
+    "date": "2027-03-11",
+    "traveler_ids": [
+     "noa",
+     "dana",
+     "itai",
+     "ran",
+     "yael"
+    ]
+   },
+   {
+    "transport_id": "T-ETH-R2",
+    "date": "2027-03-15",
+    "traveler_ids": [
+     "noa",
+     "dana",
+     "itai",
+     "ran",
+     "yael"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-ETH-1",
+    "check_in": "2027-03-11",
+    "check_out": "2027-03-15",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "noa",
+       "dana"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ETH-2",
+    "check_in": "2027-03-11",
+    "check_out": "2027-03-15",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "itai",
+       "yael"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ETH-3",
+    "check_in": "2027-03-11",
+    "check_out": "2027-03-15",
+    "rooms": [
+     {
+      "room_type": "single",
+      "traveler_ids": [
+       "ran"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-03-11",
+    "items": [
+     {
+      "activity_id": "A-ETH-08",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "12:30",
+      "end": "14:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "itai"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-03-12",
+    "items": [
+     {
+      "activity_id": "A-ETH-02",
+      "start": "08:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "noa"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:15",
+      "end": "14:45",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-04",
+      "start": "17:00",
+      "end": "19:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "itai"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-03-13",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "itai"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-03-14",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "dana"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-03",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-08",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "noa"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "12:30",
+      "end": "14:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-04",
+      "start": "17:00",
+      "end": "19:00",
+      "traveler_ids": [
+       "noa"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "itai",
+       "ran",
+       "yael"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-03-15",
+    "items": [
+     {
+      "activity_id": "A-ETH-02",
+      "start": "08:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "noa"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-03",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-08",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "dana"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     }
+    ]
+   }
+  ],
+  "documents": [],
+  "budget": {
+   "total": 17445,
+   "by_category": {
+    "transport": 2800,
+    "lodging": 7400,
+    "activities": 7245,
+    "documents": 0,
+    "local_transport": 0
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "noa",
+    "issue": "אין ארוחה בשבת",
+    "decision": "לא תוכננה ארוחה בשבת",
+    "reason": "בנתונים אין מסעדה פתוחה בשבת"
+   },
+   {
+    "traveler_id": "dana",
+    "issue": "אין ארוחה בשבת",
+    "decision": "לא תוכננה ארוחה בשבת",
+    "reason": "בנתונים אין מסעדה פתוחה בשבת"
+   },
+   {
+    "traveler_id": "itai",
+    "issue": "אין ארוחה צמחונית בשבת",
+    "decision": "לא תוכננה ארוחה בשבת",
+    "reason": "הצמחונית הפרדס סגורה בשבת, ושאר המסעדות סגורות גם הן בשבת"
+   },
+   {
+    "traveler_id": "ran",
+    "issue": "אין ארוחה בשבת",
+    "decision": "לא תוכננה ארוחה בשבת",
+    "reason": "בנתונים אין מסעדה פתוחה בשבת"
+   },
+   {
+    "traveler_id": "yael",
+    "issue": "אין ארוחה בשבת",
+    "decision": "לא תוכננה ארוחה בשבת",
+    "reason": "בנתונים אין מסעדה פתוחה בשבת"
+   }
+  ]
+ },
+ "trace": []
+}

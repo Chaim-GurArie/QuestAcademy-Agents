@@ -73,6 +73,13 @@ def hotel_of(plan: dict, one: str) -> dict:
     return {key: hotel[key] for key in ("name", "quiet", "notes")}
 
 
+def quiet_hotels(destination: str, person: dict) -> list[str]:
+    """Return the quiet hotels whose steps this traveler can climb. The others in the group do not matter."""
+    limit = person["max_steps"]
+    return [hotel["id"] for hotel in World().hotels.values()
+            if hotel["city"] == destination and hotel["quiet"] and (limit is None or hotel["steps"] <= limit)]
+
+
 def splits(people: list[str], most: int) -> Iterator[list[tuple]]:
     """Yield every way to split the people into rooms of up to most people."""
     if not people:

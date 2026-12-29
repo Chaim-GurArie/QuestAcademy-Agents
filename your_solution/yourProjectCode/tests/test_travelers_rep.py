@@ -5,6 +5,7 @@ import pytest
 
 from conftest import ALL, edit, good_plan, made_up, person
 from trip_team.agents.base import CORRECTIONS, ROUNDS
+from trip_team.facts import quiet_hotels
 from trip_team.agents.travelers_rep import Review, build_input, review_plan, traveler_facts
 from trip_team.llm import LLMError, is_closed
 from trip_team.official import compute_cost
@@ -211,3 +212,8 @@ def test_the_sums_of_the_logistics_reason_are_from_before_the_activities():
     assert money["total"] == compute_cost({**plan, "days": []}, SCENARIO)["total"]
     assert money["group_budget_left"] == 17500 - money["total"]
     assert money["personal_money_left"] == {"ran": 3200 - money["spent"]["ran"]}
+
+
+def test_a_quiet_hotel_is_judged_for_each_traveler_alone():
+    noa, dana = SCENARIO["travelers"][:2]
+    assert quiet_hotels("LON", noa) == ["H-LON-2"] and quiet_hotels("LON", dana) == []  # Dana cannot climb 18 steps.

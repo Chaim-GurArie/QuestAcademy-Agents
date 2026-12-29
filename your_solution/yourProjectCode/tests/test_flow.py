@@ -284,6 +284,19 @@ def test_an_unmet_wish_in_an_alternative_is_a_tradeoff_and_reaches_the_question(
     assert asked[0]["travelers_lose"]["רן"] == ["3 ימים מלאים בלי ארוחה"]
 
 
+def test_an_unmet_wish_that_the_itinerary_explained_is_not_written_twice():
+    facts = [{"id": "noa", "wishes": ["שקט"], "full_days_without_meal": []}]
+    noisy = review(["noa"], noa={"wish_met": "no", "problem": "המלון לא שקט"})
+
+    def issues(issue):
+        tradeoff = {"traveler_id": "noa", "issue": issue, "decision": "-", "reason": "-"}
+        version = Version(1, {}, {}, {"tradeoffs": [tradeoff]}, [], noisy, [], facts=facts)
+        return [row["issue"] for row in finish(version)["tradeoffs"]]
+
+    assert issues("נועה רצתה שקט") == ["נועה רצתה שקט"]
+    assert issues("אין ארוחה") == ["אין ארוחה", "המלון לא שקט"]
+
+
 def test_a_day_on_which_no_meal_is_possible_is_a_tradeoff():
     facts = [{"id": "ran", "full_days_without_meal": [{"date": "2027-03-08", "meal_possible": False},
                                                       {"date": "2027-03-09", "meal_possible": True}]}]

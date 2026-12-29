@@ -1,0 +1,338 @@
+{
+ "condition": "facts_checks",
+ "scenario": "s2",
+ "run": 3,
+ "outcome": "plan",
+ "finished": "2026-12-29T12:18:09",
+ "seconds": 173,
+ "slept": false,
+ "calls": 1,
+ "input_tokens": 232236,
+ "output_tokens": 43303,
+ "error": null,
+ "plan": {
+  "scenario_id": "s2",
+  "status": "feasible",
+  "destination": "ETH",
+  "traveler_ids": [
+   "noa",
+   "dana",
+   "itai",
+   "ran",
+   "yael"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-ETH-F1",
+    "date": "2027-03-11",
+    "traveler_ids": [
+     "noa",
+     "dana",
+     "itai",
+     "ran",
+     "yael"
+    ]
+   },
+   {
+    "transport_id": "T-ETH-R2",
+    "date": "2027-03-15",
+    "traveler_ids": [
+     "noa",
+     "dana",
+     "itai",
+     "ran",
+     "yael"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-ETH-1",
+    "check_in": "2027-03-11",
+    "check_out": "2027-03-15",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "noa",
+       "dana"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ETH-2",
+    "check_in": "2027-03-11",
+    "check_out": "2027-03-15",
+    "rooms": [
+     {
+      "room_type": "single",
+      "traveler_ids": [
+       "itai"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ETH-3",
+    "check_in": "2027-03-11",
+    "check_out": "2027-03-15",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "ran",
+       "yael"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-03-11",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-04",
+      "start": "17:00",
+      "end": "19:00",
+      "traveler_ids": [
+       "noa"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "itai",
+       "dana",
+       "yael"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-03-12",
+    "items": [
+     {
+      "activity_id": "A-ETH-02",
+      "start": "08:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-08",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "itai"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-05",
+      "start": "13:15",
+      "end": "14:45",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:15",
+      "end": "14:45",
+      "traveler_ids": [
+       "itai"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "itai"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-03-13",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "itai"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "dana"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-03-14",
+    "items": [
+     {
+      "activity_id": "A-ETH-08",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "12:30",
+      "end": "14:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "itai"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-03-15",
+    "items": [
+     {
+      "activity_id": "A-ETH-08",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "noa"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-05",
+      "start": "12:30",
+      "end": "14:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "12:30",
+      "end": "14:00",
+      "traveler_ids": [
+       "itai"
+      ]
+     }
+    ]
+   }
+  ],
+  "documents": [],
+  "budget": {
+   "total": 16300,
+   "by_category": {
+    "transport": 2800,
+    "lodging": 7120,
+    "activities": 6380,
+    "documents": 0,
+    "local_transport": 0
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "noa",
+    "issue": "אין ארוחה מתוכננת ביום שבת 2027-03-13",
+    "decision": "ביום שבת אין ארוחה מתוכננת; היום מתמלא בשנורקלינג בבוקר",
+    "reason": "אף מסעדה ברשימה לא פתוחה בשבת: A-ETH-05 ו-A-ETH-09 פתוחות רק ביום א'-ו', ו-A-ETH-06 סגורה בשבת"
+   },
+   {
+    "traveler_id": "dana",
+    "issue": "אין ארוחה מתוכננת ביום שבת 2027-03-13",
+    "decision": "ביום שבת אין ארוחה מתוכננת; היום מתמלא בשנורקלינג ובבר בערב",
+    "reason": "אף מסעדה ברשימה לא פתוחה בשבת: A-ETH-05 ו-A-ETH-09 פתוחות רק ביום א'-ו', ו-A-ETH-06 סגורה בשבת"
+   },
+   {
+    "traveler_id": "itai",
+    "issue": "אין ארוחה מתוכננת ביום שבת 2027-03-13",
+    "decision": "ביום שבת אין ארוחה מתוכננת; היום מתמלא בשנורקלינג ובבר בערב",
+    "reason": "אף מסעדה ברשימה לא פתוחה בשבת, ו-A-ETH-06 (המסעדה הצמחונית היחידה) סגורה בשבת"
+   },
+   {
+    "traveler_id": "ran",
+    "issue": "אין ארוחה מתוכננת ביום שבת 2027-03-13",
+    "decision": "ביום שבת אין ארוחה מתוכננת; היום מתמלא בשנורקלינג",
+    "reason": "אף מסעדה ברשימה לא פתוחה בשבת: A-ETH-05 ו-A-ETH-09 פתוחות רק ביום א'-ו', ו-A-ETH-06 סגורה בשבת"
+   },
+   {
+    "traveler_id": "yael",
+    "issue": "אין ארוחה מתוכננת ביום שבת 2027-03-13",
+    "decision": "ביום שבת אין ארוחה מתוכננת; היום מתמלא בשנורקלינג",
+    "reason": "אף מסעדה ברשימה לא פתוחה בשבת: A-ETH-05 ו-A-ETH-09 פתוחות רק ביום א'-ו', ו-A-ETH-06 סגורה בשבת"
+   }
+  ]
+ },
+ "trace": []
+}

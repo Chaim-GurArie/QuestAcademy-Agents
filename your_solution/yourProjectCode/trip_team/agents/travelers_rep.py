@@ -13,7 +13,7 @@ from pydantic import Field
 from ..checks import check_access
 from ..checks.plan_reader import PlanReader, to_clock, to_minutes
 from ..checks.rules import FIXED_DEPARTURE, check_hours, open_hours
-from ..facts import destination_facts, hotel_of, running_transport, shown
+from ..facts import destination_facts, hotel_of, quiet_hotels, running_transport, shown
 from ..official import compute_cost
 from ..world import World
 from .base import AGENTS, ROUNDS, Form, Result, WrongStep, run_agent
@@ -35,7 +35,8 @@ class Row(Form):
     problem: Optional[str] = Field(description="הבעיה במשפט אחד, או null אם אין. בהסבר לא נכון: מה כתוב ומה נכון")
     fixable: bool = Field(
         description="האם אפשר לתקן את הבעיה. לא: ארוחה כש-meal_possible הוא false, "
-                    "או חזרה כש-activities_not_done_yet ריק")
+                    "או חזרה כש-activities_not_done_yet ריק. כן: לילה במלון שקט כשיש מלון ב-quiet_hotels_that_fit_this_traveler "
+                    "ויש לו כסף, כי מותר לפצל את הקבוצה בין מלונות")
     suggested_fix: Optional[str] = Field(description="תיקון קצר אחד, רק אם fixable. אחרת null")
 
 
@@ -93,6 +94,7 @@ def traveler_facts(plan: dict, scenario: dict, relaxes: Iterable[str] = ()) -> l
         rows.append({
             **shown(person, TRAVELER_FIELDS),
             "hotel": hotel_of(plan, one),
+            "quiet_hotels_that_fit_this_traveler": quiet_hotels(reader.city, person),
             "activity_count": len(mine),
             "empty_full_days": [{"date": str(day), "something_possible": bool(affordable(person, day))}
                                 for day in empty],

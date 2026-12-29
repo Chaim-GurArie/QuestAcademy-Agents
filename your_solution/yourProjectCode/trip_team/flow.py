@@ -333,13 +333,17 @@ def finish(version: Version) -> dict:
     A full day on which no meal was possible is added by the code if nobody wrote about that traveler.
     """
     explained = {row["traveler_id"] for row in version.plan["tradeoffs"]}
+    wishes = {row["id"]: row.get("wishes", []) for row in version.facts}
+    wish_explained = {row["traveler_id"] for row in version.plan["tradeoffs"]
+                      if any(wish in row["issue"] for wish in wishes.get(row["traveler_id"], []))}
     rows = version.review["travelers"] if version.review else []
     added = [{"traveler_id": row["traveler_id"], "issue": row["problem"],
               "decision": "הטעות היא בנימוק של הלוגיסטיקה ביומן הריצה, והתוכנית עצמה לא השתנתה"
               if row["wrong_explanation"] == "logistics_reason" else "נשאר כך בתוכנית",
               "reason": unsolved_reason(version) if row["fixable"] else "אי אפשר לתקן את זה עם האפשרויות הקיימות"}
              for row in rows if row["problem"] and (
-                 row["fixable"] or row["wish_met"] == "no" or row["traveler_id"] not in explained)]
+                 row["fixable"] or row["traveler_id"] not in explained
+                 or (row["wish_met"] == "no" and row["traveler_id"] not in wish_explained))]
     explained |= {row["traveler_id"] for row in added}
     for row in version.facts:
         days = [day["date"] for day in row["full_days_without_meal"] if not day["meal_possible"]]
