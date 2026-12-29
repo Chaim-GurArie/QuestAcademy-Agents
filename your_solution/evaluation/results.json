@@ -939,6 +939,7 @@
   null,
   null,
   null,
+  null,
   null
  ],
  "facts_checks/s2": [
@@ -1411,7 +1412,41 @@
    "output_tokens": 123785,
    "seconds": 509
   },
-  null
+  null,
+  {
+   "errors": 0,
+   "status_wrong": 0,
+   "empty_days": 0,
+   "missed_meals": 0,
+   "no_meal_days": 0,
+   "missed_edge_meals": 0,
+   "last_day_unused": 0.7,
+   "repeats": 12,
+   "wishes_unmet": 0.7,
+   "cost": 20673.3,
+   "alternatives": 3,
+   "calls": 5,
+   "input_tokens": 101867,
+   "output_tokens": 154434,
+   "seconds": 629
+  },
+  {
+   "errors": 0,
+   "status_wrong": 0,
+   "empty_days": 0,
+   "missed_meals": 0,
+   "no_meal_days": 1,
+   "missed_edge_meals": 0,
+   "last_day_unused": 0,
+   "repeats": 7,
+   "wishes_unmet": 0.7,
+   "cost": 20858.3,
+   "alternatives": 3,
+   "calls": 6,
+   "input_tokens": 71877,
+   "output_tokens": 150009,
+   "seconds": 653
+  }
  ],
  "team/s2": [
   {
@@ -1734,6 +1769,23 @@
    "no_meal_days": 7,
    "missed_edge_meals": 0,
    "last_day_unused": 7,
+   "repeats": 0,
+   "wishes_unmet": 0,
+   "cost": 16485,
+   "alternatives": 0,
+   "calls": 10,
+   "input_tokens": 83373,
+   "output_tokens": 78025,
+   "seconds": 336
+  },
+  {
+   "errors": 0,
+   "status_wrong": 0,
+   "empty_days": 0,
+   "missed_meals": 0,
+   "no_meal_days": 7,
+   "missed_edge_meals": 0,
+   "last_day_unused": 7,
    "repeats": 5,
    "wishes_unmet": 0,
    "cost": 16480,
@@ -1795,6 +1847,40 @@
    "input_tokens": 127538,
    "output_tokens": 83749,
    "seconds": 375
+  },
+  {
+   "errors": 0,
+   "status_wrong": 0,
+   "empty_days": 0,
+   "missed_meals": 0,
+   "no_meal_days": 2,
+   "missed_edge_meals": 0,
+   "last_day_unused": 0,
+   "repeats": 7,
+   "wishes_unmet": 1,
+   "cost": 19950,
+   "alternatives": 0,
+   "calls": 11,
+   "input_tokens": 65470,
+   "output_tokens": 72912,
+   "seconds": 333
+  },
+  {
+   "errors": 0,
+   "status_wrong": 0,
+   "empty_days": 0,
+   "missed_meals": 0,
+   "no_meal_days": 2,
+   "missed_edge_meals": 0,
+   "last_day_unused": 0,
+   "repeats": 8,
+   "wishes_unmet": 1,
+   "cost": 19935,
+   "alternatives": 0,
+   "calls": 11,
+   "input_tokens": 99198,
+   "output_tokens": 66494,
+   "seconds": 302
   }
  ],
  "team/h4": [
@@ -1848,6 +1934,40 @@
    "input_tokens": 331483,
    "output_tokens": 276646,
    "seconds": 1232
+  },
+  {
+   "errors": 0,
+   "status_wrong": 0,
+   "empty_days": 0,
+   "missed_meals": 0,
+   "no_meal_days": 1,
+   "missed_edge_meals": 0,
+   "last_day_unused": 0,
+   "repeats": 6.7,
+   "wishes_unmet": 0.7,
+   "cost": 20448.3,
+   "alternatives": 3,
+   "calls": 46,
+   "input_tokens": 351442,
+   "output_tokens": 221817,
+   "seconds": 1052
+  },
+  {
+   "errors": 0,
+   "status_wrong": 0,
+   "empty_days": 0,
+   "missed_meals": 0,
+   "no_meal_days": 1,
+   "missed_edge_meals": 0,
+   "last_day_unused": 0,
+   "repeats": 8,
+   "wishes_unmet": 0.7,
+   "cost": 20993.3,
+   "alternatives": 3,
+   "calls": 47,
+   "input_tokens": 325128,
+   "output_tokens": 223813,
+   "seconds": 1060
   }
  ],
  "team_no_rep/s2": [

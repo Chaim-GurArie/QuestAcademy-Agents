@@ -1,0 +1,15 @@
+{
+ "condition": "facts",
+ "scenario": "h4",
+ "run": 5,
+ "outcome": "no_answer",
+ "finished": "2026-12-29T16:42:10",
+ "seconds": 468,
+ "slept": false,
+ "calls": 1,
+ "input_tokens": null,
+ "output_tokens": null,
+ "error": "gave no valid answer: היעד ETH לא מותר לפי דף העובדות. היעדים המותרים: LON",
+ "plan": null,
+ "trace": []
+}
