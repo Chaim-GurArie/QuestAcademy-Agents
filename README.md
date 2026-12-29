@@ -14,10 +14,10 @@ python run_team.py
 
 | תרחיש | סטטוס | עלות (ש"ח) | תקציב (ש"ח) | סבבים | `validate.py` |
 |---|---|---|---|---|---|
-| [s1: יוצאים לדרך](your_solution/outputs/trip_plan_s1.md) | `feasible` | 21,520 | 38,000 | 3 | עבר |
-| [s2: סוף שבוע עמוס](your_solution/outputs/trip_plan_s2.md) | `feasible` | 17,430 | 17,500 | 1 | עבר, עם הערה שלא הייתה פסילה |
-| [s3: האותיות הקטנות](your_solution/outputs/trip_plan_s3.md) | `feasible` | 20,220 | 30,000 | 2 | עבר |
-| [s4: דרישות ההנהלה](your_solution/outputs/trip_plan_s4.md) | `infeasible`, 3 חלופות | לונדון 25,445, אילת 16,995, אתונה בלי יעל 15,820 | 17,000 | 1 לכל חלופה | עבר |
+| [s1: יוצאים לדרך](your_solution/outputs/trip_plan_s1.md) | `feasible` | 20,160 | 38,000 | 1 | עבר, עם הערה שלא הייתה פסילה |
+| [s2: סוף שבוע עמוס](your_solution/outputs/trip_plan_s2.md) | `feasible` | 17,465 | 17,500 | 3 | עבר |
+| [s3: האותיות הקטנות](your_solution/outputs/trip_plan_s3.md) | `feasible` | 20,155 | 30,000 | 2 | עבר |
+| [s4: דרישות ההנהלה](your_solution/outputs/trip_plan_s4.md) | `infeasible`, 3 חלופות | לונדון 25,110, אילת 16,955, אתונה בלי יעל 16,085 | 17,000 | לונדון 3, אילת 1, אתונה 2 | עבר |
 
 הרצתי את התוצרים עם claude-haiku-5-5 דרך Claude Code במחשב שלי, בסקריפט זמני שלא נמצא בריפו. הקוד עצמו עובד רק דרך API. [ההסבר המלא](your_solution/yourProjectCode/README.md#הריצות-שהוגשו). הרצה חוזרת תיתן טיול אחר, כי מודל לא עונה אותו דבר פעמיים.
 

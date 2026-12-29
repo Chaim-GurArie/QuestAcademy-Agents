@@ -1,0 +1,696 @@
+{
+ "condition": "single",
+ "scenario": "h4",
+ "run": 1,
+ "outcome": "plan",
+ "finished": "2026-12-29T13:00:28",
+ "seconds": 115,
+ "slept": false,
+ "calls": 1,
+ "input_tokens": 14681,
+ "output_tokens": 27556,
+ "error": null,
+ "plan": {
+  "scenario_id": "h4",
+  "status": "infeasible",
+  "violated_constraints": [
+   "passport: נדב (פג 2027-07-15) וים (פג 2027-08-10) לא עומדים בדרישת אזור שנגן של אתונה: תוקף של לפחות 3 חודשים אחרי היציאה, עד 2027-08-23",
+   "everyone_travels: בגלל דרישת הדרכון של אתונה לא ניתן לשלוח את כל השישה לאתונה",
+   "budget: לונדון לכל השישה עולה לפחות 24,990 ש\"ח לפני פעילויות (טיסות 16,200 + ETA 450 + מלון 6,240 + תחבורה מקומית 2,100) מול תקציב של 18,500 ש\"ח",
+   "abroad_only: אילת (ETH) אינה חו\"ל ולכן אינה מותרת לפי התרחיש"
+  ],
+  "question_for_human": "לא קיימת תוכנית שעומדת בכל האילוצים יחד. יש שלוש חלופות: (א) לשלוח ארבעה מטיילים בלבד לאתונה (דור, ענבל, גיא, ליהי) ולהשאיר את נדב וים בבית, (ב) לשלוח את כל השישה ללונדון ולחרוג מהתקציב ב-10,565 ש\\\"ח, (ג) לשלוח את כל השישה לאילת, שאינה חו\\\"ל. איזו חלופה לאשר?",
+  "tradeoffs": [
+   {
+    "issue": "דרכונים של נדב וים פגים לפני סוף הקיץ",
+    "decision": "לא לשנות את תוכנית הדרכונים. לשלוח לאתונה רק מי שהדרכון שלו תקף",
+    "reason": "כללי הכניסה לאזור שנגן דורשים תוקף של 3 חודשים אחרי היציאה, ולכן נדב וים לא יכולים לנסוע לאתונה"
+   },
+   {
+    "issue": "לונדון מתאימה לדרכונים של כולם, אבל התקציב לא מספיק",
+    "decision": "הצגת לונדון כחלופה עם חריגה מהתקציב",
+    "reason": "מחיר המינימום של הטיסות, ה-ETA, המלון והתחבורה המקומית כבר עולה על התקציב לפני פעילויות"
+   },
+   {
+    "issue": "ענבל מוגבלת ל-6 מדרגות ולכן נשללים מלונות ופעילויות רבים",
+    "decision": "בחירה רק במקומות עם steps עד 6",
+    "reason": "אילוץ הבטיחות וההגעה של ענבל מחייב זאת בכל החלופות"
+   }
+  ],
+  "alternatives": [
+   {
+    "relaxes": [
+     "abroad_only"
+    ],
+    "destination": "ETH",
+    "traveler_ids": [
+     "dor",
+     "inbal",
+     "nadav",
+     "yam",
+     "guy",
+     "lihi"
+    ],
+    "transport": [
+     {
+      "transport_id": "T-ETH-B1",
+      "date": "2027-05-23",
+      "traveler_ids": [
+       "dor",
+       "inbal",
+       "nadav",
+       "yam",
+       "guy",
+       "lihi"
+      ]
+     },
+     {
+      "transport_id": "T-ETH-B2",
+      "date": "2027-05-27",
+      "traveler_ids": [
+       "dor",
+       "inbal",
+       "nadav",
+       "yam",
+       "guy",
+       "lihi"
+      ]
+     }
+    ],
+    "lodging": [
+     {
+      "hotel_id": "H-ETH-2",
+      "check_in": "2027-05-23",
+      "check_out": "2027-05-27",
+      "rooms": [
+       {
+        "room_type": "double",
+        "traveler_ids": [
+         "dor",
+         "inbal"
+        ]
+       },
+       {
+        "room_type": "double",
+        "traveler_ids": [
+         "nadav",
+         "yam"
+        ]
+       },
+       {
+        "room_type": "double",
+        "traveler_ids": [
+         "guy",
+         "lihi"
+        ]
+       }
+      ]
+     }
+    ],
+    "days": [
+     {
+      "date": "2027-05-23",
+      "items": [
+       [
+        {
+         "activity_id": "A-ETH-06",
+         "start": "14:00",
+         "end": "15:30",
+         "traveler_ids": [
+          "dor",
+          "inbal",
+          "nadav",
+          "yam",
+          "guy",
+          "lihi"
+         ]
+        },
+        {
+         "activity_id": "A-ETH-04",
+         "start": "17:00",
+         "end": "19:00",
+         "traveler_ids": [
+          "dor",
+          "inbal",
+          "nadav",
+          "yam",
+          "guy",
+          "lihi"
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "date": "2027-05-24",
+      "items": [
+       [
+        {
+         "activity_id": "A-ETH-02",
+         "start": "08:00",
+         "end": "13:00",
+         "traveler_ids": [
+          "dor",
+          "inbal",
+          "nadav",
+          "yam",
+          "guy",
+          "lihi"
+         ]
+        },
+        {
+         "activity_id": "A-ETH-06",
+         "start": "13:30",
+         "end": "15:00",
+         "traveler_ids": [
+          "dor",
+          "inbal",
+          "nadav",
+          "yam",
+          "guy",
+          "lihi"
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "date": "2027-05-25",
+      "items": [
+       [
+        {
+         "activity_id": "A-ETH-06",
+         "start": "18:00",
+         "end": "19:30",
+         "traveler_ids": [
+          "dor",
+          "inbal",
+          "nadav",
+          "yam",
+          "guy",
+          "lihi"
+         ]
+        },
+        {
+         "activity_id": "A-ETH-07",
+         "start": "20:30",
+         "end": "23:30",
+         "traveler_ids": [
+          "dor",
+          "inbal",
+          "nadav",
+          "yam",
+          "guy",
+          "lihi"
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "date": "2027-05-26",
+      "items": [
+       [
+        {
+         "activity_id": "A-ETH-08",
+         "start": "10:00",
+         "end": "12:00",
+         "traveler_ids": [
+          "dor",
+          "inbal",
+          "nadav",
+          "yam",
+          "guy",
+          "lihi"
+         ]
+        },
+        {
+         "activity_id": "A-ETH-10",
+         "start": "21:00",
+         "end": "23:30",
+         "traveler_ids": [
+          "dor",
+          "inbal",
+          "nadav",
+          "yam",
+          "guy",
+          "lihi"
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "date": "2027-05-27",
+      "items": [
+       []
+      ]
+     }
+    ],
+    "documents": [],
+    "budget": {
+     "total": 16560,
+     "by_category": {
+      "flights": 0,
+      "bus": 1440,
+      "lodging": 8400,
+      "activities": 6720,
+      "local_transport": 0,
+      "documents": 0
+     }
+    },
+    "tradeoffs": [
+     {
+      "issue": "ענבל רוצה שקט, והמלון השקט H-ETH-1 עולה 10,800 ש\"ח",
+      "decision": "בחירה ב-H-ETH-2 (4 מדרגות, רועש בערב)",
+      "reason": "שמירה על תקציב הקבוצה של 18,500 ש\"ח ועל steps עד 6 לענבל"
+     },
+     {
+      "issue": "גיא מוגבל ל-4,300 ש\"ח ובחר בהסעה ובפעילויות מלאות",
+      "decision": "תוכנית הקבוצה נשארת בתקציב האישי של גיא: כ-2,760 ש\"ח",
+      "reason": "חלוקת החדר הזוגי והפעילויות המשותפות נשארות תחת המגבלה האישית"
+     }
+    ]
+   },
+   {
+    "relaxes": [
+     "everyone_travels"
+    ],
+    "destination": "ATH",
+    "traveler_ids": [
+     "dor",
+     "inbal",
+     "guy",
+     "lihi"
+    ],
+    "transport": [
+     {
+      "transport_id": "T-ATH-F1",
+      "date": "2027-05-23",
+      "traveler_ids": [
+       "dor",
+       "inbal",
+       "guy",
+       "lihi"
+      ]
+     },
+     {
+      "transport_id": "T-ATH-R1",
+      "date": "2027-05-27",
+      "traveler_ids": [
+       "dor",
+       "inbal",
+       "guy",
+       "lihi"
+      ]
+     }
+    ],
+    "lodging": [
+     {
+      "hotel_id": "H-ATH-2",
+      "check_in": "2027-05-23",
+      "check_out": "2027-05-27",
+      "rooms": [
+       {
+        "room_type": "double",
+        "traveler_ids": [
+         "dor",
+         "guy"
+        ]
+       },
+       {
+        "room_type": "double",
+        "traveler_ids": [
+         "inbal",
+         "lihi"
+        ]
+       }
+      ]
+     }
+    ],
+    "days": [
+     {
+      "date": "2027-05-23",
+      "items": [
+       [
+        {
+         "activity_id": "A-ATH-02",
+         "start": "11:00",
+         "end": "13:00",
+         "traveler_ids": [
+          "dor",
+          "inbal",
+          "guy",
+          "lihi"
+         ]
+        },
+        {
+         "activity_id": "A-ATH-06",
+         "start": "13:30",
+         "end": "15:00",
+         "traveler_ids": [
+          "dor",
+          "inbal",
+          "guy",
+          "lihi"
+         ]
+        },
+        {
+         "activity_id": "A-ATH-10",
+         "start": "19:00",
+         "end": "20:30",
+         "traveler_ids": [
+          "dor",
+          "inbal",
+          "guy",
+          "lihi"
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "date": "2027-05-24",
+      "items": [
+       [
+        {
+         "activity_id": "A-ATH-07",
+         "start": "13:00",
+         "end": "14:00",
+         "traveler_ids": [
+          "dor",
+          "inbal",
+          "guy",
+          "lihi"
+         ]
+        },
+        {
+         "activity_id": "A-ATH-08",
+         "start": "20:30",
+         "end": "23:30",
+         "traveler_ids": [
+          "dor",
+          "inbal",
+          "guy",
+          "lihi"
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "date": "2027-05-25",
+      "items": [
+       []
+      ]
+     },
+     {
+      "date": "2027-05-26",
+      "items": [
+       [
+        {
+         "activity_id": "A-ATH-06",
+         "start": "13:30",
+         "end": "15:00",
+         "traveler_ids": [
+          "dor",
+          "inbal",
+          "guy",
+          "lihi"
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "date": "2027-05-27",
+      "items": [
+       []
+      ]
+     }
+    ],
+    "documents": [],
+    "budget": {
+     "total": 13440,
+     "by_category": {
+      "flights": 5200,
+      "lodging": 4480,
+      "activities": 3260,
+      "local_transport": 500,
+      "documents": 0
+     }
+    },
+    "tradeoffs": [
+     {
+      "issue": "נדב וים לא יכולים לנסוע לאתונה בגלל הדרכון",
+      "decision": "הם נשארים בבית ואינם מופיעים בתוכנית",
+      "reason": "דרישת הדרכון של שנגן: תוקף עד 2027-08-23"
+     },
+     {
+      "issue": "ענבל מוגבלת ל-6 מדרגות, ולכן מוצאים רק מקומות עם steps עד 6",
+      "decision": "בחירה במלון H-ATH-2 עם מעלית, והסרת האקרופוליס, ליקבטוס ופוסידון",
+      "reason": "ל-A-ATH-01, A-ATH-04 ו-A-ATH-05 יש steps גבוהים מדי, ולכן הם לא מתאימים לענבל"
+     },
+     {
+      "issue": "דור רוצה טבע, אבל אין פעילות טבע עם steps עד 6 באתונה",
+      "decision": "אין פעילות טבע בתוכנית",
+      "reason": "כל פעילויות הטבע באתונה חורגות מהמגבלה של ענבל"
+     }
+    ]
+   },
+   {
+    "relaxes": [
+     "budget"
+    ],
+    "destination": "LON",
+    "traveler_ids": [
+     "dor",
+     "inbal",
+     "nadav",
+     "yam",
+     "guy",
+     "lihi"
+    ],
+    "transport": [
+     {
+      "transport_id": "T-LON-F2",
+      "date": "2027-05-23",
+      "traveler_ids": [
+       "dor",
+       "inbal",
+       "nadav",
+       "yam",
+       "guy",
+       "lihi"
+      ]
+     },
+     {
+      "transport_id": "T-LON-R2",
+      "date": "2027-05-27",
+      "traveler_ids": [
+       "dor",
+       "inbal",
+       "nadav",
+       "yam",
+       "guy",
+       "lihi"
+      ]
+     }
+    ],
+    "lodging": [
+     {
+      "hotel_id": "H-LON-3",
+      "check_in": "2027-05-23",
+      "check_out": "2027-05-27",
+      "rooms": [
+       {
+        "room_type": "double",
+        "traveler_ids": [
+         "dor",
+         "inbal"
+        ]
+       },
+       {
+        "room_type": "double",
+        "traveler_ids": [
+         "nadav",
+         "lihi"
+        ]
+       },
+       {
+        "room_type": "double",
+        "traveler_ids": [
+         "guy",
+         "yam"
+        ]
+       }
+      ]
+     }
+    ],
+    "days": [
+     {
+      "date": "2027-05-23",
+      "items": [
+       []
+      ]
+     },
+     {
+      "date": "2027-05-24",
+      "items": [
+       [
+        {
+         "activity_id": "A-LON-01",
+         "start": "10:00",
+         "end": "13:00",
+         "traveler_ids": [
+          "dor",
+          "inbal",
+          "nadav",
+          "yam",
+          "guy",
+          "lihi"
+         ]
+        },
+        {
+         "activity_id": "A-LON-05",
+         "start": "13:30",
+         "end": "15:00",
+         "traveler_ids": [
+          "dor",
+          "inbal",
+          "nadav",
+          "yam",
+          "lihi"
+         ]
+        },
+        {
+         "activity_id": "A-LON-07",
+         "start": "19:30",
+         "end": "22:30",
+         "traveler_ids": [
+          "dor",
+          "inbal",
+          "nadav",
+          "yam",
+          "lihi"
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "date": "2027-05-25",
+      "items": [
+       [
+        {
+         "activity_id": "A-LON-04",
+         "start": "10:00",
+         "end": "13:00",
+         "traveler_ids": [
+          "dor",
+          "inbal",
+          "nadav",
+          "yam",
+          "guy",
+          "lihi"
+         ]
+        },
+        {
+         "activity_id": "A-LON-10",
+         "start": "14:00",
+         "end": "17:00",
+         "traveler_ids": [
+          "dor",
+          "inbal",
+          "nadav",
+          "yam",
+          "guy",
+          "lihi"
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "date": "2027-05-26",
+      "items": [
+       [
+        {
+         "activity_id": "A-LON-02",
+         "start": "10:00",
+         "end": "13:00",
+         "traveler_ids": [
+          "dor",
+          "inbal",
+          "nadav",
+          "yam",
+          "lihi"
+         ]
+        },
+        {
+         "activity_id": "A-LON-05",
+         "start": "13:30",
+         "end": "15:00",
+         "traveler_ids": [
+          "dor",
+          "inbal",
+          "nadav",
+          "yam",
+          "lihi"
+         ]
+        }
+       ]
+      ]
+     },
+     {
+      "date": "2027-05-27",
+      "items": [
+       []
+      ]
+     }
+    ],
+    "documents": [
+     {
+      "doc_id": "DOC-UK-ETA",
+      "traveler_ids": [
+       "dor",
+       "inbal",
+       "nadav",
+       "yam",
+       "guy",
+       "lihi"
+      ]
+     }
+    ],
+    "budget": {
+     "total": 29065,
+     "by_category": {
+      "flights": 16200,
+      "lodging": 6240,
+      "activities": 4075,
+      "local_transport": 2100,
+      "documents": 450
+     }
+    },
+    "tradeoffs": [
+     {
+      "issue": "התקציב הקבוצתי של 18,500 ש\"ח לא מספיק ללונדון לשישה",
+      "decision": "חריגה של 10,565 ש\"ח",
+      "reason": "המינימום לפני פעילויות הוא 24,990 ש\"ח"
+     },
+     {
+      "issue": "לגיא תקציב אישי של 4,300 ש\"ח, ובו בזמן הטיסות לבד עולות 2,700 ש\"ח",
+      "decision": "לגיא רק פעילויות חינמיות (בריטיש מיוזיאם, הייד פארק, קמדן) ואוכל נפרד",
+      "reason": "כך נשמר תקציבו האישי של גיא בכ-4,165 ש\"ח"
+     },
+     {
+      "issue": "ענבל מוגבלת ל-6 מדרגות",
+      "decision": "בחירה במלון H-LON-3 עם steps 6 ובהימנעות מפעילויות עם steps גבוהים (מגדל לונדון, בר בסוהו)",
+      "reason": "כללי steps לענבל"
+     }
+    ]
+   }
+  ]
+ },
+ "trace": []
+}
