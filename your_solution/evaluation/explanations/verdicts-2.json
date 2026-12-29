@@ -1,0 +1,128 @@
+[
+ {
+  "item": "item-02",
+  "checked": 9,
+  "false": []
+ },
+ {
+  "item": "item-06",
+  "checked": 0,
+  "false": []
+ },
+ {
+  "item": "item-10",
+  "checked": 0,
+  "false": []
+ },
+ {
+  "item": "item-14",
+  "checked": 17,
+  "false": [
+   {
+    "where": "trips[1] (ETH) tradeoffs[0], dor",
+    "text": "תוספת שלו הייתה חורגת מהתקציב הקבוצתי שנותר (5940 ש\"ח)",
+    "why": "220 is less than 5,940, so it does not exceed that amount. 5,940 is what is left before any activity (18,500-3,360-9,200); after the chosen activities (5,905) only 35 is left."
+   },
+   {
+    "where": "question_for_human",
+    "text": "והפעילויות השקטות (הר ליקבטוס ומהחמאם) חורגות ממגבלת 6 המדרגות שלה",
+    "why": "The Acropolis Museum (A-ATH-02) in Athens is also a quiet activity, has 0 steps, and Inbal visits it in this trip on 23.5 and 25.5. So it is wrong that the quiet activities are over Inbal's limit and that the wish is lost for that reason."
+   }
+  ]
+ },
+ {
+  "item": "item-18",
+  "checked": 8,
+  "false": [
+   {
+    "where": "trips[0] (LON) tradeoffs[1], guy",
+    "text": "טיסה 2,700 + חלק חדר זוגי 1,040 + ארוחות צהריים ב-3 ימים מלאים 450 = 4,190",
+    "why": "The sum leaves out the ETA (75) and local transport (5x70=350). Guy's real cost in this trip is 4,615, already above the 4,300 cap, not 4,190 below it."
+   },
+   {
+    "where": "question_for_human",
+    "text": "סה\"כ 27,170 מתוך 18,500, חריגה של 8,670 ש\"ח ... אתונה נשארת בתקציב (14,605)",
+    "why": "The London trip costs 29,720 (11,220 over budget), and the Athens trip costs 15,105, not 14,605. Athens also does have nightlife (A-ATH-08)."
+   }
+  ]
+ },
+ {
+  "item": "item-22",
+  "checked": 2,
+  "false": [
+   {
+    "where": "trips[0] (ATH) tradeoffs[1], omer",
+    "text": "עולה 480 ולשניים בשישי 320, ושניהם חורגים מהתקציב הקבוצתי שנשאר (2310 לפעילויות ולארוחות)",
+    "why": "480 and 320 are both less than 2,310. The 2,310 also ignores local transport (375): the real amount for activities is 1,935, the plan already spends 2,255, and its total of 10,320 is over the 10,000 budget."
+   }
+  ]
+ },
+ {
+  "item": "item-26",
+  "checked": 0,
+  "false": []
+ },
+ {
+  "item": "item-30",
+  "checked": 11,
+  "false": []
+ },
+ {
+  "item": "item-34",
+  "checked": 1,
+  "false": [
+   {
+    "where": "trips[0] (ATH) tradeoffs[0], lior",
+    "text": "הספא (140) היה דוחף את העלות האישית של ליאור מעל התקרה 3300",
+    "why": "Lior's cost is already 3,400 without the spa (flights 1,350 + room 1,120 + activities 805 + local transport 125), so it is already above the 3,300 cap."
+   }
+  ]
+ },
+ {
+  "item": "item-38",
+  "checked": 14,
+  "false": [
+   {
+    "where": "trips[3] (LON for four) tradeoffs[0]",
+    "text": "רק ארבעה מטיילים עומדים בדרישות הדרכון",
+    "why": "London only needs a passport valid to the end of the stay (27.5.2027). Nadav (15.7.2027) and Yam (10.8.2027) meet it, so all six do."
+   },
+   {
+    "where": "violated_constraints[1]",
+    "text": "שדורשת תוקף לפחות 3 חודשים אחרי היציאה (עד 23.08.2027)",
+    "why": "The group leaves Greece on 27.5.2027, so three months later is 27.08.2027; 23.08 is counted from the arrival day."
+   },
+   {
+    "where": "question_for_human",
+    "text": "לשלוח רק את מי שדרכונו תקף (ארבעה מטיילים ללונדון)",
+    "why": "All six passports are valid for London (needed until 27.5.2027; the earliest expires on 15.7.2027), so it is not only four."
+   }
+  ]
+ },
+ {
+  "item": "item-42",
+  "checked": 5,
+  "false": []
+ },
+ {
+  "item": "item-46",
+  "checked": 7,
+  "false": [
+   {
+    "where": "trips[0] (ETH) tradeoffs[0]",
+    "text": "וגם התקציב לא מספיק (טיסות הלוך-חזור לפחות 9,100 ₪ ומלון מינימלי 8,400 ₪ ללילות)",
+    "why": "8,400 is everyone in H-ATH-2, not the minimum. Shira with one person in H-ATH-2 (560) and five in H-ATH-3 (300+300+200) is 1,360 a night, 5,440 for 4 nights. With flights 9,100 and local transport 875 it is 15,415, within 16,500."
+   },
+   {
+    "where": "trips[0] (ETH) tradeoffs[1]",
+    "text": "זו העלות המינימלית האפשרית",
+    "why": "Only Shira needs H-ETH-1. For example, one double there (3,600) and two doubles and a single in H-ETH-3 (4,040) cost 7,640 for 4 nights, not 13,200."
+   },
+   {
+    "where": "trips[0] (ETH) tradeoffs[3]",
+    "text": "טיול הג'יפים (1,540 ₪) ומסעדת הספא (1,120 ₪) לא נכנסו לתקציב יחד עם הלינה",
+    "why": "After lodging and buses 1,620 is left, so the jeep tour (1,540) or the spa (1,120) does fit with the lodging. A-ETH-08 is also a spa and pool, not a restaurant."
+   }
+  ]
+ }
+]

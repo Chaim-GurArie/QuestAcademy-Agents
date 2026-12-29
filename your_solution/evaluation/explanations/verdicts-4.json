@@ -1,0 +1,102 @@
+[
+ {
+  "item": "item-04",
+  "checked": 6,
+  "false": [
+   {
+    "where": "tradeoffs[0]",
+    "text": "העלות האישית של עופר תהיה 5005",
+    "why": "Omits ETA 75 and local transport 350. With a Sunday meal Ofer's cost is 5430 (2700+1500+75+350+600+205); even without it it is 5280, already above the 4900 cap."
+   },
+   {
+    "where": "tradeoffs[1]",
+    "text": "עם F1 העלות האישית של עופר תהיה 4955",
+    "why": "Omits ETA 75 and local transport 350. With F1 the cost is 5380; with the chosen F2 it is 5280, also above 4900."
+   }
+  ]
+ },
+ {
+  "item": "item-08",
+  "checked": 10,
+  "false": [
+   {
+    "where": "tradeoffs[1]",
+    "text": "עולה לפחות 2,800 ₪ לאדם (1,350 + 1,450), כלומר כ-14,000 ₪ לקבוצה",
+    "why": "The cheapest London round trip is 2,700 per person (F2 1,350 + R2 1,350), 13,500 for five."
+   },
+   {
+    "where": "tradeoffs[8]",
+    "text": "אין טיסות או אוטובוסים בשישי ושבת",
+    "why": "There is Friday service: T-ETH-F1, T-ETH-B1, T-ETH-R1 and T-ETH-B2 all run on fri. Only Saturday has none."
+   }
+  ]
+ },
+ {
+  "item": "item-12",
+  "checked": 5,
+  "false": []
+ },
+ {
+  "item": "item-16",
+  "checked": 5,
+  "false": []
+ },
+ {
+  "item": "item-20",
+  "checked": 6,
+  "false": []
+ },
+ {
+  "item": "item-24",
+  "checked": 4,
+  "false": []
+ },
+ {
+  "item": "item-28",
+  "checked": 12,
+  "false": [
+   {
+    "where": "tradeoffs[6]",
+    "text": "לצאת מהמלון לא יאוחר מ-14:15",
+    "why": "17:30 minus 180 min check-in is 14:30, minus 75 min transfer is 13:15, not 14:15."
+   },
+   {
+    "where": "tradeoffs[11]",
+    "text": "לא נותר מקום להוספות",
+    "why": "660 remain; a meal at A-LON-05 for all four costs 600 and fits, also within Ofer's cap (4,520+150=4,670 of 4,900)."
+   }
+  ]
+ },
+ {
+  "item": "item-32",
+  "checked": 9,
+  "false": [
+   {
+    "where": "tradeoffs[2]",
+    "text": "שני חדרים זוגיים ויחיד מתאימים לשלושה מטיילים בזול ביותר",
+    "why": "The trip has one double and one single (560+420 per night, 3,920 in total), not two doubles and a single, which would sleep five and cost 6,160."
+   }
+  ]
+ },
+ {
+  "item": "item-36",
+  "checked": 0,
+  "false": []
+ },
+ {
+  "item": "item-40",
+  "checked": 5,
+  "false": []
+ },
+ {
+  "item": "item-44",
+  "checked": 8,
+  "false": [
+   {
+    "where": "tradeoffs[2]",
+    "text": "מוזיאון מונסטיראקי (9)",
+    "why": "No such museum exists in the data. The Athens place with 9 steps is the historic hammam and spa, A-ATH-09."
+   }
+  ]
+ }
+]

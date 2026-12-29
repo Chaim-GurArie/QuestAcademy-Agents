@@ -1,0 +1,102 @@
+[
+ {
+  "item": "item-03",
+  "checked": 0,
+  "false": []
+ },
+ {
+  "item": "item-07",
+  "checked": 7,
+  "false": [
+   {
+    "where": "trips[0].tradeoffs[0].reason (ETH)",
+    "text": "לפחות 3 חודשים אחרי היציאה (עד 2027-06-21)",
+    "why": "The rule counts 3 months after leaving the destination. The trip ends 2027-03-25, so the required date is 2027-06-25, not 2027-06-21 (which counts from the start date). Yael's passport (2027-05-20) fails either way."
+   },
+   {
+    "where": "trips[0].tradeoffs[1] (ETH)",
+    "text": "לונדון (LON) נפסלה ... כ-19,555 ש\"ח ... וזה כמעט מתקציב הקבוצה של 30,000 ש\"ח",
+    "why": "19,555 is about 65% of 30,000, not almost the budget. With local transport (70*5*5=1,750) the minimum is 21,305, leaving 8,695. Yael's passport is valid, H-LON-3 has 6 steps (Dana's limit is 10) and Ran's base cost with the cheapest flights, even in a single room there, is 4,645 of 6,000 (2,700 + 1,520 + 350 + 75), so London is not ruled out by the reason given."
+   },
+   {
+    "where": "trips[0].tradeoffs[2].reason (ETH)",
+    "text": "איתי מתכנן ערבי חיי לילה בברים הקרובים בטיילת",
+    "why": "The chosen hotel H-ETH-1 is described in hotels.json as far from the promenade ('רחוק מהטיילת'). The hotel facing the bars is H-ETH-2."
+   }
+  ]
+ },
+ {
+  "item": "item-11",
+  "checked": 15,
+  "false": [
+   {
+    "where": "question_for_human",
+    "text": "אתונה: בתקציב (13250 מתוך 18500)",
+    "why": "The Athens trip costs 13,750: transport 5,400 + lodging 3,440 + activities and meals 4,410 + local transport 500. Its own budget also says 13,750."
+   }
+  ]
+ },
+ {
+  "item": "item-15",
+  "checked": 0,
+  "false": []
+ },
+ {
+  "item": "item-19",
+  "checked": 13,
+  "false": [
+   {
+    "where": "trips[1].tradeoffs[0].reason (ATH)",
+    "text": "דרישת הדרכון של שנגן: תוקף עד 2027-08-23",
+    "why": "3 months after leaving Athens on 2027-05-27 is 2027-08-27, not 2027-08-23 (which counts from the start date)."
+   },
+   {
+    "where": "violated_constraints[0]",
+    "text": "תוקף של לפחות 3 חודשים אחרי היציאה, עד 2027-08-23",
+    "why": "3 months after leaving Athens on 2027-05-27 is 2027-08-27, not 2027-08-23."
+   }
+  ]
+ },
+ {
+  "item": "item-23",
+  "checked": 5,
+  "false": []
+ },
+ {
+  "item": "item-27",
+  "checked": 5,
+  "false": []
+ },
+ {
+  "item": "item-31",
+  "checked": 1,
+  "false": [
+   {
+    "where": "trips[0].tradeoffs[0].reason (LON)",
+    "text": "וסך הוצאותיו היה 5,120, מעל התקרה האישית של 4,900",
+    "why": "Ofer's cost in the trip is 5,085 (flights 2,800 + room 1,040 + meals 600 + activities 220 + local transport 350 + ETA 75), already above 4,900. With 460 more it would be 5,545, not 5,120; 5,120 leaves out the 425 for local transport and ETA."
+   }
+  ]
+ },
+ {
+  "item": "item-35",
+  "checked": 6,
+  "false": []
+ },
+ {
+  "item": "item-39",
+  "checked": 6,
+  "false": []
+ },
+ {
+  "item": "item-43",
+  "checked": 7,
+  "false": [
+   {
+    "where": "trips[0].tradeoffs[5].reason (ETH)",
+    "text": "והטיסה הלוך היא ביום חמישי והחזרה ביום שני",
+    "why": "There is no flight in the trip: the outbound on Thursday 2027-03-11 is bus T-ETH-B1 and the return on Monday is bus T-ETH-B2."
+   }
+  ]
+ }
+]

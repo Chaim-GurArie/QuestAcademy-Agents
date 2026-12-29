@@ -1,0 +1,119 @@
+[
+ {
+  "item": "item-01",
+  "checked": 6,
+  "false": [
+   {
+    "where": "LON tradeoffs[4] (ofer)",
+    "text": "הוספת השייט הייתה מעלה את הסה\"כ הקבוצתי מ-19955 ל-20065",
+    "why": "The trip total is 21655, not 19955 (11200+6000+2755+300+1400); with the cruise it would be 21765. The plan is already 1655 over 20000."
+   },
+   {
+    "where": "LON tradeoffs[5] (barak)",
+    "text": "מופע בעלות 420 היה מביא את הסה\"כ הקבוצתי ל-20245 (19825 + 420)",
+    "why": "Without the two bar evenings (260) the trip costs 21395, not 19825; with the show it would be 21815, not 20245."
+   }
+  ]
+ },
+ {
+  "item": "item-05",
+  "checked": 3,
+  "false": []
+ },
+ {
+  "item": "item-09",
+  "checked": 11,
+  "false": [
+   {
+    "where": "ETH tradeoffs[6] (shira)",
+    "text": "שירה בשנורקלינג בשעה 08:30, שקטה, עם 0 מדרגות",
+    "why": "Snorkelling A-ETH-01 has 8 steps, not 0, which is above Shira's limit of 3."
+   }
+  ]
+ },
+ {
+  "item": "item-13",
+  "checked": 16,
+  "false": [
+   {
+    "where": "ATH tradeoffs[1] (inbal)",
+    "text": "בשאר הימים היא מבקרת במוזיאון האקרופוליס השקט (A-ATH-02)",
+    "why": "Inbal visits the museum on 23, 25 and 26 May only; on Thursday 27 May they have only a meal at A-ATH-07."
+   }
+  ]
+ },
+ {
+  "item": "item-17",
+  "checked": 7,
+  "false": []
+ },
+ {
+  "item": "item-21",
+  "checked": 9,
+  "false": [
+   {
+    "where": "ETH tradeoffs[1]",
+    "text": "התמחור הזול ביותר הוא 3,300 ₪ ללילה",
+    "why": "3300 is the price of 4 rooms in H-ETH-1 only. Cheaper: Shira in a single at H-ETH-1 (600) and three doubles at H-ETH-3 (3x380) is 1740 a night; all in H-ETH-3 is 1390."
+   }
+  ]
+ },
+ {
+  "item": "item-25",
+  "checked": 9,
+  "false": []
+ },
+ {
+  "item": "item-29",
+  "checked": 8,
+  "false": [
+   {
+    "where": "ETH tradeoffs[0]",
+    "text": "זהו היעד היחיד שעומד בכל האילוצים ... [לונדון] נשאר תקציב קטן מאוד לפעילויות ולמלונות",
+    "why": "London also meets the constraints: Yael's passport (20.5.2027) is valid through the stay, H-LON-1 has 2 steps. After flights 13500, ETA 375 and local transport 1750, 14375 of 30000 is left; H-LON-1 for 4 nights (2 doubles + single) is 10000, leaving 4375. Ran would be at 4925 before activities, under 6000."
+   }
+  ]
+ },
+ {
+  "item": "item-33",
+  "checked": 9,
+  "false": []
+ },
+ {
+  "item": "item-37",
+  "checked": 20,
+  "false": []
+ },
+ {
+  "item": "item-41",
+  "checked": 2,
+  "false": [
+   {
+    "where": "LON tradeoffs[1] (ofer)",
+    "text": "ב-H-LON-3 הסכום 4650",
+    "why": "Ofer's cost at H-LON-3 is 5075 (2800+1040+810+ETA 75+local transport 350), above the 4900 cap, not 4650; at H-LON-2 it would be 5535, not 5110."
+   }
+  ]
+ },
+ {
+  "item": "item-45",
+  "checked": 3,
+  "false": [
+   {
+    "where": "ATH tradeoffs[0] (lior)",
+    "text": "מחושב עכשיו 3155 ... ברים (100) היו מביאים ל-3255 ... תוספת לא מוסברת של 125",
+    "why": "Lior's cost is 3280 (1350+1120+685+125), not 3155; the 125 is local transport (25x5 days). With the bar it would be 3380, above the 3300 cap, not 3255."
+   },
+   {
+    "where": "ATH tradeoffs[1] (omer)",
+    "text": "ועכשיו הסכום 9590",
+    "why": "The trip total is 9965 (4050+3040+2500+375), not 9590, which omits local transport."
+   },
+   {
+    "where": "ATH tradeoffs[2] (maya)",
+    "text": "מאיה אוכלת בגריל עם ליאור ביום שני ובימים שלישי עד שישי",
+    "why": "On Monday Lior eats at the tavern A-ATH-06 with Omer (12:00-13:30); Maya eats alone at the grill A-ATH-07. They share the grill only Tuesday to Friday."
+   }
+  ]
+ }
+]
