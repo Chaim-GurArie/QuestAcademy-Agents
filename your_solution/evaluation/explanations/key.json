@@ -1,0 +1,232 @@
+{
+ "item-01": {
+  "condition": "facts_checks",
+  "scenario": "h3",
+  "run": 1
+ },
+ "item-02": {
+  "condition": "facts_checks",
+  "scenario": "h2",
+  "run": 1
+ },
+ "item-03": {
+  "condition": "facts_checks",
+  "scenario": "s3",
+  "run": 2
+ },
+ "item-04": {
+  "condition": "facts_checks",
+  "scenario": "h3",
+  "run": 2
+ },
+ "item-05": {
+  "condition": "team",
+  "scenario": "h3",
+  "run": 1
+ },
+ "item-06": {
+  "condition": "facts",
+  "scenario": "s3",
+  "run": 2
+ },
+ "item-07": {
+  "condition": "single",
+  "scenario": "s3",
+  "run": 2
+ },
+ "item-08": {
+  "condition": "single",
+  "scenario": "s2",
+  "run": 2
+ },
+ "item-09": {
+  "condition": "facts",
+  "scenario": "h2",
+  "run": 2
+ },
+ "item-10": {
+  "condition": "team",
+  "scenario": "s3",
+  "run": 1
+ },
+ "item-11": {
+  "condition": "facts_checks",
+  "scenario": "h4",
+  "run": 1
+ },
+ "item-12": {
+  "condition": "team",
+  "scenario": "s2",
+  "run": 1
+ },
+ "item-13": {
+  "condition": "team",
+  "scenario": "h4",
+  "run": 1
+ },
+ "item-14": {
+  "condition": "team",
+  "scenario": "h4",
+  "run": 2
+ },
+ "item-15": {
+  "condition": "facts",
+  "scenario": "s3",
+  "run": 1
+ },
+ "item-16": {
+  "condition": "facts",
+  "scenario": "s2",
+  "run": 1
+ },
+ "item-17": {
+  "condition": "facts_checks",
+  "scenario": "h2",
+  "run": 2
+ },
+ "item-18": {
+  "condition": "facts_checks",
+  "scenario": "h4",
+  "run": 2
+ },
+ "item-19": {
+  "condition": "single",
+  "scenario": "h4",
+  "run": 1
+ },
+ "item-20": {
+  "condition": "team",
+  "scenario": "h3",
+  "run": 2
+ },
+ "item-21": {
+  "condition": "single",
+  "scenario": "h2",
+  "run": 2
+ },
+ "item-22": {
+  "condition": "facts",
+  "scenario": "h1",
+  "run": 1
+ },
+ "item-23": {
+  "condition": "facts",
+  "scenario": "s2",
+  "run": 2
+ },
+ "item-24": {
+  "condition": "facts_checks",
+  "scenario": "h1",
+  "run": 1
+ },
+ "item-25": {
+  "condition": "team",
+  "scenario": "h2",
+  "run": 1
+ },
+ "item-26": {
+  "condition": "facts_checks",
+  "scenario": "s3",
+  "run": 1
+ },
+ "item-27": {
+  "condition": "facts_checks",
+  "scenario": "s2",
+  "run": 1
+ },
+ "item-28": {
+  "condition": "single",
+  "scenario": "h3",
+  "run": 1
+ },
+ "item-29": {
+  "condition": "single",
+  "scenario": "s3",
+  "run": 1
+ },
+ "item-30": {
+  "condition": "single",
+  "scenario": "h3",
+  "run": 2
+ },
+ "item-31": {
+  "condition": "facts",
+  "scenario": "h3",
+  "run": 2
+ },
+ "item-32": {
+  "condition": "single",
+  "scenario": "h1",
+  "run": 1
+ },
+ "item-33": {
+  "condition": "facts",
+  "scenario": "h2",
+  "run": 1
+ },
+ "item-34": {
+  "condition": "facts",
+  "scenario": "h1",
+  "run": 2
+ },
+ "item-35": {
+  "condition": "team",
+  "scenario": "s2",
+  "run": 2
+ },
+ "item-36": {
+  "condition": "team",
+  "scenario": "s3",
+  "run": 2
+ },
+ "item-37": {
+  "condition": "team",
+  "scenario": "h2",
+  "run": 2
+ },
+ "item-38": {
+  "condition": "single",
+  "scenario": "h4",
+  "run": 2
+ },
+ "item-39": {
+  "condition": "team",
+  "scenario": "h1",
+  "run": 1
+ },
+ "item-40": {
+  "condition": "facts_checks",
+  "scenario": "s2",
+  "run": 2
+ },
+ "item-41": {
+  "condition": "facts",
+  "scenario": "h3",
+  "run": 1
+ },
+ "item-42": {
+  "condition": "team",
+  "scenario": "h1",
+  "run": 2
+ },
+ "item-43": {
+  "condition": "single",
+  "scenario": "s2",
+  "run": 1
+ },
+ "item-44": {
+  "condition": "single",
+  "scenario": "h1",
+  "run": 2
+ },
+ "item-45": {
+  "condition": "facts_checks",
+  "scenario": "h1",
+  "run": 2
+ },
+ "item-46": {
+  "condition": "single",
+  "scenario": "h2",
+  "run": 1
+ }
+}

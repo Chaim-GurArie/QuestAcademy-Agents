@@ -80,9 +80,10 @@ def cell(rows: list, key: str) -> str:
 def summary(found: dict, names: list[str]) -> list[str]:
     """Return a table with the average of each number over the runs of some scenarios, and its lowest and highest run."""
     lines = ["", "| | " + " | ".join(NAMES.values()) + " |", "|---" * (len(NAMES) + 1) + "|"]
-    runs = {one: [row for name in names for row in found[one, name] if row] for one in NAMES}
-    lines.append("| ריצות עם שגיאה בבודק הרשמי | " + " | ".join(
-        f"{sum(row['errors'] > 0 for row in runs[one])} מתוך {len(runs[one])}" for one in NAMES) + " |")
+    every = {one: [row for name in names for row in found[one, name]] for one in NAMES}
+    runs = {one: [row for row in rows if row] for one, rows in every.items()}
+    lines.append("| ריצות שלא עברו את הבודק הרשמי, או בלי תוכנית | " + " | ".join(
+        f"{sum(row is None or row['errors'] > 0 for row in rows)} מתוך {len(rows)}" for rows in every.values()) + " |")
     for key, label in {**dict(list(QUALITY.items())[1:]), **PRICE}.items():
         cells = []
         for one in NAMES:
