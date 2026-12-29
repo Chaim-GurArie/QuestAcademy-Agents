@@ -12,7 +12,10 @@ from concurrent.futures import ThreadPoolExecutor
 
 from evaluation.baselines import CONDITIONS
 from trip_team import llm
-from trip_team.flow import Team, TeamError
+from trip_team.agents import itinerary, logistics
+from trip_team.agents.rules_checker import check_rules
+from trip_team.agents.travelers_rep import traveler_facts
+from trip_team.flow import Team, TeamError, Version, describe_rules
 from trip_team.llm import LLMError, Usage
 from trip_team.run_log import clean
 from trip_team.trace import Trace
@@ -24,6 +27,25 @@ SCENARIOS = {path.stem: path for folder in (PACK / "scenarios", HERE / "scenario
 TESTED = ["s2", "s3", "h1", "h2", "h3", "h4"]
 NO_ANSWER = ("No valid JSON", "gave no valid answer", "legal alternatives were found", "final checks refused")
 calls = threading.local()  # .count: the requests of the run that this thread is doing
+
+
+class TeamWithoutRep(Team):
+    """The same team, but no one checks the explanations and the fairness of a legal plan."""
+
+    def check(self, job, bookings: dict, activities: dict) -> Version:
+        """Ask only the rules checker. The review says that nothing is wrong."""
+        plan = itinerary.build_plan(logistics.build_plan(bookings, job.scenario), activities, job.scenario)
+        self.send("rules_checker", "propose", "תוכנית מלאה. האם היא מותרת?")
+        rules = self.trace.call("rules_checker", lambda: check_rules(plan, self.scenario, job.relaxes), describe_rules)
+        nothing = {"wish_met": "not_relevant", "explanations_correct": True, "wrong_explanation": None,
+                   "problem": None, "fixable": False, "suggested_fix": None}
+        review = {"verdict": "approve", "travelers": [{"traveler_id": person["id"], **nothing}
+                                                      for person in job.scenario["travelers"]]}
+        return Version(self.trace.round, bookings, activities, plan, rules["violations"],
+                       None if rules["violations"] else review, [], facts=traveler_facts(plan, job.scenario, job.relaxes))
+
+
+TEAMS = {"team": Team, "team_no_rep": TeamWithoutRep}
 
 
 def count_calls() -> None:
@@ -42,15 +64,15 @@ def run_cell(condition: str, name: str, number: int) -> None:
     calls.count, plan, error, usage = 0, None, None, Usage()
     awake, clock = time.monotonic(), time.time()
     try:
-        if condition == "team":
-            plan = Team(scenario, trace).run()
+        if condition in TEAMS:
+            plan = TEAMS[condition](scenario, trace).run()
         else:
             plan, usage = CONDITIONS[condition](scenario)
     except (LLMError, TeamError) as problem:
         error, usage = str(problem), getattr(problem, "usage", usage)
     except Exception as problem:
         error = f"Unexpected {type(problem).__name__}: {problem}"
-    if condition == "team":
+    if condition in TEAMS:
         usage = Usage.total(trace.usage)
     seconds, passed = time.monotonic() - awake, time.time() - clock
     outcome = "plan" if plan is not None else "no_answer" if error is None or any(
@@ -73,7 +95,7 @@ def main() -> None:
     parser.add_argument("--times", type=int, default=3)
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--only", nargs="+", default=TESTED, choices=sorted(SCENARIOS))
-    parser.add_argument("--conditions", nargs="+", default=[*CONDITIONS, "team"], choices=[*CONDITIONS, "team"])
+    parser.add_argument("--conditions", nargs="+", default=[*CONDITIONS, *TEAMS], choices=[*CONDITIONS, *TEAMS])
     args = parser.parse_args()
     count_calls()
     cells = [(condition, name, number) for name in args.only for number in range(1, args.times + 1)

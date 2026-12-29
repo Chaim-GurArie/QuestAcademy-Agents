@@ -14,7 +14,8 @@ from trip_team.relaxations import smaller_scenario
 from trip_team.world import World, read_json
 
 NAMES = {"single": "1. סוכן יחיד, כמו שהוגש", "facts": "2. סוכן יחיד עם דף העובדות",
-         "facts_checks": "3. סוכן יחיד, דף עובדות ובדיקות קוד", "team": "4. הצוות"}
+         "facts_checks": "3. סוכן יחיד, דף עובדות ובדיקות קוד", "team": "4. הצוות",
+         "team_no_rep": "5. הצוות בלי נציג המטיילים"}
 WISHES = {"טבע": "nature", "חיי לילה": "nightlife", "תרבות": "culture", "מנוחה": "relax"}  # quiet is about the hotel
 QUALITY = {"errors": "שגיאות בבודק הרשמי", "status_wrong": "סטטוס לא נכון", "empty_days": "ימים מלאים בלי כלום",
            "missed_meals": "ימים מלאים בלי ארוחה אפשרית", "no_meal_days": "ימים מלאים בלי ארוחה, מכל סיבה",

@@ -6,6 +6,7 @@ import pytest
 
 import run_team
 from conftest import ALL, APPROVE, CHECK_ALL, edit, made_up, person, step
+from evaluation.run import TeamWithoutRep
 from trip_team import llm
 from trip_team.agents.rules_checker import NO_FIX
 from trip_team.agents.travel_agent import route_veto
@@ -91,6 +92,15 @@ def test_a_clean_run(model):
     assert "veto" not in {event["action"] for event in events}
     assert events[-1]["action"] == "approve" and events[-1]["to"] == "human"
     assert "question_for_human" not in plan
+
+
+def test_the_team_without_the_representative_still_fixes_a_broken_rule(model):
+    model(bookings(ROOMS), week(MEAT), CHECK_ALL, TRY, veto(3), order("itinerary"), week(), *CLEAN)
+    trace = Trace()
+    plan = TeamWithoutRep(S3, trace).run()
+    assert validate(plan, S3) == [] and plan["tradeoffs"] == []
+    assert "travelers_rep" not in {event["agent"] for event in trace.events}
+    assert ("itinerary", "revise", 2) in answers(trace.events)
 
 
 def test_a_veto_is_fixed_in_the_next_round(model):

@@ -1,6 +1,6 @@
-"""Prepare the explanations of runs 1 and 2 for a judge who does not know the condition, and count its verdicts.
+"""Prepare the explanations of every run for a judge who does not know the condition, and count its verdicts.
 
-    python -m evaluation.blind pack     write the items in a random order, without the condition
+    python -m evaluation.blind pack     add the runs that are not packed yet, in a random order, without the condition
     python -m evaluation.blind count    join the verdicts with the conditions and write the table
 """
 import json
@@ -18,23 +18,25 @@ BATCHES = 4
 
 
 def pack() -> None:
-    """Write the items in batches, and the key that says where each one came from."""
-    cells = [(condition, name, number) for condition in NAMES for name in TESTED for number in (1, 2)
-             if (RUNS / condition / name / f"{number}.json").exists()]
+    """Write new items in batches, and the key that says where each one came from. Packed items never change."""
+    FOLDER.mkdir(exist_ok=True)
+    key = read_json(FOLDER / "key.json") if (FOLDER / "key.json").exists() else {}
+    packed = {tuple(row.values()) for row in key.values()}
+    cells = [(condition, name, number) for condition in NAMES for name in TESTED for number in (1, 2, 3)
+             if (RUNS / condition / name / f"{number}.json").exists() and (condition, name, number) not in packed]
     random.Random(2027).shuffle(cells)
-    items, key = [], {}
+    items, first = [], len(list(FOLDER.glob("batch-*.json"))) + 1
     for condition, name, number in cells:
         plan = read_json(RUNS / condition / name / f"{number}.json")["plan"]
         if not isinstance(plan, dict):
             continue
-        item = f"item-{len(items) + 1:02d}"
+        item = f"item-{len(key) + 1:02d}"
         key[item] = {"condition": condition, "scenario": name, "run": number}
         trips = [plan] if plan.get("status") == "feasible" else plan.get("alternatives") or []
         items.append({"item": item, "scenario": read_json(SCENARIOS[name]), **{one: plan[one] for one in TOP if one in plan},
                       "trips": [{one: trip[one] for one in TRIP if one in trip} for trip in trips]})
-    FOLDER.mkdir(exist_ok=True)
     for number in range(BATCHES):
-        (FOLDER / f"batch-{number + 1}.json").write_text(
+        (FOLDER / f"batch-{first + number}.json").write_text(
             json.dumps(items[number::BATCHES], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (FOLDER / "key.json").write_text(json.dumps(key, indent=1) + "\n", encoding="utf-8")
 
