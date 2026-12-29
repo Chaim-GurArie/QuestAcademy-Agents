@@ -262,7 +262,7 @@ class Team:
     def plan_alternative(self, option: dict) -> Version:
         """Plan a trip that gives up the rules of one option."""
         rules = ", ".join(GIVEN_UP[rule] for rule in option["relaxes"])
-        note = f"זו חלופה שמוותרת על האילוץ: {rules}. שמור על כל שאר המגבלות, ואל תתרחק מהתקציב יותר מהנדרש"
+        note = f"זו חלופה. האילוץ הזה לא חל בה, ומותר לחרוג ממנו: {rules}. שמור על כל שאר המגבלות, ואל תתרחק מהתקציב יותר מהנדרש"
         smaller = smaller_scenario(self.scenario, option["destination"], option["left_out"])
         return self.plan_trip(Job(smaller, option["relaxes"], note))
 

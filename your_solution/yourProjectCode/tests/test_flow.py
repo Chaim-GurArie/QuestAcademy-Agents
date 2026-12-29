@@ -317,7 +317,7 @@ def test_a_fix_of_an_alternative_knows_what_it_gives_up(model):
     failed[1]["activities"][0]["start"] = "03:00"
     prompts = model(*failed, CHECK_ALL, TRY, veto(1), order("itinerary"), *LONDON[1:], *EILAT, *ATHENS, QUESTION)
     run(load_scenario("s4"))
-    assert "שמוותרת על האילוץ" in prompts[5] and "שמוותרת על האילוץ" in json.loads(prompts[6])["veto_instruction"]
+    assert "האילוץ הזה לא חל בה" in prompts[5] and "האילוץ הזה לא חל בה" in json.loads(prompts[6])["veto_instruction"]
 
 
 def test_three_failed_rounds_end_with_alternatives(model):
