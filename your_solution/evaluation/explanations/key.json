@@ -1,0 +1,1147 @@
+{
+ "plan-01": {
+  "condition": "single",
+  "scenario": "s2",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8",
+   "trip1-9",
+   "trip1-10"
+  ]
+ },
+ "plan-02": {
+  "condition": "single",
+  "scenario": "s3",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8"
+  ]
+ },
+ "plan-03": {
+  "condition": "facts",
+  "scenario": "h2",
+  "run": 3,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8"
+  ]
+ },
+ "plan-04": {
+  "condition": "facts",
+  "scenario": "s3",
+  "run": 2,
+  "explanations": []
+ },
+ "plan-05": {
+  "condition": "team",
+  "scenario": "h2",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8",
+   "trip1-9",
+   "trip1-10",
+   "trip1-11",
+   "trip1-12",
+   "trip1-13",
+   "trip1-14",
+   "trip1-15",
+   "trip1-16",
+   "trip1-17",
+   "trip1-18",
+   "trip1-19",
+   "trip1-20"
+  ]
+ },
+ "plan-06": {
+  "condition": "single",
+  "scenario": "h1",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8"
+  ]
+ },
+ "plan-07": {
+  "condition": "facts_checks",
+  "scenario": "h3",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6"
+  ]
+ },
+ "plan-08": {
+  "condition": "single",
+  "scenario": "h4",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip2-1",
+   "trip2-2",
+   "trip2-3",
+   "trip3-1",
+   "trip3-2",
+   "trip3-3",
+   "constraint-1",
+   "constraint-2",
+   "constraint-3",
+   "constraint-4",
+   "question"
+  ]
+ },
+ "plan-09": {
+  "condition": "facts_checks",
+  "scenario": "s2",
+  "run": 3,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5"
+  ]
+ },
+ "plan-10": {
+  "condition": "team_no_rep",
+  "scenario": "h2",
+  "run": 3,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8",
+   "trip1-9"
+  ]
+ },
+ "plan-11": {
+  "condition": "facts",
+  "scenario": "h1",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2"
+  ]
+ },
+ "plan-12": {
+  "condition": "team_no_rep",
+  "scenario": "h1",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2"
+  ]
+ },
+ "plan-13": {
+  "condition": "facts_checks",
+  "scenario": "s3",
+  "run": 1,
+  "explanations": []
+ },
+ "plan-14": {
+  "condition": "team",
+  "scenario": "h3",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3"
+  ]
+ },
+ "plan-15": {
+  "condition": "facts",
+  "scenario": "s2",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5"
+  ]
+ },
+ "plan-16": {
+  "condition": "team",
+  "scenario": "s2",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5"
+  ]
+ },
+ "plan-17": {
+  "condition": "single",
+  "scenario": "s2",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7"
+  ]
+ },
+ "plan-18": {
+  "condition": "facts_checks",
+  "scenario": "s3",
+  "run": 2,
+  "explanations": []
+ },
+ "plan-19": {
+  "condition": "team_no_rep",
+  "scenario": "s2",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5"
+  ]
+ },
+ "plan-20": {
+  "condition": "facts",
+  "scenario": "h3",
+  "run": 2,
+  "explanations": [
+   "trip1-1"
+  ]
+ },
+ "plan-21": {
+  "condition": "facts_checks",
+  "scenario": "s3",
+  "run": 3,
+  "explanations": []
+ },
+ "plan-22": {
+  "condition": "team_no_rep",
+  "scenario": "s2",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5"
+  ]
+ },
+ "plan-23": {
+  "condition": "facts_checks",
+  "scenario": "h2",
+  "run": 3,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7"
+  ]
+ },
+ "plan-24": {
+  "condition": "facts_checks",
+  "scenario": "h4",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip3-1",
+   "constraint-1",
+   "constraint-2",
+   "constraint-3",
+   "constraint-4",
+   "question"
+  ]
+ },
+ "plan-25": {
+  "condition": "facts_checks",
+  "scenario": "h2",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7"
+  ]
+ },
+ "plan-26": {
+  "condition": "facts",
+  "scenario": "s2",
+  "run": 3,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5"
+  ]
+ },
+ "plan-27": {
+  "condition": "team_no_rep",
+  "scenario": "h3",
+  "run": 3,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8"
+  ]
+ },
+ "plan-28": {
+  "condition": "single",
+  "scenario": "s3",
+  "run": 3,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8",
+   "trip1-9"
+  ]
+ },
+ "plan-29": {
+  "condition": "team",
+  "scenario": "h4",
+  "run": 3,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip2-1",
+   "trip2-2",
+   "trip2-3",
+   "trip2-4",
+   "trip2-5",
+   "trip2-6",
+   "trip2-7",
+   "trip3-1",
+   "trip3-2",
+   "trip3-3",
+   "trip3-4",
+   "trip3-5",
+   "trip3-6",
+   "constraint-1",
+   "constraint-2",
+   "constraint-3",
+   "constraint-4",
+   "question"
+  ]
+ },
+ "plan-30": {
+  "condition": "team",
+  "scenario": "s3",
+  "run": 3,
+  "explanations": [
+   "trip1-1"
+  ]
+ },
+ "plan-31": {
+  "condition": "team_no_rep",
+  "scenario": "h3",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5"
+  ]
+ },
+ "plan-32": {
+  "condition": "team_no_rep",
+  "scenario": "h2",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8",
+   "trip1-9",
+   "trip1-10",
+   "trip1-11"
+  ]
+ },
+ "plan-33": {
+  "condition": "team",
+  "scenario": "h3",
+  "run": 3,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6"
+  ]
+ },
+ "plan-34": {
+  "condition": "single",
+  "scenario": "h4",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip2-1",
+   "trip2-2",
+   "trip2-3",
+   "trip3-1",
+   "trip3-2",
+   "trip4-1",
+   "trip4-2",
+   "constraint-1",
+   "constraint-2",
+   "constraint-3",
+   "question"
+  ]
+ },
+ "plan-35": {
+  "condition": "single",
+  "scenario": "h1",
+  "run": 3,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7"
+  ]
+ },
+ "plan-36": {
+  "condition": "facts",
+  "scenario": "s3",
+  "run": 3,
+  "explanations": []
+ },
+ "plan-37": {
+  "condition": "single",
+  "scenario": "h1",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8",
+   "trip1-9"
+  ]
+ },
+ "plan-38": {
+  "condition": "team",
+  "scenario": "h3",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "question"
+  ]
+ },
+ "plan-39": {
+  "condition": "facts_checks",
+  "scenario": "h2",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8",
+   "trip1-9"
+  ]
+ },
+ "plan-40": {
+  "condition": "facts_checks",
+  "scenario": "s2",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5"
+  ]
+ },
+ "plan-41": {
+  "condition": "team_no_rep",
+  "scenario": "h4",
+  "run": 3,
+  "explanations": [
+   "trip1-1",
+   "trip2-1",
+   "trip2-2",
+   "trip3-1",
+   "trip3-2",
+   "trip3-3",
+   "constraint-1",
+   "constraint-2",
+   "constraint-3",
+   "constraint-4",
+   "question"
+  ]
+ },
+ "plan-42": {
+  "condition": "facts_checks",
+  "scenario": "h4",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8",
+   "trip3-1",
+   "trip3-2",
+   "constraint-1",
+   "constraint-2",
+   "constraint-3",
+   "constraint-4",
+   "question"
+  ]
+ },
+ "plan-43": {
+  "condition": "team_no_rep",
+  "scenario": "h4",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip2-1",
+   "trip2-2",
+   "trip2-3",
+   "trip2-4",
+   "trip3-1",
+   "trip3-2",
+   "constraint-1",
+   "constraint-2",
+   "constraint-3",
+   "constraint-4",
+   "question"
+  ]
+ },
+ "plan-44": {
+  "condition": "team_no_rep",
+  "scenario": "s3",
+  "run": 1,
+  "explanations": []
+ },
+ "plan-45": {
+  "condition": "facts",
+  "scenario": "h3",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2"
+  ]
+ },
+ "plan-46": {
+  "condition": "team",
+  "scenario": "h1",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "question"
+  ]
+ },
+ "plan-47": {
+  "condition": "single",
+  "scenario": "h3",
+  "run": 3,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8",
+   "trip1-9"
+  ]
+ },
+ "plan-48": {
+  "condition": "facts_checks",
+  "scenario": "h3",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6"
+  ]
+ },
+ "plan-49": {
+  "condition": "facts",
+  "scenario": "h3",
+  "run": 3,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6"
+  ]
+ },
+ "plan-50": {
+  "condition": "single",
+  "scenario": "h4",
+  "run": 3,
+  "explanations": [
+   "constraint-1",
+   "constraint-2",
+   "constraint-3",
+   "constraint-4",
+   "question"
+  ]
+ },
+ "plan-51": {
+  "condition": "facts",
+  "scenario": "s2",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5"
+  ]
+ },
+ "plan-52": {
+  "condition": "facts",
+  "scenario": "h2",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8",
+   "trip1-9"
+  ]
+ },
+ "plan-53": {
+  "condition": "team",
+  "scenario": "s3",
+  "run": 2,
+  "explanations": []
+ },
+ "plan-54": {
+  "condition": "single",
+  "scenario": "h3",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8",
+   "trip1-9",
+   "trip1-10",
+   "trip1-11",
+   "trip1-12"
+  ]
+ },
+ "plan-55": {
+  "condition": "team_no_rep",
+  "scenario": "h3",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8",
+   "trip1-9"
+  ]
+ },
+ "plan-56": {
+  "condition": "team",
+  "scenario": "h1",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "question"
+  ]
+ },
+ "plan-57": {
+  "condition": "team",
+  "scenario": "h1",
+  "run": 3,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3"
+  ]
+ },
+ "plan-58": {
+  "condition": "facts_checks",
+  "scenario": "h1",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3"
+  ]
+ },
+ "plan-59": {
+  "condition": "facts",
+  "scenario": "h1",
+  "run": 3,
+  "explanations": [
+   "trip1-1"
+  ]
+ },
+ "plan-60": {
+  "condition": "team_no_rep",
+  "scenario": "h1",
+  "run": 3,
+  "explanations": [
+   "trip1-1",
+   "trip1-2"
+  ]
+ },
+ "plan-61": {
+  "condition": "team",
+  "scenario": "s2",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6"
+  ]
+ },
+ "plan-62": {
+  "condition": "team_no_rep",
+  "scenario": "s2",
+  "run": 3,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5"
+  ]
+ },
+ "plan-63": {
+  "condition": "facts",
+  "scenario": "s3",
+  "run": 1,
+  "explanations": []
+ },
+ "plan-64": {
+  "condition": "team",
+  "scenario": "s3",
+  "run": 1,
+  "explanations": []
+ },
+ "plan-65": {
+  "condition": "facts",
+  "scenario": "h1",
+  "run": 2,
+  "explanations": [
+   "trip1-1"
+  ]
+ },
+ "plan-66": {
+  "condition": "team_no_rep",
+  "scenario": "h1",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip1-2"
+  ]
+ },
+ "plan-67": {
+  "condition": "team",
+  "scenario": "h4",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip2-1",
+   "trip3-1",
+   "trip3-2",
+   "trip3-3",
+   "trip3-4",
+   "constraint-1",
+   "constraint-2",
+   "constraint-3",
+   "constraint-4",
+   "question"
+  ]
+ },
+ "plan-68": {
+  "condition": "facts_checks",
+  "scenario": "h1",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4"
+  ]
+ },
+ "plan-69": {
+  "condition": "team",
+  "scenario": "h2",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8",
+   "trip1-9"
+  ]
+ },
+ "plan-70": {
+  "condition": "single",
+  "scenario": "h2",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8",
+   "trip1-9"
+  ]
+ },
+ "plan-71": {
+  "condition": "team_no_rep",
+  "scenario": "h2",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7"
+  ]
+ },
+ "plan-72": {
+  "condition": "facts",
+  "scenario": "h2",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8",
+   "trip1-9",
+   "trip1-10",
+   "trip1-11"
+  ]
+ },
+ "plan-73": {
+  "condition": "team",
+  "scenario": "s2",
+  "run": 3,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5"
+  ]
+ },
+ "plan-74": {
+  "condition": "single",
+  "scenario": "h3",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8",
+   "trip1-9",
+   "trip1-10",
+   "trip1-11"
+  ]
+ },
+ "plan-75": {
+  "condition": "single",
+  "scenario": "s3",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7"
+  ]
+ },
+ "plan-76": {
+  "condition": "single",
+  "scenario": "s2",
+  "run": 3,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8",
+   "trip1-9"
+  ]
+ },
+ "plan-77": {
+  "condition": "facts_checks",
+  "scenario": "h3",
+  "run": 3,
+  "explanations": [
+   "trip1-1",
+   "trip1-2"
+  ]
+ },
+ "plan-78": {
+  "condition": "team_no_rep",
+  "scenario": "h4",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip2-1",
+   "trip2-2",
+   "trip2-3",
+   "trip2-4",
+   "trip2-5",
+   "trip2-6",
+   "trip2-7",
+   "trip3-1",
+   "constraint-1",
+   "constraint-2",
+   "constraint-3",
+   "constraint-4",
+   "question"
+  ]
+ },
+ "plan-79": {
+  "condition": "team",
+  "scenario": "h2",
+  "run": 3,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8",
+   "trip1-9",
+   "trip1-10",
+   "trip1-11",
+   "trip1-12",
+   "trip1-13",
+   "trip1-14"
+  ]
+ },
+ "plan-80": {
+  "condition": "single",
+  "scenario": "h2",
+  "run": 3,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6"
+  ]
+ },
+ "plan-81": {
+  "condition": "facts_checks",
+  "scenario": "s2",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5"
+  ]
+ },
+ "plan-82": {
+  "condition": "team_no_rep",
+  "scenario": "s3",
+  "run": 3,
+  "explanations": [
+   "trip1-1"
+  ]
+ },
+ "plan-83": {
+  "condition": "team_no_rep",
+  "scenario": "s3",
+  "run": 2,
+  "explanations": []
+ },
+ "plan-84": {
+  "condition": "facts_checks",
+  "scenario": "h1",
+  "run": 3,
+  "explanations": [
+   "trip1-1",
+   "trip1-2"
+  ]
+ },
+ "plan-85": {
+  "condition": "single",
+  "scenario": "h2",
+  "run": 1,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7"
+  ]
+ },
+ "plan-86": {
+  "condition": "team",
+  "scenario": "h4",
+  "run": 2,
+  "explanations": [
+   "trip1-1",
+   "trip1-2",
+   "trip1-3",
+   "trip1-4",
+   "trip1-5",
+   "trip1-6",
+   "trip1-7",
+   "trip1-8",
+   "trip2-1",
+   "trip2-2",
+   "trip3-1",
+   "trip3-2",
+   "constraint-1",
+   "constraint-2",
+   "constraint-3",
+   "constraint-4",
+   "question"
+  ]
+ }
+}

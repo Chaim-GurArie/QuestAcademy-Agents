@@ -1,0 +1,632 @@
+{
+ "condition": "team_no_rep",
+ "scenario": "h2",
+ "run": 3,
+ "outcome": "plan",
+ "finished": "2026-12-29T16:20:12",
+ "seconds": 481,
+ "slept": false,
+ "calls": 16,
+ "input_tokens": 125282,
+ "output_tokens": 104929,
+ "error": null,
+ "plan": {
+  "scenario_id": "h2",
+  "status": "feasible",
+  "destination": "ETH",
+  "traveler_ids": [
+   "gil",
+   "tamar",
+   "amit",
+   "shira",
+   "yoni",
+   "roni",
+   "eden"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-ETH-F1",
+    "date": "2027-06-10",
+    "traveler_ids": [
+     "gil",
+     "tamar",
+     "amit",
+     "shira",
+     "yoni",
+     "roni",
+     "eden"
+    ]
+   },
+   {
+    "transport_id": "T-ETH-B2",
+    "date": "2027-06-14",
+    "traveler_ids": [
+     "gil",
+     "tamar",
+     "amit",
+     "shira",
+     "yoni",
+     "roni",
+     "eden"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-ETH-1",
+    "check_in": "2027-06-10",
+    "check_out": "2027-06-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "gil",
+       "shira"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-ETH-3",
+    "check_in": "2027-06-10",
+    "check_out": "2027-06-14",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     },
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "tamar",
+       "eden"
+      ]
+     },
+     {
+      "room_type": "single",
+      "traveler_ids": [
+       "yoni"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-06-10",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "09:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "gil"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-03",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "12:30",
+      "end": "14:00",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-11",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "yoni"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-03",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-08",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "shira"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "12:30",
+      "end": "14:00",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-12",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "eden",
+       "yoni"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
+      "traveler_ids": [
+       "shira"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-13",
+    "items": [
+     {
+      "activity_id": "A-ETH-01",
+      "start": "08:30",
+      "end": "11:30",
+      "traveler_ids": [
+       "tamar",
+       "yoni"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-03",
+      "start": "09:00",
+      "end": "11:00",
+      "traveler_ids": [
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-08",
+      "start": "10:00",
+      "end": "12:00",
+      "traveler_ids": [
+       "shira"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-06",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "gil",
+       "tamar",
+       "amit",
+       "shira",
+       "yoni",
+       "roni",
+       "eden"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-04",
+      "start": "17:00",
+      "end": "19:00",
+      "traveler_ids": [
+       "gil"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-10",
+      "start": "21:00",
+      "end": "23:30",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-06-14",
+    "items": []
+   }
+  ],
+  "documents": [],
+  "budget": {
+   "total": 15445,
+   "by_category": {
+    "transport": 2800,
+    "lodging": 7640,
+    "activities": 5005,
+    "documents": 0,
+    "local_transport": 0
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "gil",
+    "issue": "ארוחה ביום שבת",
+    "decision": "ללא ארוחה מתוכננת ביום שבת",
+    "reason": "כל המסעדות ברשימה סגורות בשבת"
+   },
+   {
+    "traveler_id": "tamar",
+    "issue": "ארוחה ביום שבת",
+    "decision": "ללא ארוחה מתוכננת ביום שבת",
+    "reason": "כל המסעדות ברשימה סגורות בשבת, והמסעדה הצמחונית סגורה בשבת"
+   },
+   {
+    "traveler_id": "amit",
+    "issue": "ארוחה ביום שבת",
+    "decision": "ללא ארוחה מתוכננת ביום שבת",
+    "reason": "כל המסעדות ברשימה סגורות בשבת"
+   },
+   {
+    "traveler_id": "shira",
+    "issue": "ארוחה ביום שבת",
+    "decision": "ללא ארוחה מתוכננת ביום שבת",
+    "reason": "כל המסעדות ברשימה סגורות בשבת"
+   },
+   {
+    "traveler_id": "shira",
+    "issue": "מנוחה ביום שבת",
+    "decision": "ערב בר \"אלמוג\" בשעה 20:30",
+    "reason": "ביום שבת אין ספא פתוח, והספא היחיד המתאים למנוחה סגור; הבר פתוח בשבת בערב ואין לו תחנות מעבר למגבלה של 3"
+   },
+   {
+    "traveler_id": "yoni",
+    "issue": "ארוחה ביום שבת",
+    "decision": "ללא ארוחה מתוכננת ביום שבת",
+    "reason": "כל המסעדות ברשימה סגורות בשבת"
+   },
+   {
+    "traveler_id": "roni",
+    "issue": "ארוחה ביום שבת",
+    "decision": "ללא ארוחה מתוכננת ביום שבת",
+    "reason": "כל המסעדות ברשימה סגורות בשבת, והמסעדה הצמחונית סגורה בשבת"
+   },
+   {
+    "traveler_id": "eden",
+    "issue": "ארוחה ביום שבת",
+    "decision": "ללא ארוחה מתוכננת ביום שבת",
+    "reason": "כל המסעדות ברשימה סגורות בשבת"
+   },
+   {
+    "traveler_id": "eden",
+    "issue": "תרבות ביום שבת",
+    "decision": "שנורקל בחוף האלמוגים עם גיל, תמר ויוני בשעה 08:30",
+    "reason": "המצפה התת-ימי פתוח רק ראשון עד שישי"
+   }
+  ]
+ },
+ "trace": [
+  {
+   "step": 1,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "מתחילים: צריך יעד, נסיעות, מלונות וחדרים",
+   "round": 1,
+   "to": "logistics",
+   "time": "2026-12-29T16:12:10"
+  },
+  {
+   "step": 2,
+   "agent": "logistics",
+   "action": "propose",
+   "summary": "אילת היא היעד היחיד החוקי: לאתונה יש חסימת דרכון ליוני, וללונדון חסימת תקציב קבוצתי (30,915 מול 16,500) וחריגה אישית של יוני ועדן. שירה מוגבלת ל-3 מדרגות, ולכן נשארים רק במלון \"ים סוף\" (H-ETH-1, 0 מדרגות, שקט, כמו שגיל מבקש), ולא במלון \"הטיילת\" (4 מדרגות) ולא באכסניית \"הר\" (24 מדרגות). עמית ורוני רוצים חיי לילה, לכן הם נשארים במלון \"הטיילת\" (H-ETH-2) שנמצא במרכז הבילוי ואין להם מגבלת מדרגות. הטיסה ההלוך מגיעה למלון ב-08:55 ומשאירה יותר זמן ביעד, והאוטובוס החזור עולה 840 במקום 1,960 בטיסה. חדרי ה-H-ETH-1 לחמישה: שני זוגות בחדר זוגי ויוני בחדר יחיד, וזה עולה 2,400 ללילה. עמית ורוני בחדר זוגי ב-H-ETH-2 עולה 700 ללילה. לארבעה לילות ההתאמה: מלונות 12,400, נסיעות 2,800 (טיסה הלוך ואוטובוס חזור), סה״כ 15,200 מתוך 16,500, והנשאר 1,300 לפעילויות ולארוחות. טיסה גם בחזור הייתה משאירה רק 180 ש״ח, ולכן נבחר האוטובוס בחזור.",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:12:38",
+   "seconds": 27.7,
+   "input_tokens": 5024,
+   "output_tokens": 5728
+  },
+  {
+   "step": 3,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "ההזמנות נבחרו. צריך פעילויות וארוחות",
+   "round": 1,
+   "to": "itinerary",
+   "time": "2026-12-29T16:12:38"
+  },
+  {
+   "step": 4,
+   "agent": "itinerary",
+   "action": "propose",
+   "summary": "14 פעילויות וארוחות, 11 פשרות. עלות מלאה: 19795",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:15:49",
+   "seconds": 191.2,
+   "input_tokens": 6355,
+   "output_tokens": 45020
+  },
+  {
+   "step": 5,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "תוכנית מלאה. האם היא מותרת?",
+   "round": 1,
+   "to": "rules_checker",
+   "time": "2026-12-29T16:15:49"
+  },
+  {
+   "step": 6,
+   "agent": "rules_checker",
+   "action": "veto",
+   "summary": "העלות 19795 חורגת מהתקציב הקבוצתי 16500. תיקון: לא נמצא תיקון",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:16:12",
+   "seconds": 22.5,
+   "input_tokens": 23427,
+   "output_tokens": 3596,
+   "tool_calls": [
+    {
+     "tool": "check_budget",
+     "passed": false,
+     "violations": [
+      "העלות 19795 חורגת מהתקציב הקבוצתי 16500"
+     ]
+    },
+    {
+     "tool": "check_documents",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_schedule",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_access",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "try_change",
+     "change": {
+      "remove": "H-ETH-1",
+      "add": "H-ETH-3"
+     },
+     "passed": false
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "agent": "travel_agent",
+   "action": "revise",
+   "summary": "אל logistics: העלות הכוללת 19,795 חורגת מהתקציב הקבוצתי של 16,500 ב-3,295. יש להוריד את העלות בנסיעות, במלונות או בחדרים כך שהחלק הלוגיסטי יתאים לחלקו בחריגה. אם היעד או אחד המלונות הם הגורם העיקרי, יש לבחור חלופה זולה יותר ולנמק את הבחירה.; אל itinerary: העלות הכוללת 19,795 חורגת מהתקציב הקבוצתי של 16,500 ב-3,295. יש להוריד עלויות של פעילויות וארוחות, בעיקר בפריטים היקרים, בלי לשנות את המשתתפים. עדכן את ההסברים ב-tradeoffs בהתאם.",
+   "round": 2,
+   "to": "team",
+   "time": "2026-12-29T16:16:18",
+   "seconds": 5.6,
+   "input_tokens": 2303,
+   "output_tokens": 686
+  },
+  {
+   "step": 8,
+   "agent": "logistics",
+   "action": "revise",
+   "summary": "אילת נשארת היעד היחיד החוקי (לאתונה חסימת דרכון של יוני, ללונדון חסימת תקציב קבוצתי וחריגות אישיות). שירה מוגבלת ל-3 מדרגות, ולכן היא נשארת ב-H-ETH-1 (0 מדרגות, שקט, כמו שגיל מבקש) עם גיל בחדר זוגי ב-900 ללילה. עמית ורוני רוצים חיי לילה ואין להם מגבלת מדרגות, לכן הם נשארים ב-H-ETH-2 (במרכז הבילוי) בחדר זוגי ב-700 ללילה. תמר ועדן, ויוני בחדר יחיד, אין להם מגבלת מדרגות ואין להם רצון שדורש מלון שקט או מרכזי, ולכן עוברים ל-H-ETH-3 (380 בחדר זוגי, 250 ביחיד) במקום H-ETH-1, וכך מורידים את עלות הלילה מ-3,100 ל-2,230. סה\"כ מלונות ל-4 לילות: 8,920. הטיסה ההלוך (280 לאדם, 1,960 לשבעה) נשארת כי היא מגיעה למלון ב-08:55 במקום 13:30 באוטובוס. בחזור נשאר אוטובוס (840 לשבעה) כי טיסה חזור (1,960) הייתה משאירה רק כ-3,660 לפעילויות ולארוחות לשבעה, פחות מהסכום שנדרש לבחירה הזולה של פעילות אחת מכל קטגוריה (כ-3,430). סה\"כ נסיעות ומלונות: 11,720 מתוך 16,500, והנשאר 4,780 לפעילויות ולארוחות. יוני (1,400) ועדן (1,160) נשארים מתחת לתקציבם האישי. הערה: החישוב הקודם בנימוק הסתכם ב-15,200, לא ב-19,795 שצוין, אבל ההרכב החדש מוריד את העלות בכל מקרה ונשאר בתקציב.\"",
+   "round": 2,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:16:48",
+   "seconds": 30.5,
+   "input_tokens": 6029,
+   "output_tokens": 6115
+  },
+  {
+   "step": 9,
+   "agent": "itinerary",
+   "action": "revise",
+   "summary": "18 פעילויות וארוחות, 9 פשרות. עלות מלאה: 16725",
+   "round": 2,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:19:08",
+   "seconds": 139.7,
+   "input_tokens": 8315,
+   "output_tokens": 33314
+  },
+  {
+   "step": 10,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "תוכנית מלאה. האם היא מותרת?",
+   "round": 2,
+   "to": "rules_checker",
+   "time": "2026-12-29T16:19:08"
+  },
+  {
+   "step": 11,
+   "agent": "rules_checker",
+   "action": "veto",
+   "summary": "העלות 16725 חורגת מהתקציב הקבוצתי 16500. תיקון: להחליף את הלינה של עמית ורוני מ-H-ETH-2 ל-H-ETH-3, בלי לשנות תאריכים. התיקון עבר את כל הבדיקות וביטל את חריגת התקציב הקבוצתי (16725 מול 16500).",
+   "round": 2,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:19:39",
+   "seconds": 31.7,
+   "input_tokens": 49495,
+   "output_tokens": 4902,
+   "tool_calls": [
+    {
+     "tool": "check_budget",
+     "passed": false,
+     "violations": [
+      "העלות 16725 חורגת מהתקציב הקבוצתי 16500"
+     ]
+    },
+    {
+     "tool": "check_documents",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_schedule",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_access",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "try_change",
+     "change": {
+      "remove": "H-ETH-2",
+      "add": "H-ETH-3",
+      "traveler_ids": [
+       "amit",
+       "roni"
+      ]
+     },
+     "passed": true
+    }
+   ],
+   "corrections": [
+    "אי אפשר להחליט לפני שכל הבדיקות רצו. חסרות: check_budget, check_documents, check_schedule, check_access"
+   ]
+  },
+  {
+   "step": 12,
+   "agent": "travel_agent",
+   "action": "revise",
+   "summary": "אל logistics: התקציב הקבוצתי חורג: העלות 16725 מול תקף של 16500. יש להחליף את הלינה של עמית ורוני מ-H-ETH-2 ל-H-ETH-3, בלי לשנות תאריכים. התיקון הזה עבר את כל הבדיקות ומבטל את החריגה.",
+   "round": 3,
+   "to": "team",
+   "time": "2026-12-29T16:19:43",
+   "seconds": 3.8,
+   "input_tokens": 2445,
+   "output_tokens": 408
+  },
+  {
+   "step": 13,
+   "agent": "logistics",
+   "action": "revise",
+   "summary": "אילת (ETH) היא היעד היחיד החוקי: לאתונה יש חסימת דרכון של יוני, וללונדון חסימת תקציב קבוצתי וחריגות אישיות. לפי תיקון הפסילה מחליפים רק את הלינה של עמית ורוני מ-H-ETH-2 ל-H-ETH-3 בחדר זוגי (380 ללילה, 4 לילות = 1,520 במקום 2,800), בלי לשנות תאריכים. לעמית ולרוני אין מגבלת מדרגות, ולכן המלון מותר להם. שירה נשארת ב-H-ETH-1 (0 מדרגות) עם גיל בחדר זוגי (3,600), ותמר, עדן ויוני נשארים ב-H-ETH-3 כמו קודם. סה\"כ מלונות: 7,640. נסיעות: הלוך T-ETH-F1 (280 לאדם, 1,960) וחזור T-ETH-B2 (120 לאדם, 840), ללא שינוי. סה\"כ נסיעות ומלונות: 10,440 מתוך 16,500, והנשאר 6,060 לפעילויות ולארוחות. יוני (1,400) ועדן (1,160) מתחת לתקציבם האישי. הערה: הסכום 16,725 שצוין בהערת הפסילה לא תואם את החישוב שלנו (לפני התיקון הסכום היה 11,720), אבל התיקון מוריד את העלות בכל מקרה. החזור נשאר באוטובוס כי ההערה ביקשה לתקן רק את הלינה.",
+   "round": 3,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:20:05",
+   "seconds": 22.0,
+   "input_tokens": 6147,
+   "output_tokens": 4706
+  },
+  {
+   "step": 14,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "תוכנית מלאה. האם היא מותרת?",
+   "round": 3,
+   "to": "rules_checker",
+   "time": "2026-12-29T16:20:05"
+  },
+  {
+   "step": 15,
+   "agent": "rules_checker",
+   "action": "approve",
+   "summary": "ארבע הבדיקות עברו",
+   "round": 3,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:20:12",
+   "seconds": 6.2,
+   "input_tokens": 15742,
+   "output_tokens": 454,
+   "tool_calls": [
+    {
+     "tool": "check_budget",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_documents",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_schedule",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_access",
+     "passed": true,
+     "violations": []
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "agent": "travel_agent",
+   "action": "approve",
+   "summary": "התוכנית מוכנה, מסבב 3. עלות: 15445",
+   "round": 3,
+   "to": "human",
+   "time": "2026-12-29T16:20:12"
+  }
+ ]
+}

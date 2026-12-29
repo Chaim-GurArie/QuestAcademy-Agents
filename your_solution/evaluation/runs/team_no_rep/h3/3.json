@@ -1,0 +1,434 @@
+{
+ "condition": "team_no_rep",
+ "scenario": "h3",
+ "run": 3,
+ "outcome": "plan",
+ "finished": "2026-12-29T16:16:34",
+ "seconds": 242,
+ "slept": false,
+ "calls": 4,
+ "input_tokens": 41879,
+ "output_tokens": 53577,
+ "error": null,
+ "plan": {
+  "scenario_id": "h3",
+  "status": "feasible",
+  "destination": "LON",
+  "traveler_ids": [
+   "neta",
+   "barak",
+   "hila",
+   "ofer"
+  ],
+  "transport": [
+   {
+    "transport_id": "T-LON-F1",
+    "date": "2027-04-11",
+    "traveler_ids": [
+     "neta",
+     "barak",
+     "hila",
+     "ofer"
+    ]
+   },
+   {
+    "transport_id": "T-LON-R2",
+    "date": "2027-04-15",
+    "traveler_ids": [
+     "neta",
+     "barak",
+     "hila",
+     "ofer"
+    ]
+   }
+  ],
+  "lodging": [
+   {
+    "hotel_id": "H-LON-2",
+    "check_in": "2027-04-11",
+    "check_out": "2027-04-15",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "neta",
+       "barak"
+      ]
+     }
+    ]
+   },
+   {
+    "hotel_id": "H-LON-3",
+    "check_in": "2027-04-11",
+    "check_out": "2027-04-15",
+    "rooms": [
+     {
+      "room_type": "double",
+      "traveler_ids": [
+       "hila",
+       "ofer"
+      ]
+     }
+    ]
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-04-11",
+    "items": [
+     {
+      "activity_id": "A-LON-05",
+      "start": "12:00",
+      "end": "13:30",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-01",
+      "start": "13:45",
+      "end": "16:45",
+      "traveler_ids": [
+       "neta"
+      ]
+     },
+     {
+      "activity_id": "A-LON-04",
+      "start": "13:45",
+      "end": "16:45",
+      "traveler_ids": [
+       "hila",
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-08",
+      "start": "20:00",
+      "end": "22:30",
+      "traveler_ids": [
+       "barak"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-12",
+    "items": [
+     {
+      "activity_id": "A-LON-10",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "neta",
+       "barak"
+      ]
+     },
+     {
+      "activity_id": "A-LON-02",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "hila"
+      ]
+     },
+     {
+      "activity_id": "A-LON-01",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-05",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "hila",
+       "ofer"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-13",
+    "items": [
+     {
+      "activity_id": "A-LON-04",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "neta"
+      ]
+     },
+     {
+      "activity_id": "A-LON-10",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-01",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "hila"
+      ]
+     },
+     {
+      "activity_id": "A-LON-05",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "neta",
+       "ofer",
+       "barak"
+      ]
+     },
+     {
+      "activity_id": "A-LON-08",
+      "start": "20:00",
+      "end": "22:30",
+      "traveler_ids": [
+       "barak"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-14",
+    "items": [
+     {
+      "activity_id": "A-LON-01",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "neta",
+       "barak"
+      ]
+     },
+     {
+      "activity_id": "A-LON-10",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "hila"
+      ]
+     },
+     {
+      "activity_id": "A-LON-04",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "ofer"
+      ]
+     },
+     {
+      "activity_id": "A-LON-05",
+      "start": "13:30",
+      "end": "15:00",
+      "traveler_ids": [
+       "neta",
+       "ofer"
+      ]
+     }
+    ]
+   },
+   {
+    "date": "2027-04-15",
+    "items": [
+     {
+      "activity_id": "A-LON-04",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "neta",
+       "barak",
+       "hila"
+      ]
+     },
+     {
+      "activity_id": "A-LON-01",
+      "start": "10:00",
+      "end": "13:00",
+      "traveler_ids": [
+       "ofer"
+      ]
+     }
+    ]
+   }
+  ],
+  "documents": [
+   {
+    "doc_id": "DOC-UK-ETA",
+    "traveler_ids": [
+     "neta",
+     "barak",
+     "hila",
+     "ofer"
+    ]
+   }
+  ],
+  "budget": {
+   "total": 19985,
+   "by_category": {
+    "transport": 11200,
+    "lodging": 5080,
+    "activities": 2005,
+    "documents": 300,
+    "local_transport": 1400
+   }
+  },
+  "tradeoffs": [
+   {
+    "traveler_id": "neta",
+    "issue": "לא תוכננה ארוחה לנטע ביום שני (12/04)",
+    "decision": "נטע לא אוכלת ארוחה ביום שני; הקבוצה אכלה ב-A-LON-05 ביום ראשון, ביום שלישי וביום רביעי",
+    "reason": "תקציב הקבוצה (2020 ש\"ח) לא מספיק לארוחה לכל מטייל בכל יום מלא, כי כל ארוחה עולה 150-200 ש\"ח לאדם"
+   },
+   {
+    "traveler_id": "neta",
+    "issue": "לא תוכננה ארוחה ביום האחרון (15/04)",
+    "decision": "אין ארוחה ביום חמישי; נטע מבקרת בהייד פארק עד 13:00",
+    "reason": "שתי המסעדות נפתחות ב-12:00 וארוחה של 90 דקות מסתיימת ב-13:30, אחרי שעת העזיבה 13:15"
+   },
+   {
+    "traveler_id": "barak",
+    "issue": "לא תוכננו ארוחות לברק ביום שני וביום רביעי",
+    "decision": "ברק אוכל ביום ראשון וביום שלישי בלבד; ביום שני ורביעי הוא מבקר בשוק קמדן ובמוזיאון הבריטי",
+    "reason": "תקציב הקבוצה (2020 ש\"ח) לא מספיק לכל הארוחות בכל הימים"
+   },
+   {
+    "traveler_id": "barak",
+    "issue": "מופע בווסט אנד (420 ש\"ח לאדם) לא תוכנן",
+    "decision": "ברק הולך לבר קוקטיילים בסוהו בלילות ראשון ושלישי (130 ש\"ח כל פעם)",
+    "reason": "המופע היה מעלה את עלות הקבוצה מעל התקציב הקבוצתי של 2020 ש\"ח"
+   },
+   {
+    "traveler_id": "barak",
+    "issue": "לא תוכננה ארוחה לברק ביום האחרון (15/04)",
+    "decision": "ברק מבקר בהייד פארק עד 13:00 ללא ארוחה",
+    "reason": "שתי המסעדות נפתחות ב-12:00 וארוחה של 90 דקות מסתיימת ב-13:30, אחרי שעת העזיבה 13:15"
+   },
+   {
+    "traveler_id": "hila",
+    "issue": "לא תוכננה ארוחה להילה ביום שלישי וביום רביעי",
+    "decision": "הילה אוכלת צמחונית ב-A-LON-05 רק ביום ראשון וביום שני; ביום שלישי וביום רביעי אין לה ארוחה מתוכננת",
+    "reason": "A-LON-05 היא המסעדה הצמחונית היחידה והיא כבר נוצלה פעמיים (מגבלת החזרה); A-LON-06 אינה צמחונית, ותקציב הקבוצה אינו מספיק לשלוש מסעדות נוספות"
+   },
+   {
+    "traveler_id": "hila",
+    "issue": "לא תוכננה ארוחה להילה ביום האחרון (15/04)",
+    "decision": "הילה מבקרת בשוק קמדן ובהייד פארק עד 13:00 ללא ארוחה",
+    "reason": "שתי המסעדות נפתחות ב-12:00 וארוחה של 90 דקות מסתיימת ב-13:30, אחרי שעת העזיבה 13:15"
+   },
+   {
+    "traveler_id": "ofer",
+    "issue": "לא תוכננה ארוחה לעופר ביום האחרון (15/04)",
+    "decision": "עופר מבקר במוזיאון הבריטי עד 13:00 ללא ארוחה",
+    "reason": "שתי המסעדות נפתחות ב-12:00 וארוחה של 90 דקות מסתיימת ב-13:30, אחרי שעת העזיבה 13:15"
+   }
+  ]
+ },
+ "trace": [
+  {
+   "step": 1,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "מתחילים: צריך יעד, נסיעות, מלונות וחדרים",
+   "round": 1,
+   "to": "logistics",
+   "time": "2026-12-29T16:12:33"
+  },
+  {
+   "step": 2,
+   "agent": "logistics",
+   "action": "propose",
+   "summary": "אילת (ETH) נפסלה כי היא בארץ והטיול דורש יעד בחו\"ל, ואתונה נפסלה כי הדרכון של ברק פג ב-2027-06-30 והיעד דורש תוקף עד 2027-07-15. לכן נשאר לונדון, היחיד שחוקי. נבחרה טיסת הבוקר T-LON-F1 (2,800 ש\"ח לאדם יחד עם החזור, מגיעים למלון ב-11:45), כי יש מספיק תקציב לזה ונשאר יותר זמן ביעד. נטע וברק גרים בבית השקט H-LON-2 בחדר זוגי, שאין לו מגבלת מדרגות לאף אחד מהם (18 מדרגות). הילה (מגבלה של 8 מדרגות) ועופר גרים ב-H-LON-3 בחדר זוגי, עם 6 מדרגות שמתאימות להילה. כך עופר שומר על התקציב האישי שלו (כ-3,840 מתוך 4,900 ש\"ח כולל טיסות ומלון). סך הטיסות והמלון לקבוצה הוא כ-16,280 ש\"ח, ונשארים כ-3,720 ש\"ח לפעילויות ולארוחות מתוך 20,000.",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:13:01",
+   "seconds": 28.7,
+   "input_tokens": 14502,
+   "output_tokens": 6128
+  },
+  {
+   "step": 3,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "ההזמנות נבחרו. צריך פעילויות וארוחות",
+   "round": 1,
+   "to": "itinerary",
+   "time": "2026-12-29T16:13:01"
+  },
+  {
+   "step": 4,
+   "agent": "itinerary",
+   "action": "propose",
+   "summary": "19 פעילויות וארוחות, 8 פשרות. עלות מלאה: 19985",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:16:24",
+   "seconds": 202.2,
+   "input_tokens": 5770,
+   "output_tokens": 46232
+  },
+  {
+   "step": 5,
+   "agent": "travel_agent",
+   "action": "propose",
+   "summary": "תוכנית מלאה. האם היא מותרת?",
+   "round": 1,
+   "to": "rules_checker",
+   "time": "2026-12-29T16:16:24"
+  },
+  {
+   "step": 6,
+   "agent": "rules_checker",
+   "action": "approve",
+   "summary": "ארבע הבדיקות עברו",
+   "round": 1,
+   "to": "travel_agent",
+   "time": "2026-12-29T16:16:34",
+   "seconds": 10.5,
+   "input_tokens": 21607,
+   "output_tokens": 1217,
+   "tool_calls": [
+    {
+     "tool": "check_budget",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_documents",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_schedule",
+     "passed": true,
+     "violations": []
+    },
+    {
+     "tool": "check_access",
+     "passed": true,
+     "violations": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "agent": "travel_agent",
+   "action": "approve",
+   "summary": "התוכנית מוכנה, מסבב 1. עלות: 19985",
+   "round": 1,
+   "to": "human",
+   "time": "2026-12-29T16:16:34"
+  }
+ ]
+}
